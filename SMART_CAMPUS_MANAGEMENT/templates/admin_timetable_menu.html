@@ -1,0 +1,179 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Timetable Menu{% endblock %}
+{% block heading %}TIMETABLE MANAGEMENT{% endblock %}
+
+{% block extra_head %}
+<style>
+.timetable-menu,
+.timetable-menu * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.timetable-menu {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.timetable-menu .menu-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.timetable-menu .menu-heading h2 {
+    color: #173B65;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.timetable-menu .menu-heading p {
+    color: #718096;
+    font-size: 13px;
+}
+
+.timetable-menu .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.timetable-menu .menu-card {
+    display: block;
+    background: #FFFFFF;
+    padding: 38px 22px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #DCEAF4;
+    border-top: 5px solid #D8B66A;
+    box-shadow: 0 5px 18px rgba(39, 86, 125, 0.09);
+    color: #173B65;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.timetable-menu .menu-card:hover {
+    transform: translateY(-6px);
+    border-top-color: #318BBE;
+    box-shadow: 0 10px 25px rgba(39, 86, 125, 0.15);
+}
+
+.timetable-menu .card-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #E8F4FC;
+    color: #318BBE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.timetable-menu .menu-card h2 {
+    color: #173B65;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.timetable-menu .menu-card p {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.timetable-menu .card-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 20px;
+    border-radius: 7px;
+    background: #E8F4FC;
+    color: #287EAE;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.timetable-menu .back {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 11px 18px;
+    background: #318BBE;
+    color: #FFFFFF;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.timetable-menu .back:hover {
+    background: #173B65;
+}
+
+@media(max-width: 600px) {
+    .timetable-menu {
+        padding: 10px;
+    }
+
+    .timetable-menu .actions {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="timetable-menu">
+
+    <div class="menu-heading">
+        <h2>III YEAR - CSE TIME TABLE</h2>
+        <p>ADMIN TIMETABLE MANAGEMENT</p>
+    </div>
+
+    <div class="actions">
+
+        <a href="/admin-view-timetable" class="menu-card">
+
+            <div class="card-icon">▤</div>
+
+            <h2>VIEW TIMETABLE</h2>
+
+            <p>
+                View the saved weekly timetable and check
+                the subject and faculty details.
+            </p>
+
+            <span class="card-link">VIEW TIMETABLE →</span>
+
+        </a>
+
+        <a href="/admin-edit-timetable" class="menu-card">
+
+            <div class="card-icon">✎</div>
+
+            <h2>EDIT TIMETABLE</h2>
+
+            <p>
+                Add or update subjects for one or more
+                continuous hours.
+            </p>
+
+            <span class="card-link">EDIT TIMETABLE →</span>
+
+        </a>
+
+    </div>
+
+    <a class="back" href="/admin-dashboard">
+        ← BACK TO DASHBOARD
+    </a>
+
+</div>
+{% endblock %}

@@ -1,0 +1,410 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Events{% endblock %}
+{% block heading %}MANAGE COLLEGE EVENTS{% endblock %}
+
+{% block extra_head %}
+
+<style>
+
+.events-manage,
+.events-manage * {
+    font-family: 'Poppins', sans-serif !important;
+    box-sizing: border-box;
+}
+
+.events-manage {
+    max-width: 1150px;
+    margin: 20px auto;
+    color: #31546D;
+}
+
+/* HEADER */
+
+.events-manage .page-header {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    border-left: 5px solid #D8B66A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.events-manage .page-header h2 {
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.events-manage .back {
+    color: #318BBE;
+    background: white;
+    padding: 10px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #D8B66A;
+}
+
+.events-manage .back:hover {
+    background: #FFF9EB;
+    color: #9B7538;
+}
+
+/* PANELS */
+
+.events-manage .panel {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 22px;
+    border: 1px solid #E8D5A9;
+    box-shadow: 0 4px 15px rgba(65,140,185,0.08);
+}
+
+.events-manage .panel > h3 {
+    color: #397DA6;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 20px;
+    padding-bottom: 13px;
+    border-bottom: 2px solid #E8D5A9;
+}
+
+/* FORM */
+
+.events-manage label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #315D7A;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.events-manage input,
+.events-manage textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C9DFEC;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #31546D;
+    font-size: 13px;
+    outline: none;
+}
+
+.events-manage input:focus,
+.events-manage textarea:focus {
+    border-color: #55A9D8;
+    box-shadow: 0 0 0 3px rgba(85,169,216,0.12);
+}
+
+.events-manage textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.events-manage .submit-btn {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    border: 1px solid #D8B66A;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.events-manage .submit-btn:hover {
+    background: linear-gradient(135deg, #B8863D, #D8B66A);
+}
+
+.events-manage .cancel {
+    display: inline-block;
+    margin-left: 12px;
+    color: #397DA6;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* EVENT LIST */
+
+.events-manage .event {
+    border-bottom: 1px solid #DCEAF3;
+    padding: 20px 0;
+}
+
+.events-manage .event:last-child {
+    border-bottom: none;
+}
+
+.events-manage .event h3 {
+    color: #397DA6;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.events-manage .event p {
+    color: #52758E;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 7px 0;
+}
+
+.events-manage .event b {
+    color: #9B7538;
+    font-weight: 700;
+}
+
+/* ACTIONS */
+
+.events-manage .actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.events-manage .edit-link {
+    display: inline-block;
+    background: #FFF9EB;
+    color: #9B7538;
+    padding: 9px 17px;
+    border: 1px solid #D8B66A;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.events-manage .edit-link:hover {
+    background: #F8F0DC;
+}
+
+.events-manage .delete-btn {
+    background: #D9534F;
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.events-manage .delete-btn:hover {
+    background: #B91C1C;
+}
+
+.events-manage .empty {
+    text-align: center;
+    padding: 25px;
+    color: #8299A9;
+    font-size: 13px;
+    background: #F0F7FC;
+    border-radius: 8px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .events-manage .panel {
+        padding: 16px;
+    }
+
+    .events-manage .page-header {
+        padding: 17px;
+    }
+
+    .events-manage .page-header h2 {
+        font-size: 15px;
+    }
+
+    .events-manage .cancel {
+        margin-left: 5px;
+    }
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="events-manage">
+
+    <header class="page-header">
+
+        <h2>MANAGE COLLEGE EVENTS</h2>
+
+        <a class="back" href="/admin-dashboard">DASHBOARD</a>
+
+    </header>
+
+
+    <!-- ADD / EDIT EVENT -->
+
+    <section class="panel">
+
+        <h3>
+            {% if event_to_edit %}
+                EDIT EVENT
+            {% else %}
+                ADD NEW EVENT
+            {% endif %}
+        </h3>
+
+
+        <form method="POST"
+              action="{% if event_to_edit %}/edit-event/{{ event_to_edit.id }}{% else %}/admin-events{% endif %}">
+
+            <label>EVENT NAME</label>
+
+            <input
+                name="event_name"
+                required
+                maxlength="150"
+                value="{{ event_to_edit.event_name if event_to_edit else '' }}"
+                placeholder="Enter event name"
+            >
+
+
+            <label>EVENT DATE</label>
+
+            <input
+                type="date"
+                name="event_date"
+                required
+                value="{{ event_to_edit.event_date if event_to_edit else '' }}"
+            >
+
+
+            <label>EVENT TIME</label>
+
+            <input
+                type="time"
+                name="event_time"
+                value="{{ event_to_edit.event_time if event_to_edit else '' }}"
+            >
+
+
+            <label>VENUE</label>
+
+            <input
+                name="venue"
+                maxlength="150"
+                value="{{ event_to_edit.venue if event_to_edit else '' }}"
+                placeholder="Enter event venue"
+            >
+
+
+            <label>DESCRIPTION</label>
+
+            <textarea
+                name="description"
+                placeholder="Enter event description"
+            >{{ event_to_edit.description if event_to_edit else '' }}</textarea>
+
+
+            <button type="submit" class="submit-btn">
+
+                {% if event_to_edit %}
+                    UPDATE EVENT
+                {% else %}
+                    ADD EVENT
+                {% endif %}
+
+            </button>
+
+
+            {% if event_to_edit %}
+
+            <a href="/admin-events" class="cancel">
+                CANCEL
+            </a>
+
+            {% endif %}
+
+        </form>
+
+    </section>
+
+
+    <!-- EVENT LIST -->
+
+    <section class="panel">
+
+        <h3>EVENT LIST</h3>
+
+        {% for event in events %}
+
+        <div class="event">
+
+            <h3>{{ event.event_name }}</h3>
+
+            <p>
+                <b>Date:</b> {{ event.event_date }}
+
+                {% if event.event_time %}
+                    | <b>Time:</b> {{ event.event_time }}
+                {% endif %}
+            </p>
+
+            <p>
+                <b>Venue:</b>
+                {{ event.venue or 'Not specified' }}
+            </p>
+
+            <p>
+                {{ event.description or '' }}
+            </p>
+
+
+            <div class="actions">
+
+                <a href="/edit-event/{{ event.id }}"
+                   class="edit-link">
+                    EDIT EVENT
+                </a>
+
+
+                <form method="POST"
+                      action="/delete-event/{{ event.id }}"
+                      onsubmit="return confirm('Delete this event?')">
+
+                    <button class="delete-btn" type="submit">
+                        DELETE EVENT
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">No events added yet.</p>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

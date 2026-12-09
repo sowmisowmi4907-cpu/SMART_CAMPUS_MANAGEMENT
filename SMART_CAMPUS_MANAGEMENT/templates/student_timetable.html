@@ -1,0 +1,264 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Timetable{% endblock %}
+{% block heading %}MY CLASS TIME TABLE{% endblock %}
+
+{% block extra_head %}
+<style>
+    .timetable-container {
+        width: 100%;
+        max-width: 1250px;
+        margin: 20px auto;
+        padding: 5px;
+        box-sizing: border-box;
+    }
+
+    .timetable-card {
+        width: 100%;
+        background: #FFFFFF;
+        padding: 18px;
+        border-radius: 16px;
+        border: 1px solid #E2EAF3;
+        border-top: 4px solid #D8B66A;
+        box-shadow: 0 5px 18px rgba(30, 64, 100, 0.07);
+        box-sizing: border-box;
+    }
+
+    .timetable-card h3 {
+        text-align: center;
+        color: #174A78;
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0 0 18px;
+        padding-bottom: 13px;
+        border-bottom: 2px solid #E7C985;
+    }
+
+    .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        box-sizing: border-box;
+    }
+
+    th, td {
+        border: 1px solid #DCE6F0;
+        padding: 9px 3px;
+        text-align: center;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        box-sizing: border-box;
+    }
+
+    th {
+        background: #174A78;
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+    td {
+        background: #FFFFFF;
+        color: #35445A;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    tbody tr:nth-child(even) td {
+        background: #F4F9FD;
+    }
+
+    td:first-child {
+        font-weight: 800;
+        color: #174A78;
+        background: #EAF3FA;
+    }
+
+    .subject {
+        font-weight: 800;
+        color: #174A78;
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .faculty {
+        font-size: 10px;
+        color: #718096;
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    td small {
+        display: inline-block;
+        margin-top: 5px;
+        padding: 3px 5px;
+        border-radius: 12px;
+        background: #F8F0DC;
+        color: #946C20;
+        font-size: 9px;
+        font-weight: 800;
+    }
+
+    .note {
+        margin-top: 16px;
+        padding: 12px;
+        background: #F2F8FD;
+        border-left: 4px solid #D8B66A;
+        border-radius: 8px;
+        color: #52677D;
+        font-size: 12px;
+        line-height: 1.8;
+        text-align: center;
+    }
+
+    @media (max-width: 600px) {
+        .timetable-container {
+            padding: 2px;
+            margin: 10px auto;
+        }
+
+        .timetable-card {
+            padding: 8px 5px;
+        }
+
+        .timetable-card h3 {
+            font-size: 15px;
+        }
+
+        th, td {
+            padding: 6px 2px;
+            font-size: 10px;
+        }
+
+        .subject {
+            font-size: 10px;
+        }
+
+        .faculty {
+            font-size: 9px;
+        }
+
+        td small {
+            font-size: 8px;
+            padding: 2px 3px;
+        }
+
+        .note {
+            font-size: 10px;
+            padding: 8px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="timetable-container">
+
+    <div class="timetable-card">
+
+        <h3>III YEAR - CSE WEEKLY TIME TABLE</h3>
+
+        <div class="table-wrap">
+            <table>
+                <colgroup>
+                    <col style="width:7%;">
+                    {% for number, timing in periods %}
+                    <col style="width:{{ 93 / (periods|length) }}%;">
+                    {% endfor %}
+                </colgroup>
+
+                <thead>
+                    <tr>
+                        <th>DAY</th>
+
+                        {% for number, timing in periods %}
+                        <th>
+                            {{ number }}<br>
+                            {{ timing }}
+                        </th>
+                        {% endfor %}
+
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for day in days %}
+
+                    <tr>
+                        <td>{{ day }}</td>
+
+                        {% set ns = namespace(skip_until=1) %}
+
+                        {% for number, timing in periods %}
+
+                            {% if number >= ns.skip_until %}
+
+                                {% set item = timetable_map.get((day, number)) %}
+
+                                {% if item %}
+
+                                <td colspan="{{ item.duration_hours }}">
+
+                                    <div class="subject">
+                                        {{ item.subject_name }}
+                                    </div>
+
+                                    <div class="faculty">
+                                        {{ item.faculty_name }}
+                                    </div>
+
+                                    <small>
+                                        {{ item.duration_hours }}
+                                        HOUR{% if item.duration_hours > 1 %}S{% endif %}
+                                    </small>
+
+                                </td>
+
+                                {% set ns.skip_until = number + item.duration_hours %}
+
+                                {% else %}
+
+                                <td>-</td>
+
+                                {% set ns.skip_until = number + 1 %}
+
+                                {% endif %}
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        <p class="note">
+            <strong>BREAK:</strong> 11:00–11:10 AM
+            &nbsp; | &nbsp;
+            <strong>LUNCH:</strong> 12:50–1:30 PM
+            &nbsp; | &nbsp;
+            <strong>BREAK:</strong> 3:10–3:20 PM
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,274 @@
+
+{% extends "base.html" %}
+
+{% block title %}Attendance Management{% endblock %}
+{% block heading %}ATTENDANCE MANAGEMENT{% endblock %}
+
+{% block extra_head %}
+<style>
+    .attendance-header {
+        text-align: center;
+        color: white;
+        padding: 35px 20px;
+        background: linear-gradient(135deg, #55A9D8, #318BBE);
+        border: 2px solid #D8B66A;
+        border-radius: 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+        box-shadow: 0 12px 30px rgba(49,139,190,0.18);
+    }
+
+    .attendance-header h1 {
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .attendance-header p {
+        color: #FFE8AD;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        margin-top: 10px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1000px;
+        margin: 45px auto 30px;
+        padding: 50px 45px;
+        text-align: center;
+        background: #FFFFFF;
+        border: 1px solid #E6D5AD;
+        border-radius: 25px;
+        box-shadow: 0 20px 55px rgba(65,130,170,0.13);
+    }
+
+    .tag {
+        display: inline-block;
+        padding: 8px 18px;
+        border-radius: 30px;
+        background: #F8F0DC;
+        color: #9B7538;
+        border: 1px solid #E8D5A9;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+    }
+
+    .container h2 {
+        color: #174D70;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .heading-line {
+        width: 85px;
+        height: 4px;
+        background: linear-gradient(90deg, #B8863D, #E7C985, #B8863D);
+        margin: 18px auto;
+        border-radius: 10px;
+    }
+
+    .subtitle {
+        color: #71899A;
+        font-size: 13px;
+        margin-bottom: 45px;
+    }
+
+    .options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+    }
+
+    .option-card {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #FFFFFF, #F0F9FE);
+        padding: 40px 25px;
+        border-radius: 18px;
+        text-decoration: none;
+        border: 1px solid #D6EAF6;
+        box-shadow: 0 8px 25px rgba(49,139,190,0.08);
+        transition: 0.3s ease;
+    }
+
+    .option-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #B8863D, #E7C985, #B8863D);
+    }
+
+    .option-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 35px rgba(49,139,190,0.16);
+        border-color: #D8B66A;
+    }
+
+    .icon-box {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 22px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #55A9D8, #318BBE);
+        color: #FFE5A3;
+        border: 2px solid #D8B66A;
+        font-size: 32px;
+        box-shadow: 0 8px 18px rgba(49,139,190,0.20);
+    }
+
+    .option-card h3 {
+        color: #174D70;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        margin-bottom: 12px;
+    }
+
+    .option-card p {
+        color: #71899A;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .card-link {
+        display: inline-block;
+        margin-top: 22px;
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #F8F0DC, #F2E1B8);
+        color: #896326;
+        border: 1px solid #D8B66A;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+    .option-card:hover .card-link {
+        background: linear-gradient(135deg, #B8863D, #E7C985);
+        color: #FFFFFF;
+    }
+
+    .back {
+        display: inline-block;
+        margin-top: 40px;
+        background: linear-gradient(135deg, #55A9D8, #318BBE);
+        color: white;
+        padding: 14px 30px;
+        border: 2px solid #D8B66A;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+    .back:hover {
+        background: linear-gradient(135deg, #B8863D, #D8B66A);
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    @media(max-width: 650px) {
+        .attendance-header {
+            padding: 28px 15px;
+        }
+
+        .attendance-header h1 {
+            font-size: 19px;
+        }
+
+        .container {
+            margin-top: 30px;
+            padding: 35px 20px;
+        }
+
+        .container h2 {
+            font-size: 24px;
+        }
+
+        .options {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .option-card {
+            padding: 35px 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="attendance-header">
+    <h1>SMART CAMPUS MANAGEMENT</h1>
+    <p>ATTENDANCE MANAGEMENT</p>
+</div>
+
+<div class="container">
+
+    <span class="tag">STUDENT RECORDS</span>
+
+    <h2>ATTENDANCE</h2>
+
+    <div class="heading-line"></div>
+
+    <p class="subtitle">
+        Select your attendance option
+    </p>
+
+    <div class="options">
+
+        <a href="/admin-attendance" class="option-card">
+
+            <div class="icon-box">✓</div>
+
+            <h3>MARK ATTENDANCE</h3>
+
+            <p>
+                Mark and record student attendance
+                for the selected date and hour.
+            </p>
+
+            <span class="card-link">OPEN →</span>
+
+        </a>
+
+        <a href="/admin-view-attendance" class="option-card">
+
+            <div class="icon-box">▤</div>
+
+            <h3>VIEW ATTENDANCE</h3>
+
+            <p>
+                View student attendance records
+                and update attendance details.
+            </p>
+
+            <span class="card-link">OPEN →</span>
+
+        </a>
+
+    </div>
+
+    <a href="/admin-dashboard" class="back">
+        ← BACK TO DASHBOARD
+    </a>
+
+</div>
+
+{% endblock %}

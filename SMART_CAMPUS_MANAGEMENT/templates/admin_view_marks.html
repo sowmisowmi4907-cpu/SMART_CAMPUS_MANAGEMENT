@@ -1,0 +1,325 @@
+
+{% extends "base.html" %}
+
+{% block title %}View and Update Student Marks{% endblock %}
+{% block heading %}VIEW / UPDATE STUDENT MARKS{% endblock %}
+
+{% block extra_head %}
+<style>
+.marks-view-page,
+.marks-view-page * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.marks-view-page {
+    max-width: 1200px;
+    width: 100%;
+    margin: 25px auto;
+    padding: 15px;
+    color: #31546D;
+}
+
+.marks-view-page .container {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #E8D5A9;
+    box-shadow: 0 4px 15px rgba(65,140,185,0.08);
+}
+
+.marks-view-page .page-title {
+    text-align: center;
+    color: #397DA6;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 5px 0 25px;
+}
+
+.marks-view-page h3 {
+    color: #397DA6;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 25px 0 20px;
+}
+
+.marks-view-page label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 700;
+    color: #315D7A;
+    font-size: 13px;
+}
+
+.marks-view-page select {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #C9DFEC;
+    border-radius: 7px;
+    background: white;
+    color: #31546D;
+    font-size: 13px;
+}
+
+.marks-view-page select:focus,
+.marks-view-page input:focus {
+    outline: none;
+    border-color: #55A9D8;
+    box-shadow: 0 0 0 3px rgba(85,169,216,0.12);
+}
+
+.marks-view-page .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.marks-view-page table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.marks-view-page th,
+.marks-view-page td {
+    padding: 12px;
+    border: 1px solid #DCEAF3;
+    text-align: center;
+    font-size: 12px;
+}
+
+.marks-view-page thead tr:first-child th {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    font-weight: 700;
+}
+
+.marks-view-page .total-row th {
+    background: #FFF9EB;
+    color: #9B7538;
+    font-weight: 700;
+}
+
+.marks-view-page tbody td {
+    color: #31546D;
+    background: #FFFFFF;
+}
+
+.marks-view-page tbody tr:nth-child(even) td {
+    background: #F0F8FD;
+}
+
+.marks-view-page td input {
+    width: 85px;
+    max-width: 100%;
+    padding: 9px;
+    border: 1px solid #C9DFEC;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13px;
+    color: #31546D;
+    background: #FFFFFF;
+}
+
+.marks-view-page .save-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    border: 1px solid #D8B66A;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.marks-view-page .save-btn:hover {
+    background: linear-gradient(135deg, #B8863D, #D8B66A);
+}
+
+.marks-view-page .message,
+.marks-view-page .error {
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.marks-view-page .message {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+}
+
+.marks-view-page .error {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+}
+
+.marks-view-page .empty-message {
+    text-align: center;
+    color: #8299A9;
+    padding: 20px;
+    font-size: 13px;
+}
+
+.marks-view-page .back {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 11px 18px;
+    background: #FFF9EB;
+    color: #9B7538;
+    border: 1px solid #D8B66A;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.marks-view-page .back:hover {
+    background: #F8F0DC;
+}
+
+@media(max-width: 600px) {
+    .marks-view-page {
+        padding: 8px;
+    }
+
+    .marks-view-page .container {
+        padding: 15px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="marks-view-page">
+
+    <div class="container">
+
+        <h2 class="page-title">VIEW MARKS</h2>
+
+        <form action="/admin-view-marks" method="GET">
+
+            <label for="subject">STEP 1 – SELECT SUBJECT</label>
+
+            <select name="subject" id="subject"
+                    onchange="this.form.submit()" required>
+
+                <option value="">-- Select Subject --</option>
+
+                {% for subject in subjects %}
+                <option value="{{ subject }}"
+                    {% if selected_subject == subject %}selected{% endif %}>
+                    {{ subject }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+        </form>
+
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if selected_subject %}
+
+        <h3>STEP 2 – ALL STUDENTS MARKS</h3>
+
+        {% if students %}
+
+        <form action="/admin-view-marks" method="POST">
+
+            <input type="hidden" name="subject"
+                   value="{{ selected_subject }}">
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th rowspan="2">REGISTER NUMBER</th>
+                            <th rowspan="2">STUDENT NAME</th>
+                            <th>CA1</th>
+                            <th>CA2</th>
+                            <th>CA3</th>
+                            <th>CA4</th>
+                        </tr>
+
+                        <tr class="total-row">
+                            <th>Total: 60</th>
+                            <th>Total: 60</th>
+                            <th>Total: 60</th>
+                            <th>Total: 100</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+                        <tr>
+
+                            <td>{{ student.register_no }}</td>
+                            <td>{{ student.name }}</td>
+
+                            {% for ca_name, total_marks in assessments %}
+                            <td>
+
+                                <input
+                                    type="number"
+                                    name="mark_{{ student.id }}_{{ ca_name }}"
+                                    min="0"
+                                    max="{{ total_marks }}"
+                                    step="1"
+                                    value="{{ marks_data.get(student.id, {}).get(ca_name, '') }}"
+                                    placeholder="Enter"
+                                    aria-label="{{ student.name }} {{ ca_name }} mark">
+
+                            </td>
+                            {% endfor %}
+
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                SAVE ALL MARKS
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <p class="empty-message">No students found.</p>
+
+        {% endif %}
+        {% endif %}
+
+        <a href="/admin-marks-menu" class="back">
+            ← BACK TO MARKS MENU
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}

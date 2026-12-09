@@ -1,0 +1,297 @@
+
+{% extends "base.html" %}
+
+{% block title %}View Events{% endblock %}
+
+{% block heading %}VIEW COLLEGE EVENTS{% endblock %}
+
+{% block extra_head %}
+<style>
+
+    .events-page {
+        font-family: 'Poppins', sans-serif !important;
+        color: #31546D;
+    }
+
+    .events-page * {
+        font-family: 'Poppins', sans-serif !important;
+        box-sizing: border-box;
+    }
+
+    .events-page .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .events-page .panel {
+        background: #FFFFFF;
+        padding: 25px;
+        border-radius: 14px;
+        border: 1px solid #E8D5A9;
+        box-shadow: 0 4px 15px rgba(65,140,185,0.08);
+    }
+
+    .events-page .panel > h3 {
+        color: #397DA6;
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #E8D5A9;
+    }
+
+    .events-page .event {
+        border-bottom: 1px solid #DCEAF3;
+        padding: 22px 0;
+    }
+
+    .events-page .event:last-child {
+        border: 0;
+    }
+
+    .events-page .event h3 {
+        color: #397DA6;
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0 0 14px;
+    }
+
+    .events-page p {
+        font-size: 13px;
+        line-height: 1.8;
+        color: #52758E;
+        margin: 8px 0;
+    }
+
+    .events-page b {
+        color: #9B7538;
+        font-weight: 700;
+    }
+
+    .events-page .event > h4 {
+        color: #9B7538;
+        font-size: 15px;
+        margin: 20px 0 10px;
+        font-weight: 800;
+    }
+
+    .events-page .competition {
+        background: #F0F7FC;
+        padding: 16px;
+        border-radius: 10px;
+        margin: 12px 0;
+        border-left: 4px solid #D8B66A;
+    }
+
+    .events-page .competition h4 {
+        margin: 0 0 10px;
+        color: #397DA6;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .events-page .actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 18px;
+    }
+
+    .events-page .view-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #55A9D8, #318BBE);
+        color: white;
+        text-decoration: none;
+        padding: 10px 16px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid #D8B66A;
+        transition: 0.3s;
+    }
+
+    .events-page .view-btn:hover {
+        background: linear-gradient(135deg, #B8863D, #D8B66A);
+    }
+
+    .events-page .edit-btn {
+        display: inline-block;
+        background: #FFF9EB;
+        color: #9B7538;
+        text-decoration: none;
+        padding: 10px 17px;
+        border: 1px solid #D8B66A;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .events-page .edit-btn:hover {
+        background: #F8F0DC;
+    }
+
+    .events-page button {
+        background: #D9534F;
+        color: white;
+        border: none;
+        padding: 10px 17px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .events-page button:hover {
+        background: #B91C1C;
+    }
+
+    .events-page .file-link {
+        display: inline-block;
+        margin: 5px 12px 5px 0;
+        color: #318BBE;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .events-page .file-link:hover {
+        color: #9B7538;
+        text-decoration: underline;
+    }
+
+    .events-page .empty-message {
+        text-align: center;
+        padding: 30px;
+        color: #8299A9;
+        font-size: 14px;
+    }
+
+    @media(max-width: 600px) {
+        .events-page .panel {
+            padding: 15px;
+        }
+
+        .events-page .actions {
+            align-items: flex-start;
+        }
+    }
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="events-page">
+
+    <main class="wrap">
+
+        <section class="panel">
+
+            <h3>EVENT LIST</h3>
+
+            {% for event in events %}
+
+            <div class="event">
+
+                <h3>{{ event.title }}</h3>
+
+                <p>
+                    <b>Date:</b> {{ event.event_date }}
+                </p>
+
+                <p>
+                    {{ event.description or '' }}
+                </p>
+
+                {% if event.poster_file %}
+                <p>
+                    <b>Event Poster:</b>
+                    <a class="file-link"
+                       href="{{ url_for('static', filename='uploads/events/' ~ event.poster_file) }}"
+                       target="_blank">
+                        View Poster
+                    </a>
+                </p>
+                {% endif %}
+
+                {% if event.brochure_file %}
+                <p>
+                    <b>Rules / Brochure:</b>
+                    <a class="file-link"
+                       href="{{ url_for('static', filename='uploads/events/' ~ event.brochure_file) }}"
+                       target="_blank">
+                        View PDF
+                    </a>
+                </p>
+                {% endif %}
+
+                {% if event.competitions %}
+
+                    <h4>COMPETITIONS</h4>
+
+                    {% for competition in event.competitions %}
+
+                    <div class="competition">
+
+                        <h4>{{ competition.competition_name }}</h4>
+
+                        <p>
+                            <b>Time:</b>
+                            {{ competition.competition_time }}
+                        </p>
+
+                        <p>
+                            <b>Venue:</b>
+                            {{ competition.venue }}
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p><b>Competitions:</b> No competitions added.</p>
+
+                {% endif %}
+
+                <div class="actions">
+
+                    <a href="/admin-event-registrations/{{ event.id }}"
+                       class="view-btn">
+                        VIEW REGISTERED STUDENTS
+                    </a>
+
+                    <a href="/edit-event/{{ event.id }}"
+                       class="edit-btn">
+                        EDIT
+                    </a>
+
+                    <form method="POST"
+                          action="/delete-event/{{ event.id }}"
+                          onsubmit="return confirm('Delete this event?')">
+
+                        <button type="submit">DELETE</button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <p class="empty-message">No events added yet.</p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

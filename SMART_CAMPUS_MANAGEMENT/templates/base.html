@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Smart Campus Management{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: #F0F7FC;
+            color: #31546D;
+        }
+
+        .layout {
+            display: block;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            padding: 25px 16px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #C5E7FA, #B5DDF5, #D5EEFB);
+            border-right: 2px solid #D8B66A;
+            box-shadow: 3px 0 12px rgba(65,140,185,0.08);
+            z-index: 1000;
+        }
+
+        .logo {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #D8B66A;
+        }
+
+        .logo h2 {
+            font-size: 19px;
+            color: #397DA6;
+            font-weight: 800;
+        }
+
+        .logo p {
+            font-size: 11px;
+            color: #557E99;
+            margin-top: 5px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #9B7538;
+            margin: 28px 12px 12px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: #315D7A;
+            padding: 13px 14px;
+            margin: 7px 0;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .menu a:hover {
+            background: linear-gradient(135deg, #FFFFFF, #FFF9EB);
+            color: #9B7538;
+            transform: translateX(4px);
+            border-color: #D8B66A;
+            box-shadow: 0 3px 10px rgba(184,134,61,0.12);
+        }
+
+        .menu-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            min-width: 0;
+            min-height: 100vh;
+            background: #F0F7FC;
+            overflow-x: hidden;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            width: 100%;
+            min-height: 75px;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 30px;
+            box-shadow: 0 3px 12px rgba(65,140,185,0.06);
+            border-bottom: 2px solid #E8D5A9;
+        }
+
+        .topbar h2 {
+            font-size: 19px;
+            font-weight: 800;
+            color: #397DA6;
+            min-width: 0;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            background: linear-gradient(135deg, #B9DFF5, #E8D5A9);
+            color: #397DA6;
+            border: 2px solid #D8B66A;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .admin-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #52758E;
+        }
+
+        .logout {
+            text-decoration: none;
+            background: linear-gradient(135deg, #55A9D8, #318BBE);
+            color: white;
+            padding: 9px 17px;
+            border: 1px solid #D8B66A;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: linear-gradient(135deg, #B8863D, #E7C985);
+            color: white;
+        }
+
+        /* PAGE CONTENT */
+
+        .page-content {
+            width: 100%;
+            max-width: 100%;
+            padding: 20px;
+            min-height: calc(100vh - 130px);
+            overflow-x: hidden;
+        }
+
+        .page-content > * {
+            max-width: 100%;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 20px 10px;
+            color: #8299A9;
+            font-size: 11px;
+            border-top: 1px solid #E8D5A9;
+            margin: 0 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .layout {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                top: auto;
+                left: auto;
+                width: 100%;
+                height: auto;
+                min-height: auto;
+                overflow: visible;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4px;
+            }
+
+            .topbar {
+                padding: 12px 15px;
+            }
+
+            .page-content {
+                padding: 12px;
+            }
+
+            .footer {
+                margin: 0 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .topbar h2 {
+                font-size: 14px;
+            }
+
+            .admin-name {
+                display: none;
+            }
+
+            .menu {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+    {% block extra_head %}{% endblock %}
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>SMART CAMPUS</h2>
+            <p>MANAGEMENT SYSTEM</p>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="menu">
+
+            {% if session.get('student_id') and not session.get('admin_id') %}
+
+                <!-- STUDENT MENU -->
+
+                <a href="/student-dashboard">
+                    <span class="menu-icon">🏠</span>
+                    Dashboard
+                </a>
+
+                <a href="/complete-profile">
+                    <span class="menu-icon">👤</span>
+                    Student Profile
+                </a>
+
+                <a href="/student-attendance">
+                    <span class="menu-icon">📋</span>
+                    Attendance
+                </a>
+
+                <a href="/student-marks">
+                    <span class="menu-icon">📊</span>
+                    Marks
+                </a>
+
+                <a href="/student-notices">
+                    <span class="menu-icon">📢</span>
+                    Notices
+                </a>
+
+                <a href="/student-events">
+                    <span class="menu-icon">🎉</span>
+                    Events
+                </a>
+
+                <a href="/student-timetable">
+                    <span class="menu-icon">🗓️</span>
+                    Timetable
+                </a>
+
+                <a href="/student-complaint-menu">
+                    <span class="menu-icon">💬</span>
+                    Complaints
+                </a>
+
+            {% else %}
+
+                <!-- ADMIN MENU -->
+
+                <a href="/admin-dashboard">
+                    <span class="menu-icon">🏠</span>
+                    Dashboard
+                </a>
+
+                <a href="/students">
+                    <span class="menu-icon">👨‍🎓</span>
+                    Students
+                </a>
+
+                <a href="/admin-attendance-menu">
+                    <span class="menu-icon">📋</span>
+                    Attendance
+                </a>
+
+                <a href="/admin-marks">
+                    <span class="menu-icon">📊</span>
+                    Marks
+                </a>
+
+                <a href="/admin-notices">
+                    <span class="menu-icon">📢</span>
+                    Notices
+                </a>
+
+                <a href="/admin-events-menu">
+                    <span class="menu-icon">🎉</span>
+                    Events
+                </a>
+
+                <a href="/admin-timetable-menu">
+                    <span class="menu-icon">🗓️</span>
+                    Timetable
+                </a>
+
+                <a href="/admin-complaints">
+                    <span class="menu-icon">💬</span>
+                    Complaints
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN SECTION -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <h2>{% block heading %}SMART CAMPUS MANAGEMENT{% endblock %}</h2>
+
+            <div class="admin-info">
+
+                {% if session.get('student_id') and not session.get('admin_id') %}
+
+                    <div class="avatar">S</div>
+
+                    <span class="admin-name">
+                        {{ session.get('student_name', 'STUDENT') }}
+                    </span>
+
+                {% else %}
+
+                    <div class="avatar">A</div>
+
+                    <span class="admin-name">ADMIN</span>
+
+                {% endif %}
+
+                <a href="/logout" class="logout">LOGOUT</a>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            {% block content %}{% endblock %}
+
+        </section>
+
+        <footer class="footer">
+            © 2026 SMART CAMPUS MANAGEMENT SYSTEM
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

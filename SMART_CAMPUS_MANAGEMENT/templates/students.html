@@ -1,0 +1,185 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Management{% endblock %}
+{% block heading %}STUDENT MANAGEMENT{% endblock %}
+
+{% block extra_head %}
+<style>
+.management-container {
+    padding: 20px;
+}
+
+.management-title {
+    color: #397DA6;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.management-subtitle {
+    color: #71899B;
+    margin-bottom: 25px;
+}
+
+.add-button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    border: 1px solid #D8B66A;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.add-button:hover {
+    background: linear-gradient(135deg, #B8863D, #D8B66A);
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #E5D3A9;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.student-table th {
+    background: #EAF5FC;
+    color: #315D7A;
+    padding: 14px 10px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.student-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #E8EDF3;
+    color: #45556B;
+    font-size: 13px;
+}
+
+.student-table tr:hover {
+    background: #F8FBFE;
+}
+
+.profile-link {
+    color: #99702F;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.profile-link:hover {
+    color: #397DA6;
+    text-decoration: underline;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #397DA6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: #B8863D;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #718096;
+}
+
+@media (max-width: 600px) {
+    .management-container {
+        padding: 10px;
+    }
+
+    .management-title {
+        font-size: 20px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="management-container">
+
+    <h2 class="management-title">STUDENT MANAGEMENT</h2>
+
+    <p class="management-subtitle">
+        View and Manage Student Details
+    </p>
+
+    <a href="/add-student" class="add-button">
+        + ADD STUDENT
+    </a>
+
+    <div class="table-wrapper">
+
+        <table class="student-table">
+
+            <thead>
+                <tr>
+                    <th>Register Number</th>
+                    <th>Student Name</th>
+                    <th>Username</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Profile</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+                    <td>{{ student.register_no }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.username }}</td>
+                    <td>{{ student.department }}</td>
+                    <td>{{ student.year }}</td>
+                    <td>
+                        <a href="/student-details/{{ student.id }}"
+                           class="profile-link">
+                            VIEW PROFILE
+                        </a>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        No Student Records Found
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="/admin-dashboard" class="back-link">
+        ← BACK TO DASHBOARD
+    </a>
+
+</div>
+
+{% endblock %}

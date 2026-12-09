@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #DDF1FC, #F8FCFF, #FFF9EB);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #FFFFFF;
+            width: 430px;
+            max-width: 100%;
+            padding: 42px 35px;
+            border-radius: 18px;
+            border: 1px solid #E8D5A9;
+            box-shadow: 0 12px 35px rgba(49, 125, 166, 0.15);
+            text-align: center;
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #E8F4FC;
+            border: 2px solid #D8B66A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #318BBE;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        h1 {
+            color: #173B65;
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.5;
+            margin: 0 0 10px;
+        }
+
+        p {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            color: #397DA6;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 25px 0 18px;
+        }
+
+        .login-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: 1px solid #D8B66A;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #55A9D8, #318BBE);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #B8863D, #D8B66A);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #E8D5A9;
+            font-size: 11px;
+            color: #8299A9;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                padding: 30px 22px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">SC</div>
+
+        <h1>SMART CAMPUS MANAGEMENT</h1>
+
+        <p>Welcome to Smart Campus Portal</p>
+
+        <h3>SELECT YOUR LOGIN</h3>
+
+        <a href="/student-login" class="login-btn">
+            STUDENT LOGIN
+        </a>
+
+        <a href="/admin-login" class="login-btn">
+            ADMIN LOGIN
+        </a>
+
+        <footer>
+            Smart Campus Management System
+        </footer>
+
+    </div>
+
+</body>
+</html>

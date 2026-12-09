@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Student | Smart Campus</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 15%, #513b83 0%, transparent 35%),
+        radial-gradient(circle at 90% 85%, #183f65 0%, transparent 35%),
+        linear-gradient(135deg, #090d20, #17152f, #101e35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* BACKGROUND EFFECT */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+body::before {
+    width: 350px;
+    height: 350px;
+    background: rgba(174, 131, 255, 0.12);
+    top: -130px;
+    right: -100px;
+}
+
+body::after {
+    width: 300px;
+    height: 300px;
+    background: rgba(221, 174, 92, 0.10);
+    bottom: -100px;
+    left: -80px;
+}
+
+/* MAIN FORM CONTAINER */
+
+.main-wrapper {
+    width: 100%;
+    max-width: 650px;
+    display: block;
+    margin: auto;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 25px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.4);
+    position: relative;
+    z-index: 1;
+}
+
+/* FORM PANEL */
+
+.form-panel {
+    display: block;
+    width: 100%;
+    padding: 45px 55px;
+    background: rgba(255,255,255,0.97);
+}
+
+.form-heading {
+    margin-bottom: 30px;
+}
+
+.form-heading .tag {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: #F5EEDC;
+    color: #9B7538;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 13px;
+}
+
+.form-heading h2 {
+    font-size: 29px;
+    color: #1A2440;
+    font-weight: 800;
+}
+
+.form-heading p {
+    font-size: 12px;
+    color: #8990A3;
+    margin-top: 7px;
+    line-height: 1.7;
+}
+
+/* FORM FIELDS */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #35405B;
+    margin-bottom: 8px;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    background: #F5F6FA;
+    border: 1px solid #E5E7EF;
+    border-radius: 11px;
+    padding: 0 14px;
+    transition: 0.3s;
+}
+
+.input-box:focus-within {
+    border-color: #8A6CC5;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(138,108,197,0.12);
+}
+
+.input-icon {
+    font-size: 16px;
+    color: #A08CC5;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px 8px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    color: #26304B;
+}
+
+input::placeholder {
+    color: #A8ADBC;
+}
+
+select {
+    cursor: pointer;
+}
+
+/* DEPARTMENT AND YEAR */
+
+.row-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* ADD BUTTON */
+
+.submit-btn {
+    width: 100%;
+    margin-top: 13px;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #C49A55, #E7C985, #B8863D);
+    color: #18203A;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(184,134,61,0.25);
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(184,134,61,0.35);
+}
+
+/* BACK LINK */
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #71658E;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #B8863D;
+}
+
+/* TABLET */
+
+@media screen and (max-width: 850px) {
+    body {
+        align-items: flex-start;
+        padding: 25px 15px;
+    }
+
+    .main-wrapper {
+        max-width: 570px;
+    }
+
+    .form-panel {
+        padding: 40px 30px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media screen and (max-width: 430px) {
+    body {
+        padding: 12px;
+    }
+
+    .main-wrapper {
+        width: 100%;
+        border-radius: 18px;
+    }
+
+    .form-panel {
+        padding: 30px 20px;
+    }
+
+    .row-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-heading h2 {
+        font-size: 25px;
+    }
+
+    input,
+    select {
+        font-size: 13px;
+    }
+
+    .submit-btn {
+        padding: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+    <div class="form-panel">
+
+        <div class="form-heading">
+
+            <span class="tag">STUDENT REGISTRATION</span>
+
+            <h2>Add Student</h2>
+
+            <p>
+                Enter the student details below to create an account.
+            </p>
+
+        </div>
+
+        <form action="/add-student" method="POST">
+
+            <div class="form-group">
+                <label>REGISTER NUMBER</label>
+
+                <div class="input-box">
+                    <span class="input-icon">▤</span>
+
+                    <input type="text"
+                           name="register_no"
+                           placeholder="Enter register number"
+                           required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>STUDENT NAME</label>
+
+                <div class="input-box">
+                    <span class="input-icon">♙</span>
+
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter student name"
+                           required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>USERNAME</label>
+
+                <div class="input-box">
+                    <span class="input-icon">♧</span>
+
+                    <input type="text"
+                           name="username"
+                           placeholder="Create username"
+                           required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>PASSWORD</label>
+
+                <div class="input-box">
+                    <span class="input-icon">♙</span>
+
+                    <input type="password"
+                           name="password"
+                           placeholder="Create password"
+                           required>
+                </div>
+            </div>
+
+            <div class="row-fields">
+
+                <div class="form-group">
+                    <label>DEPARTMENT</label>
+
+                    <div class="input-box">
+                        <span class="input-icon">▣</span>
+
+                        <select name="department" required>
+                            <option value="">Select</option>
+                            <option value="CSE">CSE</option>
+                            <option value="CIVIL">CIVIL</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="MECH">MECH</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>YEAR</label>
+
+                    <div class="input-box">
+                        <span class="input-icon">▦</span>
+
+                        <select name="year" required>
+                            <option value="">Select</option>
+                            <option value="I YEAR">I YEAR</option>
+                            <option value="II YEAR">II YEAR</option>
+                            <option value="III YEAR">III YEAR</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                ✦ &nbsp; ADD STUDENT
+            </button>
+
+        </form>
+
+        <a href="/students" class="back-link">
+            ← BACK TO STUDENT LIST
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

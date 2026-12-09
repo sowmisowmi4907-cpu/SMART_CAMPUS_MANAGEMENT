@@ -1,0 +1,170 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Complaint{% endblock %}
+{% block heading %}STUDENT COMPLAINT MANAGEMENT{% endblock %}
+
+{% block extra_head %}
+<style>
+    .complaint-page {
+        min-height: calc(100vh - 100px);
+        background: #F0F7FC;
+        padding: 30px 15px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .complaint-container {
+        max-width: 650px;
+        margin: 0 auto;
+        background: #FFFFFF;
+        padding: 32px;
+        border-radius: 16px;
+        border-top: 5px solid #D8B66A;
+        box-shadow: 0 5px 20px rgba(49, 95, 145, 0.10);
+    }
+
+    .complaint-container h2 {
+        text-align: center;
+        color: #315F91;
+        font-size: 22px;
+        font-weight: 800;
+        margin: 0 0 25px;
+    }
+
+    .complaint-container label {
+        display: block;
+        margin-top: 20px;
+        margin-bottom: 8px;
+        font-weight: 700;
+        font-size: 13px;
+        color: #315F91;
+    }
+
+    .complaint-container input,
+    .complaint-container select,
+    .complaint-container textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #D5E1EF;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: 'Poppins', sans-serif;
+        background: #FAFCFF;
+        color: #35405B;
+        outline: none;
+    }
+
+    .complaint-container input:focus,
+    .complaint-container select:focus,
+    .complaint-container textarea:focus {
+        border-color: #397DA6;
+        box-shadow: 0 0 0 3px rgba(57, 125, 166, 0.10);
+    }
+
+    .complaint-container textarea {
+        height: 130px;
+        resize: vertical;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 14px;
+        margin-top: 25px;
+        background: #315F91;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 800;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background: #24466F;
+    }
+
+    .back-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 22px;
+        text-align: center;
+    }
+
+    .back-links a {
+        text-decoration: none;
+        color: #315F91;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px;
+        border: 1px solid #D8B66A;
+        border-radius: 8px;
+        background: #FFFEFA;
+        transition: 0.3s;
+    }
+
+    .back-links a:hover {
+        background: #F8F0DC;
+    }
+
+    @media (max-width: 600px) {
+        .complaint-container {
+            padding: 22px 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="complaint-page">
+
+    <div class="complaint-container">
+
+        <h2>SUBMIT COMPLAINT</h2>
+
+        <form method="POST" action="/student-complaint">
+
+            <label>COMPLAINT SUBJECT</label>
+            <input type="text"
+                   name="subject"
+                   placeholder="Enter complaint subject"
+                   required>
+
+            <label>COMPLAINT CATEGORY</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="Academic">Academic</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Transport">Transport</option>
+                <option value="Library">Library</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>COMPLAINT DESCRIPTION</label>
+            <textarea name="description"
+                      placeholder="Describe your complaint..."
+                      required></textarea>
+
+            <button type="submit" class="submit-btn">
+                SUBMIT COMPLAINT
+            </button>
+
+        </form>
+
+        <div class="back-links">
+            <a href="/student-my-complaints">
+                VIEW MY COMPLAINTS
+            </a>
+
+            <a href="/student-dashboard">
+                BACK TO DASHBOARD
+            </a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,246 @@
+
+{% extends "base.html" %}
+
+{% block title %}View Timetable{% endblock %}
+{% block heading %}VIEW WEEKLY TIMETABLE{% endblock %}
+
+{% block extra_head %}
+<style>
+.view-timetable,
+.view-timetable * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.view-timetable {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 15px;
+    color: #31546D;
+}
+
+.view-timetable .page-header {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.view-timetable .page-header h2 {
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.view-timetable .back {
+    background: white;
+    color: #318BBE;
+    padding: 10px 14px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+    border: 1px solid #D8B66A;
+    transition: 0.3s;
+}
+
+.view-timetable .back:hover {
+    background: #FFF9EB;
+    color: #9B7538;
+}
+
+.view-timetable .card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #E8D5A9;
+    box-shadow: 0 4px 15px rgba(65,140,185,0.08);
+}
+
+.view-timetable .card h3 {
+    text-align: center;
+    color: #397DA6;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 22px;
+    padding-bottom: 13px;
+    border-bottom: 2px solid #E8D5A9;
+}
+
+.view-timetable .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.view-timetable table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+}
+
+.view-timetable th,
+.view-timetable td {
+    border: 1px solid #DCEAF3;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.view-timetable th {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    font-weight: 700;
+}
+
+.view-timetable td {
+    background: white;
+    color: #31546D;
+}
+
+.view-timetable td:first-child {
+    font-weight: 800;
+    background: #FFF9EB;
+    color: #9B7538;
+}
+
+.view-timetable .subject {
+    font-weight: 700;
+    color: #397DA6;
+    font-size: 12px;
+}
+
+.view-timetable .faculty {
+    font-size: 11px;
+    color: #718096;
+    margin-top: 6px;
+}
+
+.view-timetable small {
+    display: inline-block;
+    margin-top: 7px;
+    color: #9B7538;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.view-timetable .empty {
+    color: #94A3B8;
+    background: #F8FBFD;
+}
+
+.view-timetable .note {
+    margin-top: 18px;
+    padding: 12px;
+    background: #FFF9EB;
+    border-left: 4px solid #D8B66A;
+    border-radius: 6px;
+    color: #8A6A36;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+    .view-timetable {
+        padding: 8px;
+    }
+
+    .view-timetable .card {
+        padding: 14px;
+    }
+
+    .view-timetable .page-header {
+        padding: 15px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="view-timetable">
+
+    <header class="page-header">
+        <h2>III YEAR - CSE TIME TABLE</h2>
+        <a class="back" href="/admin-timetable-menu">BACK</a>
+    </header>
+
+    <div class="card">
+
+        <h3>WEEKLY TIME TABLE</h3>
+
+        <div class="table-wrap">
+            <table>
+
+                <tr>
+                    <th>DAY</th>
+                    {% for number, timing in periods %}
+                    <th>{{ number }}<br>{{ timing }}</th>
+                    {% endfor %}
+                </tr>
+
+                {% for day in days %}
+                <tr>
+                    <td>{{ day }}</td>
+
+                    {% set ns = namespace(skip_until=1) %}
+
+                    {% for number, timing in periods %}
+
+                        {% if number >= ns.skip_until %}
+
+                            {% set item = timetable_map.get((day, number)) %}
+
+                            {% if item %}
+
+                            <td colspan="{{ item.duration_hours }}">
+
+                                <div class="subject">
+                                    {{ item.subject_name }}
+                                </div>
+
+                                <div class="faculty">
+                                    {{ item.faculty_name }}
+                                </div>
+
+                                <small>
+                                    {{ item.duration_hours }} HOUR{% if item.duration_hours > 1 %}S{% endif %}
+                                </small>
+
+                            </td>
+
+                            {% set ns.skip_until = number + item.duration_hours %}
+
+                            {% else %}
+
+                            <td class="empty">-</td>
+
+                            {% set ns.skip_until = number + 1 %}
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+
+        <p class="note">
+            Break: 11:00–11:10 AM |
+            Lunch: 12:50–1:30 PM |
+            Break: 3:10–3:20 PM
+        </p>
+
+    </div>
+
+</div>
+{% endblock %}

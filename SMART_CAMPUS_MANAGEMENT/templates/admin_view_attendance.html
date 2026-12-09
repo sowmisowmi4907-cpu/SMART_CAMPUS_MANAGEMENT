@@ -1,0 +1,505 @@
+
+{% extends "base.html" %}
+
+{% block title %}View Attendance{% endblock %}
+{% block heading %}VIEW / UPDATE ATTENDANCE{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<style>
+
+.attendance-page,
+.attendance-page * {
+    font-family: 'Poppins', sans-serif !important;
+    box-sizing: border-box;
+}
+
+.attendance-page {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 15px;
+    color: #31546D;
+}
+
+/* PAGE HEADER */
+
+.attendance-page-header {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-radius: 10px;
+}
+
+.attendance-page-header h2 {
+    margin: 0;
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.attendance-page .back {
+    background: white;
+    color: #318BBE;
+    padding: 10px 14px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid #D8B66A;
+}
+
+.attendance-page .back:hover {
+    background: #FFF9EB;
+    color: #9B7538;
+}
+
+/* CARDS */
+
+.attendance-page .card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #E8D5A9;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(65,130,170,0.08);
+}
+
+.attendance-page .card > h3 {
+    text-align: center;
+    color: #397DA6;
+    margin-bottom: 25px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* FILTERS */
+
+.attendance-page .filters {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.attendance-page .filters > div {
+    width: 250px;
+}
+
+.attendance-page label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #315D7A;
+    font-size: 13px;
+}
+
+.attendance-page input,
+.attendance-page select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #C9DFEC;
+    border-radius: 6px;
+    background: white;
+    color: #31546D;
+    font-size: 13px;
+}
+
+.attendance-page input:focus,
+.attendance-page select:focus {
+    outline: none;
+    border-color: #55A9D8;
+    box-shadow: 0 0 0 3px rgba(85,169,216,0.12);
+}
+
+.attendance-page .filters > button {
+    min-width: 180px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    border: 1px solid #D8B66A;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.attendance-page .filters > button:hover,
+.attendance-page .save-btn:hover {
+    background: linear-gradient(135deg, #B8863D, #D8B66A);
+    color: white;
+}
+
+/* ATTENDANCE TABLE */
+
+.attendance-page table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+    margin-top: 20px;
+}
+
+.attendance-page th,
+.attendance-page td {
+    padding: 13px;
+    border: 1px solid #DCEAF3;
+    text-align: center;
+    font-size: 12px;
+}
+
+.attendance-page th {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    font-weight: 700;
+}
+
+.attendance-page td {
+    color: #31546D;
+    background: white;
+}
+
+.attendance-page tbody tr:nth-child(even) td {
+    background: #F0F8FD;
+}
+
+.attendance-page .table-wrapper {
+    overflow-x: auto;
+}
+
+/* PRESENT / ABSENT BUTTON */
+
+.attendance-page .attendance-toggle {
+    min-width: 115px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    background: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.attendance-page .attendance-toggle.present {
+    background: #16a34a;
+}
+
+.attendance-page .attendance-toggle.absent {
+    background: #dc2626;
+}
+
+.attendance-page .attendance-toggle.not-marked {
+    background: #64748b;
+}
+
+.attendance-page .attendance-toggle:hover {
+    opacity: 0.85;
+}
+
+/* SUCCESS MESSAGE */
+
+.attendance-page .message {
+    color: #166534;
+    background: #DCFCE7;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid #86EFAC;
+    font-size: 13px;
+}
+
+/* SAVE BUTTON */
+
+.attendance-page .actions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.attendance-page .save-btn {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    border: 1px solid #D8B66A;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.attendance-page .hint {
+    color: #64748b;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* MOBILE VIEW */
+
+@media(max-width: 600px) {
+
+    .attendance-page-header {
+        align-items: flex-start;
+    }
+
+    .attendance-page .filters {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .attendance-page .filters > div,
+    .attendance-page .filters > button {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .attendance-page .card {
+        padding: 15px;
+    }
+
+    .attendance-page .attendance-toggle {
+        min-width: 95px;
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="attendance-page">
+
+    <header class="attendance-page-header">
+
+        <h2>VIEW / UPDATE ATTENDANCE</h2>
+
+        <a class="back" href="/admin-attendance-menu">BACK</a>
+
+    </header>
+
+    {% if saved %}
+
+    <div class="card message">
+        ATTENDANCE SAVED / UPDATED SUCCESSFULLY!
+    </div>
+
+    {% endif %}
+
+    <div class="card">
+
+        <h3>SELECT DATE AND HOUR</h3>
+
+        <form class="filters" method="GET" action="/admin-view-attendance">
+
+            <div>
+
+                <label for="attendance_date">ATTENDANCE DATE</label>
+
+                <input
+                    type="text"
+                    id="attendance_date"
+                    name="attendance_date"
+                    placeholder="DD-MM-YYYY"
+                    value="{{ selected_date }}"
+                    required
+                >
+
+            </div>
+
+            <div>
+
+                <label for="hour_number">SELECT HOUR</label>
+
+                <select id="hour_number" name="hour_number" required>
+
+                    <option value="">Select Hour</option>
+
+                    {% for hour in range(1, 9) %}
+
+                    <option value="{{ hour }}"
+                    {% if selected_hour|string == hour|string %}selected{% endif %}>
+                        Hour {{ hour }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <button type="submit">VIEW ATTENDANCE</button>
+
+        </form>
+
+    </div>
+
+    {% if selected_date and selected_hour %}
+
+    <div class="card">
+
+        <h3>
+            Attendance Details - {{ selected_date }} | Hour {{ selected_hour }}
+        </h3>
+
+        {% if students %}
+
+        <form method="POST" action="/admin-view-attendance">
+
+            <input type="hidden" name="attendance_date" value="{{ selected_date }}">
+
+            <input type="hidden" name="hour_number" value="{{ selected_hour }}">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>S.NO</th>
+                            <th>REGISTER NUMBER</th>
+                            <th>STUDENT NAME</th>
+                            <th>DEPARTMENT</th>
+                            <th>YEAR</th>
+                            <th>STATUS</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                        {% set current_status = attendance_map.get(student.id, '') %}
+
+                        <tr>
+
+                            <td>{{ loop.index }}</td>
+
+                            <td>{{ student.register_no }}</td>
+
+                            <td>{{ student.name }}</td>
+
+                            <td>{{ student.department }}</td>
+
+                            <td>{{ student.year }}</td>
+
+                            <td>
+
+                                <input
+                                    type="hidden"
+                                    id="status_{{ student.id }}"
+                                    name="status_{{ student.id }}"
+                                    value="{{ current_status }}"
+                                >
+
+                                <button
+                                    type="button"
+                                    class="attendance-toggle {% if current_status == 'Present' %}present{% elif current_status == 'Absent' %}absent{% else %}not-marked{% endif %}"
+                                    onclick="toggleAttendance(this, '{{ student.id }}')"
+                                >
+
+                                    {% if current_status == 'Present' %}
+
+                                        PRESENT
+
+                                    {% elif current_status == 'Absent' %}
+
+                                        ABSENT
+
+                                    {% else %}
+
+                                        NOT MARKED
+
+                                    {% endif %}
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="actions">
+
+                <button type="submit" class="save-btn">
+                    SAVE ATTENDANCE
+                </button>
+
+            </div>
+
+        </form>
+
+        {% else %}
+
+        <p class="hint">No students found.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+
+flatpickr("#attendance_date", {
+
+    dateFormat: "Y-m-d",
+    altInput: true,
+    altFormat: "d-m-Y",
+    allowInput: true,
+    monthSelectorType: "dropdown"
+
+});
+
+
+function toggleAttendance(button, studentId) {
+
+    const statusInput = document.getElementById("status_" + studentId);
+
+    if (statusInput.value === "Present") {
+
+        statusInput.value = "Absent";
+
+        button.textContent = "ABSENT";
+
+        button.classList.remove("present", "not-marked");
+
+        button.classList.add("absent");
+
+    } else {
+
+        statusInput.value = "Present";
+
+        button.textContent = "PRESENT";
+
+        button.classList.remove("absent", "not-marked");
+
+        button.classList.add("present");
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

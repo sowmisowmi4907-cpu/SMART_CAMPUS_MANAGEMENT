@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #DCEFFA, #F5F9FC, #E8F3FA);
+        }
+
+        .login-box {
+            background: #FFFFFF;
+            width: 400px;
+            max-width: 100%;
+            padding: 40px 35px;
+            border-radius: 18px;
+            border: 1px solid #DCEAF4;
+            border-top: 6px solid #D8B66A;
+            box-shadow: 0 12px 35px rgba(39, 86, 125, 0.14);
+        }
+
+        .login-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #E8F4FC;
+            color: #318BBE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        h2 {
+            text-align: center;
+            color: #173B65;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7A8A9B;
+            font-size: 12px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #294967;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #D4E0E9;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            color: #173B65;
+            background: #FCFEFF;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #318BBE;
+            box-shadow: 0 0 0 3px rgba(49, 139, 190, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, #318BBE, #226F9F);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #226F9F, #173B65);
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #318BBE;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #B8863D;
+        }
+
+        .bottom-line {
+            width: 55px;
+            height: 3px;
+            background: #D8B66A;
+            border-radius: 5px;
+            margin: 25px auto 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="login-icon">♙</div>
+
+        <h2>ADMIN LOGIN</h2>
+        <p class="subtitle">SMART CAMPUS MANAGEMENT SYSTEM</p>
+
+        <form action="/admin-login" method="POST">
+
+            <div class="form-group">
+                <label>USERNAME</label>
+                <input type="text"
+                       name="username"
+                       placeholder="Enter Admin Username"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>PASSWORD</label>
+                <input type="password"
+                       name="password"
+                       placeholder="Enter Admin Password"
+                       required>
+            </div>
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+
+        <a class="back-link" href="/">← Back to Home</a>
+
+        <div class="bottom-line"></div>
+
+    </div>
+
+</body>
+</html>

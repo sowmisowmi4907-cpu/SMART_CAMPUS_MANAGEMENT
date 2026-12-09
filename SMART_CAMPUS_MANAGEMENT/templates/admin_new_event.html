@@ -1,0 +1,385 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create New Event{% endblock %}
+{% block heading %}CREATE NEW EVENT{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<style>
+.new-event-page,
+.new-event-page * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.new-event-page {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+    color: #294967;
+}
+
+.new-event-page .event-container {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #DCEAF4;
+    border-top: 5px solid #D8B66A;
+    box-shadow: 0 5px 20px rgba(39, 86, 125, 0.09);
+}
+
+.new-event-page h2 {
+    text-align: center;
+    color: #173B65;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 10px 0 28px;
+}
+
+.new-event-page .back-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #E8F4FC;
+    color: #287EAE;
+    padding: 10px 17px;
+    border: 1px solid #C9E2F2;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.new-event-page .back-btn:hover {
+    background: #D8B66A;
+    color: white;
+    border-color: #D8B66A;
+}
+
+.new-event-page label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 19px;
+    margin-bottom: 8px;
+    color: #173B65;
+}
+
+.new-event-page input,
+.new-event-page textarea,
+.new-event-page select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D4E0E9;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #294967;
+    background: #FCFEFF;
+    outline: none;
+}
+
+.new-event-page input:focus,
+.new-event-page textarea:focus,
+.new-event-page select:focus {
+    border-color: #318BBE;
+    box-shadow: 0 0 0 3px rgba(49, 139, 190, 0.10);
+}
+
+.new-event-page input[type="text"],
+.new-event-page input[type="file"],
+.new-event-page select {
+    cursor: pointer;
+}
+
+.new-event-page textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.new-event-page .date-input {
+    cursor: pointer;
+    background: #FCFEFF;
+}
+
+.new-event-page .upload-hint {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.new-event-page .section-divider {
+    margin-top: 28px;
+    border: 0;
+    border-top: 1px solid #DCEAF4;
+}
+
+.new-event-page .competition-heading {
+    text-align: left;
+    font-size: 19px;
+    margin: 25px 0 15px;
+    padding-left: 12px;
+    border-left: 4px solid #D8B66A;
+}
+
+.new-event-page .competition-box {
+    background: #F4F9FD;
+    border: 1px solid #D6E7F2;
+    border-left: 4px solid #D8B66A;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 18px;
+}
+
+.new-event-page .competition-box h3 {
+    margin: 0;
+    color: #287EAE;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.new-event-page .time-row {
+    display: flex;
+    gap: 10px;
+}
+
+.new-event-page .time-row select {
+    flex: 1;
+    min-width: 0;
+}
+
+.new-event-page .add-btn {
+    background: #E8F4FC;
+    color: #287EAE;
+    border: 1px solid #B9DCEC;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.new-event-page .add-btn:hover {
+    background: #318BBE;
+    color: white;
+}
+
+.new-event-page .remove-btn {
+    background: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FCA5A5;
+    padding: 9px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.new-event-page .remove-btn:hover {
+    background: #DC2626;
+    color: white;
+}
+
+.new-event-page .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #318BBE, #226F9F);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 28px;
+    transition: 0.3s;
+}
+
+.new-event-page .submit-btn:hover {
+    background: linear-gradient(135deg, #226F9F, #173B65);
+    transform: translateY(-2px);
+}
+
+.new-event-page button {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+@media(max-width: 600px) {
+    .new-event-page {
+        padding: 8px;
+    }
+
+    .new-event-page .event-container {
+        padding: 18px;
+    }
+
+    .new-event-page .time-row {
+        gap: 6px;
+    }
+
+    .new-event-page .time-row select {
+        padding: 10px 5px;
+        font-size: 11px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="new-event-page">
+
+    <div class="event-container">
+
+        <a href="{{ url_for('admin_events') }}" class="back-btn">
+            ← BACK
+        </a>
+
+        <h2>CREATE NEW EVENT</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>EVENT NAME</label>
+
+            <input type="text"
+                   name="title"
+                   placeholder="Enter event name"
+                   required>
+
+            <label>EVENT DATE</label>
+
+            <input type="text"
+                   id="event_date"
+                   name="event_date"
+                   class="date-input"
+                   placeholder="DD-MM-YYYY"
+                   required
+                   readonly>
+
+            <label>EVENT DESCRIPTION</label>
+
+            <textarea name="description"
+                      placeholder="Enter event description"></textarea>
+
+            <label>UPLOAD POSTER / RULES / BROCHURE</label>
+
+            <input type="file"
+                   name="event_files"
+                   accept=".jpg,.jpeg,.png,.pdf"
+                   multiple>
+
+            <p class="upload-hint">
+                Select poster image and PDF files if needed.
+            </p>
+
+            <hr class="section-divider">
+
+            <h2 class="competition-heading">
+                COMPETITION DETAILS
+            </h2>
+
+            <div id="competitionContainer"></div>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addCompetition()">
+                + ADD COMPETITION
+            </button>
+
+            <button type="submit" class="submit-btn">
+                CREATE EVENT
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+    // EVENT DATE CALENDAR
+
+    flatpickr("#event_date", {
+        dateFormat: "d-m-Y",
+        allowInput: false,
+        monthSelectorType: "dropdown"
+    });
+
+
+    // ADD COMPETITION
+
+    let competitionCount = 0;
+
+    function addCompetition() {
+
+        competitionCount++;
+
+        const container =
+            document.getElementById("competitionContainer");
+
+        const box = document.createElement("div");
+
+        box.className = "competition-box";
+
+        box.innerHTML = `
+
+            <h3>COMPETITION ${competitionCount}</h3>
+
+            <label>COMPETITION NAME</label>
+
+            <input type="text"
+                   name="competition_name[]"
+                   placeholder="Enter competition name">
+
+
+            <label>COMPETITION TIME</label>
+
+            <div class="time-row">
+
+                <select name="competition_hour[]">
+                    <option value="">Hours</option>
+                    ${Array.from({length:12}, (_,i) => {
+                        let hour = String(i+1).padStart(2,'0');
+                        return `<option value="${hour}">${hour}</option>`;
+                    }).join('')}
+                </select>
+
+                <select name="competition_minute[]">
+                    <option value="">Minutes</option>
+                    <option value="00">00</option>
+                    <option value="15">15</option>
+                    <option value="30">30</option>
+                    <option value="45">45</option>
+                </select>
+
+                <select name="competition_ampm[]">
+                    <option value="">AM/PM</option>
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                </select>
+
+            </div>
+
+
+            <label>VENUE</label>
+
+            <input type="text"
+                   name="competition_venue[]"
+                   placeholder="Enter venue">
+
+
+            <button type="button"
+                    class="remove-btn"
+                    onclick="this.parentElement.remove()">
+                REMOVE COMPETITION
+            </button>
+
+        `;
+
+        container.appendChild(box);
+    }
+</script>
+{% endblock %}

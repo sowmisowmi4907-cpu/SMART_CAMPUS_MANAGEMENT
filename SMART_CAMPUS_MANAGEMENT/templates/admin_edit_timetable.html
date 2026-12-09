@@ -1,0 +1,538 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Timetable{% endblock %}
+{% block heading %}EDIT III YEAR - CSE TIMETABLE{% endblock %}
+
+{% block extra_head %}
+
+<style>
+
+.timetable-page,
+.timetable-page * {
+    font-family: 'Poppins', sans-serif !important;
+    box-sizing: border-box;
+}
+
+.timetable-page {
+    max-width: 1250px;
+    margin: 20px auto;
+    color: #31546D;
+}
+
+/* PAGE HEADER */
+
+.timetable-header {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    border-left: 5px solid #D8B66A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.timetable-header h2 {
+    margin: 0;
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.timetable-page .back {
+    background: white;
+    color: #318BBE;
+    padding: 10px 17px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #D8B66A;
+    transition: 0.3s;
+}
+
+.timetable-page .back:hover {
+    background: #FFF9EB;
+    color: #9B7538;
+}
+
+/* CARDS */
+
+.timetable-page .card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 22px;
+    border: 1px solid #E8D5A9;
+    box-shadow: 0 4px 15px rgba(65,140,185,0.08);
+}
+
+.timetable-page .card > h3 {
+    color: #397DA6;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 22px;
+    padding-bottom: 13px;
+    border-bottom: 2px solid #E8D5A9;
+}
+
+/* MESSAGES */
+
+.timetable-page .message {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-radius: 7px;
+}
+
+.timetable-page .ok {
+    color: #166534;
+    background: #DCFCE7;
+    border: 1px solid #86EFAC;
+}
+
+.timetable-page .error {
+    color: #991B1B;
+    background: #FEE2E2;
+    border: 1px solid #FCA5A5;
+}
+
+/* FORM */
+
+.timetable-page form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.timetable-page .field {
+    flex: 1;
+    min-width: 160px;
+}
+
+.timetable-page .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #315D7A;
+}
+
+.timetable-page select,
+.timetable-page input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #C9DFEC;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #31546D;
+    font-size: 12px;
+    outline: none;
+}
+
+.timetable-page select:focus,
+.timetable-page input:focus {
+    border-color: #55A9D8;
+    box-shadow: 0 0 0 3px rgba(85,169,216,0.12);
+}
+
+.timetable-page .save-btn {
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    border: 1px solid #D8B66A;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.timetable-page .save-btn:hover {
+    background: linear-gradient(135deg, #B8863D, #D8B66A);
+}
+
+.timetable-page .hint {
+    color: #71899B;
+    font-size: 12px;
+    margin-top: 17px;
+    line-height: 1.8;
+    background: #F0F7FC;
+    padding: 12px 15px;
+    border-left: 3px solid #D8B66A;
+    border-radius: 5px;
+}
+
+/* WEEKLY TIMETABLE */
+
+.timetable-page .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 9px;
+}
+
+.timetable-page table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    background: white;
+}
+
+.timetable-page th,
+.timetable-page td {
+    border: 1px solid #DCEAF3;
+    padding: 11px 8px;
+    text-align: center;
+    font-size: 11px;
+}
+
+.timetable-page th {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.timetable-page td {
+    color: #31546D;
+    background: white;
+}
+
+.timetable-page tbody tr:nth-child(even) td {
+    background: #F0F8FD;
+}
+
+.timetable-page td:first-child {
+    font-weight: 800;
+    color: #397DA6;
+    background: #E4F2FA;
+    min-width: 100px;
+}
+
+.timetable-page .subject {
+    color: #397DA6;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.timetable-page .faculty {
+    font-size: 10px;
+    color: #71899B;
+    margin-top: 5px;
+}
+
+.timetable-page .edit-link {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 6px 10px;
+    background: #FFF9EB;
+    color: #9B7538;
+    border: 1px solid #D8B66A;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.timetable-page .edit-link:hover {
+    background: #D8B66A;
+    color: white;
+}
+
+@media(max-width: 700px) {
+
+    .timetable-page .card {
+        padding: 16px;
+    }
+
+    .timetable-page form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .timetable-page .field {
+        width: 100%;
+    }
+
+    .timetable-page .save-btn {
+        width: 100%;
+    }
+
+    .timetable-header h2 {
+        font-size: 15px;
+    }
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="timetable-page">
+
+    <header class="timetable-header">
+
+        <h2>EDIT III YEAR - CSE TIME TABLE</h2>
+
+        <a class="back" href="/admin-timetable-menu">BACK</a>
+
+    </header>
+
+
+    <!-- ADD / UPDATE TIMETABLE -->
+
+    <div class="card">
+
+        <h3>ADD / UPDATE TIMETABLE BLOCK</h3>
+
+        {% if saved %}
+
+        <p class="message ok">
+            TIMETABLE BLOCK SAVED SUCCESSFULLY!
+        </p>
+
+        {% endif %}
+
+        {% if error %}
+
+        <p class="message error">
+            {{ error }}
+        </p>
+
+        {% endif %}
+
+        <form method="POST" action="/admin-edit-timetable">
+
+            <div class="field">
+
+                <label>DAY</label>
+
+                <select name="day_name"
+                        onchange="this.form.method='GET';this.form.submit()">
+
+                    {% for day in days %}
+
+                    <option value="{{ day }}"
+                    {% if selected_day==day %}selected{% endif %}>
+                        {{ day }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>START PERIOD</label>
+
+                <select name="period_no"
+                        onchange="this.form.method='GET';this.form.submit()">
+
+                    {% for number,timing in periods %}
+
+                    <option value="{{ number }}"
+                    {% if selected_period==number %}selected{% endif %}>
+                        Period {{ number }} - {{ timing }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>SUBJECT</label>
+
+                <input
+                    name="subject_name"
+                    placeholder="Example: In-House Project"
+                    value="{{ edit_item.subject_name if edit_item else '' }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>FACULTY</label>
+
+                <input
+                    name="faculty_name"
+                    placeholder="Faculty name / initials"
+                    value="{{ edit_item.faculty_name if edit_item else '' }}"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>CONTINUOUS HOURS</label>
+
+                <select name="duration_hours" required>
+
+                    {% for n in range(1,9) %}
+
+                    <option value="{{ n }}"
+                    {% if edit_item and edit_item.duration_hours==n %}
+                        selected
+                    {% elif not edit_item and n==1 %}
+                        selected
+                    {% endif %}>
+                        {{ n }} Hour{% if n>1 %}s{% endif %}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="save-btn">
+                SAVE TIMETABLE
+            </button>
+
+        </form>
+
+
+        <p class="hint">
+            Example: Start Period 2 + 4 Hours = one continuous block covering
+            Periods 2, 3, 4 and 5. Existing blocks cannot overlap.
+        </p>
+
+    </div>
+
+
+    <!-- WEEKLY TIMETABLE -->
+
+    <div class="card">
+
+        <h3>WEEKLY TIME TABLE - CLICK A START PERIOD TO EDIT</h3>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>DAY</th>
+
+                        {% for number,timing in periods %}
+
+                        <th>
+                            {{ number }}<br>
+                            {{ timing }}
+                        </th>
+
+                        {% endfor %}
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for day in days %}
+
+                    <tr>
+
+                        <td>{{ day }}</td>
+
+                        {% set ns=namespace(skip_until=1) %}
+
+                        {% for number,timing in periods %}
+
+                            {% if number >= ns.skip_until %}
+
+                                {% set item=timetable_map.get((day,number)) %}
+
+                                {% if item %}
+
+                                <td colspan="{{ item.duration_hours }}">
+
+                                    <div class="subject">
+                                        {{ item.subject_name }}
+                                    </div>
+
+                                    <div class="faculty">
+                                        {{ item.faculty_name }}
+                                    </div>
+
+                                    <a class="edit-link"
+                                       href="{{ url_for('admin_edit_timetable',day_name=day,period_no=number) }}">
+
+                                        EDIT BLOCK ({{ item.duration_hours }}H)
+
+                                    </a>
+
+                                </td>
+
+                                {% set ns.skip_until=number+item.duration_hours %}
+
+                                {% else %}
+
+                                <td>
+
+                                    -
+
+                                    <br>
+
+                                    <a class="edit-link"
+                                       href="{{ url_for('admin_edit_timetable',day_name=day,period_no=number) }}">
+
+                                        ADD
+
+                                    </a>
+
+                                </td>
+
+                                {% set ns.skip_until=number+1 %}
+
+                                {% endif %}
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <p class="hint">
+            Break: 11:00–11:10 AM |
+            Lunch: 12:50–1:30 PM |
+            Break: 3:10–3:20 PM
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

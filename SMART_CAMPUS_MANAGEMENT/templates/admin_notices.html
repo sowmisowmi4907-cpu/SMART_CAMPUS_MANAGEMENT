@@ -1,0 +1,474 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Notice Management{% endblock %}
+{% block heading %}NOTICE MANAGEMENT{% endblock %}
+
+{% block extra_head %}
+<style>
+.notice-page,
+.notice-page * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.notice-page {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 15px;
+    color: #294967;
+}
+
+.notice-page .welcome {
+    margin-bottom: 25px;
+}
+
+.notice-page .welcome h2 {
+    margin: 0 0 8px;
+    color: #173B65;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.notice-page .welcome p {
+    color: #718096;
+    margin: 0;
+    font-size: 13px;
+}
+
+.notice-page .form-card,
+.notice-page .notices-card {
+    background: #FFFFFF;
+    padding: 28px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(39, 86, 125, 0.08);
+    border: 1px solid #DCEAF4;
+    border-top: 4px solid #D8B66A;
+}
+
+.notice-page .section-title {
+    color: #173B65;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.notice-page .section-description {
+    color: #718096;
+    font-size: 12px;
+    margin: 0 0 23px;
+}
+
+.notice-page label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 9px;
+    color: #294967;
+}
+
+.notice-page input[type="text"],
+.notice-page textarea {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #D4E0E9;
+    border-radius: 9px;
+    font-size: 13px;
+    color: #294967;
+    background: #FCFEFF;
+    outline: none;
+}
+
+.notice-page input:focus,
+.notice-page textarea:focus {
+    border-color: #318BBE;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(49,139,190,0.10);
+}
+
+.notice-page textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.notice-page .upload-box {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 22px;
+    border: 2px dashed #A9CDE2;
+    border-radius: 10px;
+    background: #F4F9FD;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.notice-page .upload-label {
+    display: inline-block;
+    background: #318BBE;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0;
+    transition: 0.3s;
+}
+
+.notice-page .upload-label:hover {
+    background: #226F9F;
+}
+
+.notice-page #file-name {
+    color: #718096;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.notice-page .file-help {
+    color: #718096;
+    font-size: 11px;
+    margin: -12px 0 20px;
+    line-height: 1.7;
+}
+
+.notice-page .post-btn {
+    background: linear-gradient(120deg, #318BBE, #226F9F);
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.notice-page .post-btn:hover {
+    background: #173B65;
+    transform: translateY(-2px);
+}
+
+.notice-page .notice-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.notice-page .notice-heading h3 {
+    color: #173B65;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.notice-page .view-btn {
+    background: #E8F4FC;
+    color: #287EAE;
+    padding: 11px 18px;
+    border: 1px solid #C9E2F2;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.notice-page .view-btn:hover {
+    background: #D8B66A;
+    color: white;
+    border-color: #D8B66A;
+}
+
+.notice-page .notice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.notice-page .notice {
+    border: 1px solid #DCEAF4;
+    border-top: 3px solid #D8B66A;
+    border-radius: 12px;
+    padding: 19px;
+    background: white;
+    min-width: 0;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.notice-page .notice:hover {
+    box-shadow: 0 5px 15px rgba(39,86,125,0.10);
+    transform: translateY(-2px);
+}
+
+.notice-page .notice h4 {
+    color: #287EAE;
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.notice-page .notice p {
+    color: #52677A;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.notice-page .notice img {
+    width: 100%;
+    height: 175px;
+    object-fit: contain;
+    background: #F4F9FD;
+    border: 1px solid #DCEAF4;
+    border-radius: 9px;
+    margin: 10px 0;
+}
+
+.notice-page .attachment {
+    margin-top: 12px;
+    padding: 12px;
+    background: #F0F7FC;
+    border: 1px solid #C9E2F2;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.notice-page .attachment a {
+    color: #287EAE;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.notice-page .attachment a:hover {
+    color: #B8863D;
+    text-decoration: underline;
+}
+
+.notice-page .attachment p {
+    margin-bottom: 0;
+    font-size: 11px;
+}
+
+.notice-page .posted {
+    color: #718096;
+    font-size: 11px;
+    border-top: 1px solid #DCEAF4;
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.notice-page .delete-btn {
+    background: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FCA5A5;
+    padding: 10px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 11px;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.notice-page .delete-btn:hover {
+    background: #DC2626;
+    color: white;
+}
+
+.notice-page .empty {
+    text-align: center;
+    color: #718096;
+    font-size: 13px;
+    padding: 30px 10px;
+    background: #F4F9FD;
+    border-radius: 10px;
+    border: 1px dashed #C9E2F2;
+}
+
+@media(max-width: 700px) {
+    .notice-page .notice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notice-page .form-card,
+    .notice-page .notices-card {
+        padding: 18px;
+    }
+
+    .notice-page .notice-heading {
+        align-items: flex-start;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="notice-page">
+
+    <div class="welcome">
+        <h2>Notice Management</h2>
+        <p>Create and manage college announcements.</p>
+    </div>
+
+    <div class="form-card">
+
+        <h3 class="section-title">Create New Notice</h3>
+
+        <p class="section-description">
+            Share important information with all students.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Notice Title</label>
+
+            <input type="text"
+                   name="title"
+                   placeholder="Enter notice title"
+                   required>
+
+            <label>Notice Description</label>
+
+            <textarea name="description"
+                      placeholder="Write your notice details here..."
+                      required></textarea>
+
+            <label>Upload Attachment (Optional)</label>
+
+            <div class="upload-box">
+
+                <label for="notice_file" class="upload-label">
+                    CHOOSE FILE
+                </label>
+
+                <input type="file"
+                       id="notice_file"
+                       name="notice_file"
+                       accept=".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.csv,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt,.ods,.odp,.rtf,.zip"
+                       hidden>
+
+                <span id="file-name">No file selected</span>
+
+            </div>
+
+            <p class="file-help">
+                Supported files: Images, PDF, Word, Excel, PowerPoint,
+                TXT, CSV and ZIP. Maximum size: 10 MB.
+            </p>
+
+            <button type="submit" class="post-btn">
+                POST NOTICE
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="notices-card">
+
+        <div class="notice-heading">
+            <h3>Published Notices</h3>
+
+            <a href="{{ url_for('admin_notices', view='all') }}"
+               class="view-btn">
+                VIEW ALL NOTICES
+            </a>
+        </div>
+
+        {% if show_all %}
+
+            {% if notices %}
+
+            <div class="notice-grid">
+
+                {% for notice in notices %}
+
+                <div class="notice">
+
+                    <h4>{{ notice.title }}</h4>
+
+                    <p>{{ notice.description }}</p>
+
+                    {% if notice.image_filename %}
+
+                    <img src="{{ url_for('static', filename='uploads/notices/' + notice.image_filename) }}"
+                         alt="Notice Image">
+
+                    {% endif %}
+
+                    {% if notice.file_filename %}
+
+                    <div class="attachment">
+                        <a href="{{ url_for('notice_download', notice_id=notice.id) }}">
+                            ↓ DOWNLOAD ATTACHMENT
+                        </a>
+                        <p>{{ notice.original_file_name }}</p>
+                    </div>
+
+                    {% endif %}
+
+                    <div class="posted">
+                        Posted: {{ notice.created_at }}
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_notice', notice_id=notice.id) }}"
+                          onsubmit="return confirm('Are you sure you want to delete this notice?');">
+
+                        <button type="submit" class="delete-btn">
+                            DELETE NOTICE
+                        </button>
+
+                    </form>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+                No notices have been published yet.
+            </div>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="empty">
+                Click VIEW ALL NOTICES to see all published notices.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script>
+    const fileInput = document.getElementById("notice_file");
+    const fileName = document.getElementById("file-name");
+
+    fileInput.addEventListener("change", function() {
+        if (this.files.length > 0) {
+            fileName.textContent = this.files[0].name;
+        } else {
+            fileName.textContent = "No file selected";
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,442 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+{% block heading %}STUDENT DASHBOARD{% endblock %}
+
+{% block extra_head %}
+<style>
+    .dashboard-welcome {
+        position: relative;
+        min-height: 230px;
+        padding: 35px;
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(90deg, rgba(20,65,95,.92), rgba(35,110,150,.55)),
+            url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=85");
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 8px 22px rgba(40,100,140,.15);
+        margin-bottom: 28px;
+    }
+
+    .welcome-text {
+        position: relative;
+        z-index: 2;
+        color: white;
+        max-width: 600px;
+    }
+
+    .welcome-text h1 {
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .welcome-text p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #F1F8FC;
+    }
+
+    .welcome-tag {
+        display: inline-block;
+        background: #E7C985;
+        color: #31546D;
+        padding: 7px 15px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .section-heading {
+        color: #397DA6;
+        font-size: 20px;
+        font-weight: 800;
+        margin: 25px 0 17px;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .dashboard-card {
+        display: block;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        border: 1px solid #E0EDF5;
+        box-shadow: 0 5px 16px rgba(55,110,145,.08);
+        transition: .3s;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(55,110,145,.15);
+        border-color: #D8B66A;
+    }
+
+    .card-image {
+        height: 145px;
+        overflow: hidden;
+        position: relative;
+        background: #DCEEF8;
+    }
+
+    .card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: .4s;
+    }
+
+    .dashboard-card:hover .card-image img {
+        transform: scale(1.06);
+    }
+
+    .card-content {
+        padding: 19px;
+    }
+
+    .card-content h3 {
+        color: #397DA6;
+        font-size: 15px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .card-content p {
+        color: #71889A;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .card-link {
+        display: inline-block;
+        margin-top: 13px;
+        color: #A47A35;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .notice-badge,
+    .complaint-badge {
+        display: inline-block;
+        margin-left: 5px;
+        background: #D8A94E;
+        color: white;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 4px 8px;
+        border-radius: 20px;
+        vertical-align: middle;
+    }
+
+    .date-reminder {
+        margin-top: 18px;
+        padding: 13px 16px;
+        background: #FFF9EB;
+        border-left: 4px solid #D8B66A;
+        border-radius: 9px;
+        color: #795D2D;
+        font-size: 12px;
+    }
+
+    .date-reminder p {
+        margin: 5px 0;
+    }
+
+    .reminder-title {
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .dashboard-bottom {
+        margin-top: 25px;
+        padding: 20px;
+        background: white;
+        border: 1px solid #E8D5A9;
+        border-radius: 13px;
+        color: #52758E;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    @media(max-width: 1000px) {
+        .dashboard-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 600px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-welcome {
+            min-height: 190px;
+            padding: 23px;
+        }
+
+        .welcome-text h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- WELCOME BANNER -->
+
+<section class="dashboard-welcome">
+
+    <div class="welcome-text">
+
+        <span class="welcome-tag">STUDENT PORTAL</span>
+
+        <h1>Welcome, {{ student_name }}!</h1>
+
+        <p>
+            Welcome to your Smart Campus Student Dashboard.
+            Access your academic details, college updates,
+            events and other student services in one place.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- NOTICE REMINDERS -->
+
+{% if upcoming_notices %}
+
+<div class="date-reminder">
+
+    <div class="reminder-title">UPCOMING REMINDERS</div>
+
+    {% for notice in upcoming_notices %}
+
+        <p>
+            <strong>{{ notice.title }}</strong>
+
+            {% if notice.event_date %}
+                - {{ notice.event_date.strftime('%d %b %Y') }}
+            {% endif %}
+        </p>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+<!-- DASHBOARD CARDS -->
+
+<h2 class="section-heading">STUDENT SERVICES</h2>
+
+<section class="dashboard-grid">
+
+    <!-- STUDENT PROFILE -->
+
+    <a href="/complete-profile" class="dashboard-card">
+
+        <div class="card-image">
+            <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80"
+                alt="Student Profile">
+        </div>
+
+        <div class="card-content">
+
+            <h3>STUDENT PROFILE</h3>
+
+            <p>View and manage your personal and academic details.</p>
+
+            <span class="card-link">VIEW PROFILE →</span>
+
+        </div>
+
+    </a>
+
+
+    <!-- ATTENDANCE -->
+
+    <a href="/student-attendance" class="dashboard-card">
+
+        <div class="card-image">
+            <img
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80"
+                alt="Student Attendance">
+        </div>
+
+        <div class="card-content">
+
+            <h3>ATTENDANCE</h3>
+
+            <p>Check your attendance records and percentage.</p>
+
+            <span class="card-link">VIEW ATTENDANCE →</span>
+
+        </div>
+
+    </a>
+
+
+    <!-- MARKS -->
+
+    <a href="/student-marks" class="dashboard-card">
+
+        <div class="card-image">
+            <img
+                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80"
+                alt="Student Marks">
+        </div>
+
+        <div class="card-content">
+
+            <h3>MARKS</h3>
+
+            <p>View your semester marks and assessment results.</p>
+
+            <span class="card-link">VIEW MARKS →</span>
+
+        </div>
+
+    </a>
+
+
+    <!-- NOTICES -->
+
+    <a href="/student-notices" class="dashboard-card">
+
+        <div class="card-image">
+            <img
+                src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=700&q=80"
+                alt="College Notices">
+        </div>
+
+        <div class="card-content">
+
+            <h3>
+                NOTICES
+
+                {% if notice_count and notice_count > 0 %}
+                    <span class="notice-badge">
+                        NEW {{ notice_count }}
+                    </span>
+                {% endif %}
+
+            </h3>
+
+            <p>Read important college announcements and updates.</p>
+
+            <span class="card-link">VIEW NOTICES →</span>
+
+        </div>
+
+    </a>
+
+
+    <!-- EVENTS -->
+
+    <a href="/student-events" class="dashboard-card">
+
+        <div class="card-image">
+            <img
+                src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80"
+                alt="College Events">
+        </div>
+
+        <div class="card-content">
+
+            <h3>EVENTS</h3>
+
+            <p>Explore upcoming college events and competitions.</p>
+
+            <span class="card-link">VIEW EVENTS →</span>
+
+        </div>
+
+    </a>
+
+
+    <!-- TIMETABLE -->
+
+    <a href="/student-timetable" class="dashboard-card">
+
+        <div class="card-image">
+            <img
+                src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=700&q=80"
+                alt="Class Timetable">
+        </div>
+
+        <div class="card-content">
+
+            <h3>TIMETABLE</h3>
+
+            <p>Check your daily class schedule and subjects.</p>
+
+            <span class="card-link">VIEW TIMETABLE →</span>
+
+        </div>
+
+    </a>
+
+
+    <!-- COMPLAINTS -->
+
+    <a href="/student-complaint-menu" class="dashboard-card">
+
+        <div class="card-image">
+            <img
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80"
+                alt="Student Support">
+        </div>
+
+        <div class="card-content">
+
+            <h3>
+
+                COMPLAINTS
+
+                {% if complaint_count and complaint_count > 0 %}
+                    <span class="complaint-badge">
+                        {{ complaint_count }} NEW MSG
+                    </span>
+                {% endif %}
+
+            </h3>
+
+            <p>Submit complaints and check their current status.</p>
+
+            <span class="card-link">VIEW COMPLAINTS →</span>
+
+        </div>
+
+    </a>
+
+</section>
+
+
+<div class="dashboard-bottom">
+
+    SMART CAMPUS MANAGEMENT SYSTEM
+    <br>
+    Your Academic Information and Campus Services in One Place.
+
+</div>
+
+{% endblock %}

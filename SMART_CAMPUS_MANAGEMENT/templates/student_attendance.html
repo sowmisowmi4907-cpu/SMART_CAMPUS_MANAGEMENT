@@ -1,0 +1,256 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Attendance{% endblock %}
+{% block heading %}MY ATTENDANCE{% endblock %}
+
+{% block extra_head %}
+<style>
+.attendance-page,
+.attendance-page * {
+    font-family: 'Poppins', sans-serif !important;
+    box-sizing: border-box;
+}
+
+.attendance-page {
+    min-height: calc(100vh - 100px);
+    padding: 25px 15px;
+    background: #F0F7FC;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 10px auto;
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #DCEAF4;
+    border-top: 5px solid #D8B66A;
+    box-shadow: 0 8px 25px rgba(40,75,120,0.09);
+}
+
+h1 {
+    text-align: center;
+    color: #397DA6;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718A9D;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #F3F8FE;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #DCEAF4;
+    border-bottom: 3px solid #75A9DF;
+}
+
+.card h3 {
+    color: #52758E;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    color: #315F91;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.percentage {
+    background: #FFFDF7;
+    border: 1px solid #E8D5A9;
+    border-bottom: 3px solid #D8B66A;
+}
+
+.percentage h2 {
+    color: #A47B35;
+}
+
+.section-title {
+    color: #397DA6;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 9px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid #DCE6EF;
+    text-align: center;
+    font-size: 13px;
+}
+
+th {
+    background: #397DA6;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+    background: #F3F8FE;
+}
+
+tbody tr:hover {
+    background: #FFF9EB;
+}
+
+td {
+    color: #40576B;
+}
+
+.present {
+    color: #16834A;
+    font-weight: 800;
+}
+
+.absent {
+    color: #D04444;
+    font-weight: 800;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #315F91;
+    color: #FFFFFF;
+    text-decoration: none;
+    border: 1px solid #D8B66A;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.back:hover {
+    background: #24466F;
+}
+
+.empty {
+    text-align: center;
+    color: #718A9D;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+    .attendance-page {
+        padding: 15px 8px;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 17px 10px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="attendance-page">
+
+    <div class="container">
+
+        <h1>MY ATTENDANCE</h1>
+        <p class="subtitle">Your Personal Attendance Report</p>
+
+        <div class="summary">
+
+            <div class="card">
+                <h3>TOTAL HOURS</h3>
+                <h2>{{ total_hours }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>PRESENT HOURS</h3>
+                <h2>{{ present_hours }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>ABSENT HOURS</h3>
+                <h2>{{ absent_hours }}</h2>
+            </div>
+
+            <div class="card percentage">
+                <h3>ATTENDANCE PERCENTAGE</h3>
+                <h2>{{ percentage }}%</h2>
+            </div>
+
+        </div>
+
+        <h3 class="section-title">ATTENDANCE DETAILS</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DATE</th>
+                        <th>HOUR</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in attendance_records %}
+                    <tr>
+                        <td>{{ record.attendance_date }}</td>
+                        <td>Hour {{ record.hour_number }}</td>
+
+                        <td class="{% if record.status == 'Present' %}present{% else %}absent{% endif %}">
+                            {{ record.status }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="empty">
+                            No Attendance Records Found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/student-dashboard" class="back">
+            BACK TO DASHBOARD
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}

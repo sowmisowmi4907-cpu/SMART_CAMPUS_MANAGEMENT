@@ -1,0 +1,316 @@
+
+{% extends "base.html" %}
+
+{% block title %}Event Registrations{% endblock %}
+{% block heading %}REGISTERED STUDENTS{% endblock %}
+
+{% block extra_head %}
+
+<style>
+
+.registrations-page,
+.registrations-page * {
+    font-family: 'Poppins', sans-serif !important;
+    box-sizing: border-box;
+}
+
+.registrations-page {
+    max-width: 1250px;
+    margin: 20px auto;
+    color: #31546D;
+}
+
+/* PAGE HEADER */
+
+.registrations-page .page-header {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    border-left: 5px solid #D8B66A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.registrations-page .page-header h2 {
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.registrations-page .back {
+    background: white;
+    color: #318BBE;
+    padding: 10px 17px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #D8B66A;
+    transition: 0.3s;
+}
+
+.registrations-page .back:hover {
+    background: #FFF9EB;
+    color: #9B7538;
+}
+
+/* CARD */
+
+.registrations-page .card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #E8D5A9;
+    box-shadow: 0 4px 15px rgba(65,140,185,0.08);
+}
+
+.registrations-page .event-title {
+    color: #397DA6;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 18px;
+    padding-bottom: 13px;
+    border-bottom: 2px solid #E8D5A9;
+}
+
+/* EVENT INFORMATION */
+
+.registrations-page .event-info {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.registrations-page .info-box {
+    flex: 1;
+    min-width: 200px;
+    background: #F0F7FC;
+    border: 1px solid #D6EAF6;
+    border-left: 4px solid #D8B66A;
+    padding: 15px 18px;
+    border-radius: 8px;
+}
+
+.registrations-page .info-label {
+    display: block;
+    color: #71899B;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.registrations-page .info-value {
+    color: #397DA6;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* TABLE */
+
+.registrations-page .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 9px;
+}
+
+.registrations-page table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+.registrations-page th,
+.registrations-page td {
+    border: 1px solid #DCEAF3;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 11px;
+}
+
+.registrations-page th {
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.registrations-page td {
+    color: #31546D;
+    background: white;
+}
+
+.registrations-page tbody tr:nth-child(even) td {
+    background: #F0F8FD;
+}
+
+.registrations-page tbody tr:hover td {
+    background: #FFF9EB;
+}
+
+/* EMPTY MESSAGE */
+
+.registrations-page .empty {
+    text-align: center;
+    padding: 30px 15px;
+    color: #71899B;
+    font-size: 13px;
+    background: #F0F7FC;
+    border: 1px dashed #C9DFEC;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .registrations-page .card {
+        padding: 15px;
+    }
+
+    .registrations-page .page-header {
+        padding: 17px;
+    }
+
+    .registrations-page .page-header h2 {
+        font-size: 15px;
+    }
+
+    .registrations-page .event-info {
+        flex-direction: column;
+    }
+
+    .registrations-page .info-box {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="registrations-page">
+
+    <header class="page-header">
+
+        <h2>REGISTERED STUDENTS</h2>
+
+        <a href="/admin-events" class="back">BACK</a>
+
+    </header>
+
+
+    <div class="card">
+
+        <h3 class="event-title">{{ event.title }}</h3>
+
+
+        <div class="event-info">
+
+            <div class="info-box">
+
+                <span class="info-label">EVENT DATE</span>
+
+                <span class="info-value">
+                    {{ event.event_date }}
+                </span>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <span class="info-label">TOTAL REGISTRATIONS</span>
+
+                <span class="info-value">
+                    {{ registrations|length }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        {% if registrations %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>S.NO</th>
+                        <th>REGISTER NUMBER</th>
+                        <th>STUDENT NAME</th>
+                        <th>DEPARTMENT</th>
+                        <th>YEAR</th>
+                        <th>COMPETITION</th>
+                        <th>PARTICIPATION</th>
+                        <th>ADDITIONAL DETAILS</th>
+                        <th>REGISTERED DATE</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for student in registrations %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ student.register_no }}</td>
+
+                        <td>{{ student.name }}</td>
+
+                        <td>{{ student.department }}</td>
+
+                        <td>{{ student.year }}</td>
+
+                        <td>{{ student.competition_name }}</td>
+
+                        <td>{{ student.participation_type }}</td>
+
+                        <td>{{ student.additional_details or '-' }}</td>
+
+                        <td>{{ student.registered_at }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No students have registered for this event yet.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

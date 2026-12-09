@@ -1,0 +1,190 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Profile{% endblock %}
+{% block heading %}STUDENT PROFILE{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<style>
+.profile-page,
+.profile-page * {
+    font-family: 'Poppins', sans-serif !important;
+    box-sizing: border-box;
+}
+
+.profile-page {
+    min-height: calc(100vh - 100px);
+    padding: 30px 20px;
+    background: #F0F7FC;
+}
+
+.profile-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 10px auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #DCEAF4;
+    border-top: 5px solid #D8B66A;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(40, 75, 120, 0.09);
+}
+
+.profile-container h2 {
+    text-align: center;
+    color: #397DA6;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.profile-subtitle {
+    text-align: center;
+    color: #718A9D;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.profile-page label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    color: #344B68;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-page input,
+.profile-page select,
+.profile-page textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #D5E1EF;
+    border-radius: 8px;
+    background: #FAFCFF;
+    color: #34445C;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.profile-page input:focus,
+.profile-page select:focus,
+.profile-page textarea:focus {
+    border-color: #75A9DF;
+    box-shadow: 0 0 0 3px rgba(117, 169, 223, 0.13);
+    background: #FFFFFF;
+}
+
+.profile-page textarea {
+    resize: vertical;
+}
+
+.profile-page button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 28px;
+    background: #315F91;
+    color: #FFFFFF;
+    border: 1px solid #D8B66A;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.profile-page button:hover {
+    background: #24466F;
+    box-shadow: 0 4px 12px rgba(36, 70, 111, 0.18);
+}
+
+@media(max-width: 600px) {
+    .profile-page {
+        padding: 18px 10px;
+    }
+
+    .profile-container {
+        padding: 23px 18px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+
+    <div class="profile-container">
+
+        <h2>STUDENT PROFILE</h2>
+        <p class="profile-subtitle">
+            View and update your personal details.
+        </p>
+
+        <form method="POST" action="/complete-profile">
+
+            <label>DATE OF BIRTH</label>
+            <input
+                type="text"
+                id="dob"
+                name="dob"
+                placeholder="DD-MM-YYYY"
+                value="{{ student.dob.strftime('%Y-%m-%d') if student and student.dob else '' }}"
+                required
+            >
+
+            <label>GENDER</label>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male" {% if student and student.gender == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if student and student.gender == 'Female' %}selected{% endif %}>Female</option>
+                <option value="Other" {% if student and student.gender == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+
+            <label>EMAIL ID</label>
+            <input
+                type="email"
+                name="email"
+                value="{{ student.email if student and student.email else '' }}"
+                required
+            >
+
+            <label>MOBILE NUMBER</label>
+            <input
+                type="tel"
+                name="phone"
+                value="{{ student.phone if student and student.phone else '' }}"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                placeholder="Enter 10 digit number"
+                required
+            >
+
+            <label>ADDRESS</label>
+            <textarea
+                name="address"
+                rows="4"
+                placeholder="Enter your address"
+                required>{{ student.address if student and student.address else '' }}</textarea>
+
+            <button type="submit">SAVE PROFILE</button>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+flatpickr("#dob", {
+    dateFormat: "Y-m-d",
+    altInput: true,
+    altFormat: "d-m-Y",
+    allowInput: true,
+    monthSelectorType: "dropdown",
+    maxDate: "today"
+});
+</script>
+{% endblock %}

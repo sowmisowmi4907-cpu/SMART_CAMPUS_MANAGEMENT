@@ -1,0 +1,256 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Complaints{% endblock %}
+{% block heading %}MY COMPLAINTS{% endblock %}
+
+{% block extra_head %}
+<style>
+    .complaints-container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 25px auto;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .complaints-card {
+        width: 100%;
+        background: #FFFFFF;
+        padding: 25px;
+        border-radius: 16px;
+        border: 1px solid #E2EAF3;
+        border-top: 4px solid #D8B66A;
+        box-shadow: 0 5px 18px rgba(30, 64, 100, 0.07);
+        box-sizing: border-box;
+    }
+
+    .section-title {
+        text-align: center;
+        color: #174A78;
+        font-size: 20px;
+        font-weight: 800;
+        margin: 0 0 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #E7C985;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 10px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        min-width: 850px;
+    }
+
+    th, td {
+        padding: 14px 12px;
+        border: 1px solid #E2EAF3;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    th {
+        background: #174A78;
+        color: white;
+        font-weight: 800;
+        font-size: 12px;
+    }
+
+    td {
+        color: #35445A;
+        background: #FFFFFF;
+        overflow-wrap: anywhere;
+    }
+
+    tbody tr:nth-child(even) td {
+        background: #F5F9FD;
+    }
+
+    .pending,
+    .in-process,
+    .resolved {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .pending {
+        background: #FEF3C7;
+        color: #92400E;
+        border: 1px solid #FCD34D;
+    }
+
+    .in-process {
+        background: #DBEAFE;
+        color: #1D4ED8;
+        border: 1px solid #93C5FD;
+    }
+
+    .resolved {
+        background: #DCFCE7;
+        color: #166534;
+        border: 1px solid #86EFAC;
+    }
+
+    .empty {
+        text-align: center;
+        padding: 25px;
+        color: #718096;
+        font-weight: 600;
+    }
+
+    .delete-btn {
+        padding: 9px 16px;
+        background: #DC2626;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-weight: 800;
+        font-size: 11px;
+        cursor: pointer;
+    }
+
+    .delete-btn:hover {
+        background: #B91C1C;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .back {
+        display: inline-block;
+        padding: 12px 18px;
+        background: #174A78;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        border: 1px solid #D8B66A;
+        transition: 0.2s;
+    }
+
+    .back:hover {
+        background: #0F3558;
+    }
+
+    @media (max-width: 600px) {
+        .complaints-container {
+            padding: 5px;
+        }
+
+        .complaints-card {
+            padding: 12px;
+        }
+
+        .section-title {
+            font-size: 17px;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+        .back {
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="complaints-container">
+
+    <div class="complaints-card">
+
+        <h2 class="section-title">VIEW MY COMPLAINTS</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.NO</th>
+                        <th>SUBJECT</th>
+                        <th>CATEGORY</th>
+                        <th>DESCRIPTION</th>
+                        <th>DATE</th>
+                        <th>STATUS</th>
+                        <th>DELETE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for complaint in complaints %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ complaint.subject }}</td>
+                        <td>{{ complaint.category }}</td>
+                        <td>{{ complaint.description }}</td>
+                        <td>{{ complaint.created_at }}</td>
+
+                        <td>
+                            {% if complaint.status == "Pending" %}
+                                <span class="pending">PENDING</span>
+                            {% elif complaint.status == "In Process" %}
+                                <span class="in-process">IN PROCESS</span>
+                            {% elif complaint.status == "Resolved" %}
+                                <span class="resolved">RESOLVED</span>
+                            {% else %}
+                                {{ complaint.status or "Pending" }}
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <form method="POST"
+                                  action="/student-delete-complaint/{{ complaint.id }}"
+                                  onsubmit="return confirm('Are you sure you want to delete this complaint?');">
+
+                                <button type="submit" class="delete-btn">
+                                    DELETE
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No Complaints Submitted Yet
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="button-group">
+            <a href="/student-complaint" class="back">
+                SUBMIT NEW COMPLAINT
+            </a>
+
+            <a href="/student-dashboard" class="back">
+                BACK TO DASHBOARD
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

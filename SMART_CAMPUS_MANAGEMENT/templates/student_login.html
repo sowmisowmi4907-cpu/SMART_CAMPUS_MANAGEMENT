@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #24466F, #397DA6, #F0F7FC);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 400px;
+            padding: 38px 32px;
+            border-radius: 16px;
+            border-top: 6px solid #D8B66A;
+            box-shadow: 0 10px 30px rgba(20, 50, 80, 0.20);
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: #315F91;
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0 0 28px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #D5E1EF;
+            border-radius: 8px;
+            background: #FAFCFF;
+            color: #35405B;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .login-box input:focus {
+            border-color: #397DA6;
+            box-shadow: 0 0 0 3px rgba(57, 125, 166, 0.10);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 18px;
+            background: #315F91;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .login-box button:hover {
+            background: #24466F;
+        }
+
+        .login-box a {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #315F91;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .login-box a:hover {
+            color: #B8863D;
+        }
+
+        @media(max-width: 450px) {
+            .login-box {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h2>STUDENT LOGIN</h2>
+
+        <form action="/student-login" method="POST">
+
+            <input type="text"
+                   name="username"
+                   placeholder="Enter Username"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required>
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+
+        <a href="/">BACK TO HOME</a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,529 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Complaint Management{% endblock %}
+
+{% block heading %}COMPLAINT MANAGEMENT{% endblock %}
+
+{% block extra_head %}
+<style>
+.complaint-page,
+.complaint-page * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.complaint-page {
+    width: 100%;
+    color: #263B53;
+}
+
+/* PAGE HEADER */
+
+.complaint-page .page-header {
+    padding: 25px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #DDF2FF, #FFFFFF);
+    border: 1px solid #D5EAF7;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 18px rgba(70, 140, 180, 0.08);
+}
+
+.complaint-page .page-header h2 {
+    color: #24577A;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.complaint-page .page-header p {
+    color: #A17B3E;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+/* MAIN CONTAINER */
+
+.complaint-page .container {
+    width: 100%;
+    padding: 25px 20px;
+    background: #FFFFFF;
+    border: 1px solid #E4EDF4;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(45, 95, 130, 0.08);
+}
+
+.complaint-page .tag {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 12px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: #F8F0DC;
+    color: #9B7538;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.complaint-page .page-title {
+    text-align: center;
+    color: #24577A;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.complaint-page .heading-line {
+    width: 75px;
+    height: 4px;
+    background: linear-gradient(90deg, #B8863D, #E7C985);
+    margin: 14px auto;
+    border-radius: 10px;
+}
+
+.complaint-page .subtitle {
+    text-align: center;
+    color: #8293A5;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+/* SUCCESS MESSAGE */
+
+.complaint-page .success {
+    padding: 13px;
+    margin: 18px 0;
+    text-align: center;
+    border-radius: 10px;
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #BBF7D0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* LEGEND */
+
+.complaint-page .legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.complaint-page .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #35405B;
+}
+
+.complaint-page .legend-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.complaint-page .green-box {
+    background: #86EFAC;
+}
+
+.complaint-page .yellow-box {
+    background: #FDE68A;
+}
+
+.complaint-page .red-box {
+    background: #FCA5A5;
+}
+
+/* TABLE */
+
+.complaint-page .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #DCE8F0;
+}
+
+.complaint-page table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.complaint-page th {
+    padding: 14px 5px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.complaint-page td {
+    padding: 13px 5px;
+    border-bottom: 1px solid #E8EEF3;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #35405B;
+    background: white;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.complaint-page tbody tr:nth-child(even) td {
+    background: #F5FAFD;
+}
+
+.complaint-page tbody tr:hover td {
+    background: #EDF7FC;
+}
+
+/* COLUMN WIDTHS */
+
+.complaint-page th:nth-child(1) { width: 4%; }
+.complaint-page th:nth-child(2) { width: 10%; }
+.complaint-page th:nth-child(3) { width: 11%; }
+.complaint-page th:nth-child(4) { width: 10%; }
+.complaint-page th:nth-child(5) { width: 9%; }
+.complaint-page th:nth-child(6) { width: 19%; }
+.complaint-page th:nth-child(7) { width: 10%; }
+.complaint-page th:nth-child(8) { width: 10%; }
+.complaint-page th:nth-child(9) { width: 17%; }
+
+/* DESCRIPTION */
+
+.complaint-page td.description {
+    text-align: left;
+    white-space: normal;
+    line-height: 1.7;
+    font-size: 11px;
+    font-weight: 500;
+    color: #475569;
+}
+
+/* STATUS COLOURS */
+
+.complaint-page .status-text {
+    display: inline-block;
+    min-width: 85px;
+    padding: 7px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.complaint-page .resolved-status {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+}
+
+.complaint-page .process-status {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+}
+
+.complaint-page .pending-status {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+}
+
+/* UPDATE COLUMN */
+
+.complaint-page th:last-child,
+.complaint-page td:last-child {
+    width: 17%;
+}
+
+.complaint-page td:last-child form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.complaint-page td:last-child select {
+    width: 65%;
+    min-width: 0;
+    padding: 9px 3px;
+    border: 1.5px solid #B9D7E9;
+    border-radius: 7px;
+    background: white;
+    color: #24577A;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    cursor: pointer;
+}
+
+.complaint-page td:last-child button {
+    width: 35%;
+    min-width: 0;
+    padding: 10px 3px;
+    border: 1px solid #318BBE;
+    border-radius: 7px;
+    background: #318BBE;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.complaint-page td:last-child button:hover {
+    background: #B8863D;
+    border-color: #B8863D;
+    color: white;
+}
+
+/* EMPTY MESSAGE */
+
+.complaint-page .empty {
+    padding: 25px;
+    color: #8990A3;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* BACK BUTTON */
+
+.complaint-page .back {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.complaint-page .back:hover {
+    background: #B8863D;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .complaint-page .container {
+        padding: 18px 10px;
+    }
+
+    .complaint-page .page-title {
+        font-size: 18px;
+    }
+
+    .complaint-page th {
+        font-size: 9px;
+        padding: 10px 3px;
+    }
+
+    .complaint-page td {
+        font-size: 9px;
+        padding: 9px 3px;
+    }
+
+    .complaint-page td.description {
+        font-size: 9px;
+    }
+
+    .complaint-page .status-text {
+        min-width: 0;
+        font-size: 8px;
+        padding: 6px 3px;
+    }
+
+    .complaint-page td:last-child select,
+    .complaint-page td:last-child button {
+        font-size: 8px;
+        padding: 7px 2px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="complaint-page">
+
+    <div class="page-header">
+        <h2>SMART CAMPUS MANAGEMENT</h2>
+        <p>ADMIN COMPLAINT MANAGEMENT</p>
+    </div>
+
+    <div class="container">
+
+        <span class="tag">STUDENT SUPPORT SYSTEM</span>
+
+        <h2 class="page-title">
+            VIEW AND MANAGE STUDENT COMPLAINTS
+        </h2>
+
+        <div class="heading-line"></div>
+
+        <p class="subtitle">
+            Review student complaints and update their status
+        </p>
+
+        {% if updated %}
+        <div class="success">
+            COMPLAINT STATUS UPDATED SUCCESSFULLY!
+        </div>
+        {% endif %}
+
+        <!-- COLOR LEGEND -->
+
+        <div class="legend">
+
+            <div class="legend-item">
+                <span class="legend-box green-box"></span>
+                RESOLVED
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-box yellow-box"></span>
+                IN PROCESS
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-box red-box"></span>
+                PENDING
+            </div>
+
+        </div>
+
+        <!-- COMPLAINT TABLE -->
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>S.NO</th>
+                        <th>REGISTER NUMBER</th>
+                        <th>STUDENT NAME</th>
+                        <th>SUBJECT</th>
+                        <th>CATEGORY</th>
+                        <th>DESCRIPTION</th>
+                        <th>DATE</th>
+                        <th>STATUS</th>
+                        <th>UPDATE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for complaint in complaints %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ complaint.register_no or '-' }}</td>
+
+                        <td>{{ complaint.student_name or 'Student record unavailable' }}</td>
+
+                        <td>{{ complaint.subject }}</td>
+
+                        <td>{{ complaint.category }}</td>
+
+                        <td class="description">
+                            {{ complaint.description }}
+                        </td>
+
+                        <td>{{ complaint.created_at }}</td>
+
+                        <td>
+                            <span class="status-text
+                                {% if complaint.status == 'Resolved' %}resolved-status
+                                {% elif complaint.status == 'In Process' %}process-status
+                                {% else %}pending-status{% endif %}">
+                                {{ complaint.status }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <form method="POST" action="/admin-complaints">
+
+                                <input
+                                    type="hidden"
+                                    name="complaint_id"
+                                    value="{{ complaint.id }}"
+                                >
+
+                                <select name="status" required>
+
+                                    <option value="Pending"
+                                        {% if complaint.status == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="In Process"
+                                        {% if complaint.status == 'In Process' %}selected{% endif %}>
+                                        In Process
+                                    </option>
+
+                                    <option value="Resolved"
+                                        {% if complaint.status == 'Resolved' %}selected{% endif %}>
+                                        Resolved
+                                    </option>
+
+                                </select>
+
+                                <button type="submit">SAVE</button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No Complaints Found
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a href="/admin-dashboard" class="back">
+            ← BACK TO DASHBOARD
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

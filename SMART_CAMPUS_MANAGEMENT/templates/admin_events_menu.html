@@ -1,0 +1,138 @@
+
+{% extends "base.html" %}
+
+{% block title %}Event Management{% endblock %}
+{% block heading %}EVENT MANAGEMENT{% endblock %}
+
+{% block extra_head %}
+<style>
+.event-menu,
+.event-menu * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.event-menu {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.event-menu-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.event-menu-header h2 {
+    color: #173B65;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.event-menu-header p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.event-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.event-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 38px 25px;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #DCEAF4;
+    border-top: 5px solid #D8B66A;
+    box-shadow: 0 5px 18px rgba(40, 90, 130, 0.09);
+    transition: 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(40, 90, 130, 0.15);
+    border-top-color: #318BBE;
+}
+
+.event-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #E8F4FC;
+    color: #318BBE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.event-card h3 {
+    color: #173B65;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.event-card p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.event-arrow {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 22px;
+    background: #E8F4FC;
+    color: #287EAE;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media(max-width:600px) {
+    .event-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .event-menu {
+        padding: 10px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="event-menu">
+
+    <div class="event-menu-header">
+        <h2>EVENT MANAGEMENT</h2>
+        <p>Manage and organize college events easily</p>
+    </div>
+
+    <div class="event-cards">
+
+        <a href="/admin-new-event" class="event-card">
+            <div class="event-icon">＋</div>
+            <h3>NEW EVENT</h3>
+            <p>Add a new college event with event details, poster and competition information.</p>
+            <span class="event-arrow">CREATE EVENT →</span>
+        </a>
+
+        <a href="/admin-events" class="event-card">
+            <div class="event-icon">▤</div>
+            <h3>VIEW EVENTS</h3>
+            <p>View existing college events and manage them by editing or deleting.</p>
+            <span class="event-arrow">VIEW EVENTS →</span>
+        </a>
+
+    </div>
+</div>
+{% endblock %}
