@@ -55,12 +55,19 @@ def allowed_notice_image(filename):
 # DATABASE CONNECTION
 # --------------------------------------------------
 
+import os
+import mysql.connector
+
 def get_db_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="smart_campus_db"
+        host=os.environ.get("DB_HOST"),
+        port=4000,
+        user=os.environ.get("DB_USER"),
+        password=os.environ.get("DB_PASSWORD"),
+        database=os.environ.get("DB_NAME"),
+        ssl_ca="isrgrootx1.pem",
+        ssl_verify_cert=True,
+        ssl_verify_identity=True
     )
 
 
