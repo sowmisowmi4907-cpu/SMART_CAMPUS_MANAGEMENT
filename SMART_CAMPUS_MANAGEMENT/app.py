@@ -55,9 +55,6 @@ def allowed_notice_image(filename):
 # DATABASE CONNECTION
 # --------------------------------------------------
 
-import os
-import mysql.connector
-
 def get_db_connection():
     return mysql.connector.connect(
         host=os.environ.get("DB_HOST"),
@@ -65,11 +62,11 @@ def get_db_connection():
         user=os.environ.get("DB_USER"),
         password=os.environ.get("DB_PASSWORD"),
         database=os.environ.get("DB_NAME"),
-        ssl_ca="isrgrootx1.pem",
+        ssl_ca="/etc/ssl/certs/ca-certificates.crt",
         ssl_verify_cert=True,
-        ssl_verify_identity=True
+        ssl_verify_identity=True,
+        use_pure=True
     )
-
 
 # --------------------------------------------------
 # NOTICE DATABASE SUPPORT
