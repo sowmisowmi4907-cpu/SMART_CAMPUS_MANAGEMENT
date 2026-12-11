@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Mark Attendance | Smart Campus{% endblock %}
@@ -149,17 +150,12 @@
     font-weight: 800;
 }
 
-/* TABLE DESIGN */
+/* TABLE */
 
 .table-wrapper {
-    display: block;
     width: 100%;
     max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    direction: ltr;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
+    overflow: hidden;
     border-radius: 15px;
     border: 1px solid #D8EAF4;
     box-shadow: 0 6px 20px rgba(55,125,165,0.08);
@@ -167,38 +163,55 @@
 
 #attendanceTable {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+    border-collapse: collapse;
     table-layout: fixed;
     margin: 0;
 }
 
 #attendanceTable th {
-    padding: 20px 12px;
+    padding: 15px 5px;
     background: linear-gradient(135deg, #55A9D8, #318BBE);
     color: white;
     font-size: 12px;
     font-weight: 800;
     text-align: center;
+    overflow-wrap: break-word;
 }
 
 #attendanceTable td {
-    padding: 18px 12px;
+    padding: 14px 5px;
     border-bottom: 1px solid #E4EEF4;
     text-align: center;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     color: #36566B;
     background: white;
     overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+#attendanceTable th:nth-child(1),
+#attendanceTable td:nth-child(1) {
+    width: 9%;
+}
+
+#attendanceTable th:nth-child(2),
+#attendanceTable td:nth-child(2) {
+    width: 25%;
+}
+
+#attendanceTable th:nth-child(3),
+#attendanceTable td:nth-child(3) {
+    width: 30%;
+}
+
+#attendanceTable th:nth-child(4),
+#attendanceTable td:nth-child(4) {
+    width: 36%;
 }
 
 #attendanceTable tbody tr:nth-child(even) td {
     background: #F4FAFE;
-}
-
-#attendanceTable tbody tr:hover td {
-    background: #FFF9EB;
 }
 
 #attendanceTable tbody tr:last-child td {
@@ -206,26 +219,20 @@
 }
 
 .attendance-toggle {
-    width: 120px;
-    max-width: 100%;
-    padding: 12px 15px;
+    width: 100%;
+    max-width: 105px;
+    padding: 10px 4px;
     border: none;
     border-radius: 50px;
     color: white;
     background: linear-gradient(135deg, #16A34A, #15803D);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     cursor: pointer;
-    transition: 0.3s;
 }
 
 .attendance-toggle.absent {
     background: linear-gradient(135deg, #EF4444, #B91C1C);
-}
-
-.attendance-toggle:hover {
-    opacity: 0.88;
-    transform: translateY(-2px);
 }
 
 .save-btn {
@@ -240,7 +247,6 @@
     font-weight: 800;
     letter-spacing: 1.5px;
     cursor: pointer;
-    transition: 0.3s;
 }
 
 .save-btn:hover {
@@ -260,71 +266,50 @@
     font-weight: 700;
 }
 
-.back:hover {
-    background: #E7C985;
-    color: white;
-}
-
-/* MOBILE RESPONSIVE DESIGN */
+/* MOBILE */
 
 @media screen and (max-width: 768px) {
-
-    body {
-        overflow-x: hidden !important;
-    }
 
     .container {
         width: 100% !important;
         max-width: 100% !important;
         margin: 8px auto !important;
-        padding: 16px 10px !important;
+        padding: 14px 8px !important;
         border-radius: 14px;
-        overflow: visible !important;
     }
 
     .container h1 {
-        font-size: 22px;
+        font-size: 20px;
+    }
+
+    .header {
+        margin-bottom: 22px;
     }
 
     .selection-card {
-        padding: 20px 14px;
+        padding: 16px 12px;
     }
 
     .selection {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 15px;
     }
 
     .student-heading h3 {
-        font-size: 17px;
+        font-size: 16px;
     }
 
-    /* MOBILE HORIZONTAL TABLE */
-
-    #attendanceTableWrapper {
-        display: block !important;
-        position: relative !important;
+    .table-wrapper {
         width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        direction: ltr !important;
-        -webkit-overflow-scrolling: touch !important;
-        overscroll-behavior-x: contain;
-        touch-action: pan-x pan-y;
-        scrollbar-width: auto;
-        border: 1px solid #D8EAF4;
-        border-radius: 12px;
+        overflow: hidden !important;
     }
 
     #attendanceTable {
         display: table !important;
-        width: 790px !important;
-        min-width: 790px !important;
-        max-width: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
         table-layout: fixed !important;
-        margin: 0 !important;
-        border-collapse: separate !important;
     }
 
     #attendanceTable thead {
@@ -337,74 +322,61 @@
 
     #attendanceTable tr {
         display: table-row !important;
-        width: auto !important;
-        padding: 0 !important;
-        margin: 0 !important;
     }
 
     #attendanceTable th,
     #attendanceTable td {
         display: table-cell !important;
+        padding: 10px 3px !important;
+        font-size: 10px !important;
         white-space: normal !important;
-        padding: 14px 8px !important;
         text-align: center !important;
-        vertical-align: middle;
-        overflow-wrap: break-word !important;
-        border-bottom: 1px solid #E4EEF4 !important;
+        vertical-align: middle !important;
+        overflow-wrap: anywhere !important;
     }
 
     #attendanceTable th:nth-child(1),
     #attendanceTable td:nth-child(1) {
-        width: 70px !important;
+        width: 9% !important;
     }
 
     #attendanceTable th:nth-child(2),
     #attendanceTable td:nth-child(2) {
-        width: 180px !important;
+        width: 25% !important;
     }
 
     #attendanceTable th:nth-child(3),
     #attendanceTable td:nth-child(3) {
-        width: 260px !important;
+        width: 30% !important;
     }
 
     #attendanceTable th:nth-child(4),
     #attendanceTable td:nth-child(4) {
-        width: 280px !important;
+        width: 36% !important;
     }
 
     .attendance-toggle {
-        width: 120px !important;
-        max-width: 100% !important;
-        padding: 12px 8px;
+        width: 100% !important;
+        max-width: 75px !important;
+        padding: 9px 2px !important;
+        font-size: 9px !important;
     }
 
     .save-btn {
-        padding: 15px;
+        padding: 14px;
         font-size: 12px;
     }
 }
 
-@media screen and (max-width: 480px) {
-
-    .container {
-        padding: 16px 10px !important;
+@media screen and (max-width: 380px) {
+    #attendanceTable th,
+    #attendanceTable td {
+        font-size: 9px !important;
+        padding: 8px 2px !important;
     }
 
-    .container h1 {
-        font-size: 19px;
-    }
-
-    .tag {
-        font-size: 9px;
-    }
-
-    .student-heading h3 {
-        font-size: 16px;
-    }
-
-    .student-label {
-        font-size: 9px;
+    .attendance-toggle {
+        font-size: 8px !important;
     }
 }
 </style>
@@ -416,11 +388,8 @@
 
     <div class="header">
         <span class="tag">SMART CAMPUS MANAGEMENT</span>
-
         <h1>MARK STUDENT ATTENDANCE</h1>
-
         <p class="subtitle">Admin Attendance Management</p>
-
         <div class="heading-line"></div>
     </div>
 
@@ -433,14 +402,11 @@
     <form method="POST" action="/admin-attendance">
 
         <div class="selection-card">
-
             <h3 class="section-title">ATTENDANCE DETAILS</h3>
 
             <div class="selection">
-
                 <div>
                     <label>ATTENDANCE DATE</label>
-
                     <input
                         type="text"
                         id="attendance_date"
@@ -452,18 +418,13 @@
 
                 <div>
                     <label>SELECT HOUR</label>
-
                     <select name="hour_number" required>
                         <option value="">Select Hour</option>
-
                         {% for hour in range(1, 9) %}
-                        <option value="{{ hour }}">
-                            Hour {{ hour }}
-                        </option>
+                        <option value="{{ hour }}">Hour {{ hour }}</option>
                         {% endfor %}
                     </select>
                 </div>
-
             </div>
         </div>
 
@@ -471,20 +432,12 @@
 
             <div class="student-heading">
                 <h3>STUDENT LIST</h3>
-
-                <span class="student-label">
-                    ATTENDANCE STATUS
-                </span>
+                <span class="student-label">ATTENDANCE STATUS</span>
             </div>
 
-            <p style="font-size:12px; color:#71899A; margin-bottom:10px;">
-                Swipe the table left or right to view all columns.
-            </p>
-
-            <div class="table-wrapper" id="attendanceTableWrapper">
+            <div class="table-wrapper">
 
                 <table id="attendanceTable">
-
                     <thead>
                         <tr>
                             <th>S.NO</th>
@@ -495,13 +448,11 @@
                     </thead>
 
                     <tbody>
-
                         {% for student in students %}
                         <tr>
                             <td>{{ loop.index }}</td>
                             <td>{{ student.register_no }}</td>
                             <td>{{ student.name }}</td>
-
                             <td>
                                 <input
                                     type="hidden"
@@ -525,9 +476,7 @@
                             <td colspan="4">No Students Found</td>
                         </tr>
                         {% endfor %}
-
                     </tbody>
-
                 </table>
 
             </div>
@@ -570,18 +519,6 @@ function toggleAttendance(button, studentId) {
         button.classList.remove("absent");
     }
 }
-
-function resetAttendanceTablePosition() {
-
-    const wrapper = document.getElementById("attendanceTableWrapper");
-
-    if (wrapper) {
-        wrapper.scrollLeft = 0;
-    }
-}
-
-window.addEventListener("load", resetAttendanceTablePosition);
-window.addEventListener("pageshow", resetAttendanceTablePosition);
 </script>
 
 {% endblock %}
