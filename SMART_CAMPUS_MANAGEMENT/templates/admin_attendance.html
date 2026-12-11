@@ -158,7 +158,9 @@
     max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
+    direction: ltr;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
     border-radius: 15px;
     border: 1px solid #D8EAF4;
     box-shadow: 0 6px 20px rgba(55,125,165,0.08);
@@ -169,6 +171,7 @@ table {
     border-collapse: separate;
     border-spacing: 0;
     table-layout: fixed;
+    margin: 0;
 }
 
 th {
@@ -293,71 +296,81 @@ tbody tr:last-child td {
         font-size: 17px;
     }
 
-    /* HORIZONTAL SCROLL TABLE */
+    /* MOBILE HORIZONTAL TABLE */
 
-    .table-wrapper {
+    #attendanceTableWrapper {
         display: block !important;
+        position: relative;
         width: 100% !important;
         max-width: 100% !important;
-        overflow-x: auto !important;
+        overflow-x: scroll !important;
         overflow-y: hidden !important;
+        direction: ltr !important;
+        touch-action: pan-x pan-y;
         -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scrollbar-width: auto;
         border: 1px solid #D8EAF4;
         border-radius: 12px;
     }
 
-    table {
+    #attendanceTable {
         display: table !important;
-        width: 750px !important;
-        min-width: 750px !important;
+        width: 790px !important;
+        min-width: 790px !important;
+        max-width: none !important;
         table-layout: fixed !important;
-        border-collapse: separate;
+        margin: 0 !important;
+        border-collapse: separate !important;
     }
 
-    thead {
+    #attendanceTable thead {
         display: table-header-group !important;
     }
 
-    tbody {
+    #attendanceTable tbody {
         display: table-row-group !important;
     }
 
-    tbody tr {
+    #attendanceTable tr {
         display: table-row !important;
+        width: auto !important;
+        min-width: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
         border: none !important;
         box-shadow: none !important;
     }
 
-    th,
-    tbody td {
+    #attendanceTable th,
+    #attendanceTable td {
         display: table-cell !important;
-        padding: 14px 8px !important;
         white-space: normal !important;
+        padding: 14px 8px !important;
         text-align: center !important;
-        border-bottom: 1px solid #E4EEF4 !important;
+        vertical-align: middle;
         overflow-wrap: break-word !important;
+        border-bottom: 1px solid #E4EEF4 !important;
     }
 
-    thead th:nth-child(1),
-    tbody td:nth-child(1) {
+    #attendanceTable th:nth-child(1),
+    #attendanceTable td:nth-child(1) {
         width: 70px !important;
     }
 
-    thead th:nth-child(2),
-    tbody td:nth-child(2) {
-        width: 170px !important;
+    #attendanceTable th:nth-child(2),
+    #attendanceTable td:nth-child(2) {
+        width: 180px !important;
     }
 
-    thead th:nth-child(3),
-    tbody td:nth-child(3) {
-        width: 240px !important;
+    #attendanceTable th:nth-child(3),
+    #attendanceTable td:nth-child(3) {
+        width: 260px !important;
     }
 
-    thead th:nth-child(4),
-    tbody td:nth-child(4) {
-        width: 270px !important;
+    #attendanceTable th:nth-child(4),
+    #attendanceTable td:nth-child(4) {
+        width: 280px !important;
     }
 
     .attendance-toggle {
@@ -464,9 +477,14 @@ tbody tr:last-child td {
                 </span>
             </div>
 
-            <div class="table-wrapper">
+            <p style="font-size:12px; color:#71899A; margin-bottom:10px;">
+                Swipe the table left or right to view all columns.
+            </p>
 
-                <table>
+            <div class="table-wrapper" id="attendanceTableWrapper">
+
+                <table id="attendanceTable">
+
                     <thead>
                         <tr>
                             <th>S.NO</th>
@@ -482,7 +500,9 @@ tbody tr:last-child td {
                         <tr>
 
                             <td>{{ loop.index }}</td>
+
                             <td>{{ student.register_no }}</td>
+
                             <td>{{ student.name }}</td>
 
                             <td>
@@ -511,6 +531,7 @@ tbody tr:last-child td {
                         {% endfor %}
 
                     </tbody>
+
                 </table>
 
             </div>
@@ -553,6 +574,25 @@ function toggleAttendance(button, studentId) {
         button.classList.remove("absent");
     }
 }
+
+/* OPEN TABLE FROM THE FIRST COLUMN */
+
+function resetAttendanceTablePosition() {
+
+    const wrapper = document.getElementById("attendanceTableWrapper");
+
+    if (wrapper) {
+        wrapper.scrollLeft = 0;
+    }
+}
+
+window.addEventListener("load", function () {
+    resetAttendanceTablePosition();
+});
+
+window.addEventListener("pageshow", function () {
+    resetAttendanceTablePosition();
+});
 </script>
 
 {% endblock %}
