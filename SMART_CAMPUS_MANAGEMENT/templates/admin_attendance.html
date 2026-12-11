@@ -150,9 +150,15 @@
     font-weight: 800;
 }
 
+/* TABLE DESIGN */
+
 .table-wrapper {
+    display: block;
     width: 100%;
     max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
     border-radius: 15px;
     border: 1px solid #D8EAF4;
     box-shadow: 0 6px 20px rgba(55,125,165,0.08);
@@ -265,9 +271,9 @@ tbody tr:last-child td {
         width: 100% !important;
         max-width: 100% !important;
         margin: 8px auto !important;
-        padding: 20px 12px !important;
+        padding: 16px 10px !important;
         border-radius: 14px;
-        overflow: hidden;
+        overflow: visible !important;
     }
 
     .container h1 {
@@ -287,85 +293,77 @@ tbody tr:last-child td {
         font-size: 17px;
     }
 
-    .table-wrapper {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow: visible !important;
-        border: none;
-        box-shadow: none;
-    }
+    /* HORIZONTAL SCROLL TABLE */
 
-    table,
-    tbody {
+    .table-wrapper {
         display: block !important;
         width: 100% !important;
-        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid #D8EAF4;
+        border-radius: 12px;
+    }
+
+    table {
+        display: table !important;
+        width: 750px !important;
+        min-width: 750px !important;
+        table-layout: fixed !important;
+        border-collapse: separate;
     }
 
     thead {
-        display: none !important;
+        display: table-header-group !important;
+    }
+
+    tbody {
+        display: table-row-group !important;
     }
 
     tbody tr {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-        gap: 8px;
-        width: 100% !important;
-        min-width: 0 !important;
-        padding: 14px;
-        margin-bottom: 14px;
-        background: #F4FAFE;
-        border: 1px solid #D8EAF4;
-        border-radius: 13px;
-        box-shadow: 0 4px 12px rgba(55,125,165,0.06);
-    }
-
-    tbody td {
-        display: block !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        padding: 7px 5px !important;
+        display: table-row !important;
+        padding: 0 !important;
+        margin: 0 !important;
         border: none !important;
-        text-align: left !important;
+        box-shadow: none !important;
+    }
+
+    th,
+    tbody td {
+        display: table-cell !important;
+        padding: 14px 8px !important;
         white-space: normal !important;
-        overflow-wrap: anywhere !important;
-        word-break: break-word;
-        background: transparent !important;
-        font-size: 12px;
-    }
-
-    tbody td:nth-child(1) {
-        grid-column: 1;
-        color: #8299A9;
-    }
-
-    tbody td:nth-child(2) {
-        grid-column: 2;
-        text-align: right !important;
-        color: #397DA6;
-        font-weight: 800;
-    }
-
-    tbody td:nth-child(3) {
-        grid-column: 1 / -1;
-        font-size: 15px;
-        font-weight: 800;
-        color: #174D70;
-        border-top: 1px solid #D8EAF4 !important;
-        padding-top: 12px !important;
-    }
-
-    tbody td:nth-child(4) {
-        grid-column: 1 / -1;
         text-align: center !important;
-        border-top: 1px solid #D8EAF4 !important;
-        padding-top: 12px !important;
+        border-bottom: 1px solid #E4EEF4 !important;
+        overflow-wrap: break-word !important;
+    }
+
+    thead th:nth-child(1),
+    tbody td:nth-child(1) {
+        width: 70px !important;
+    }
+
+    thead th:nth-child(2),
+    tbody td:nth-child(2) {
+        width: 170px !important;
+    }
+
+    thead th:nth-child(3),
+    tbody td:nth-child(3) {
+        width: 240px !important;
+    }
+
+    thead th:nth-child(4),
+    tbody td:nth-child(4) {
+        width: 270px !important;
     }
 
     .attendance-toggle {
-        width: 100% !important;
-        max-width: 220px !important;
-        padding: 13px;
+        width: 120px !important;
+        max-width: 100% !important;
+        padding: 12px 8px;
     }
 
     .save-btn {
@@ -471,10 +469,10 @@ tbody tr:last-child td {
                 <table>
                     <thead>
                         <tr>
-                            <th style="width:10%;">S.NO</th>
-                            <th style="width:22%;">REGISTER NUMBER</th>
-                            <th style="width:38%;">STUDENT NAME</th>
-                            <th style="width:30%;">ATTENDANCE STATUS</th>
+                            <th>S.NO</th>
+                            <th>REGISTER NUMBER</th>
+                            <th>STUDENT NAME</th>
+                            <th>ATTENDANCE STATUS</th>
                         </tr>
                     </thead>
 
