@@ -62,7 +62,7 @@ def get_db_connection():
         user=os.environ.get("DB_USER"),
         password=os.environ.get("DB_PASSWORD"),
         database=os.environ.get("DB_NAME"),
-        ssl_ca="/etc/ssl/certs/ca-certificates.crt",
+        ssl_ca=os.environ.get("CA_PATH"),
         ssl_verify_cert=True,
         ssl_verify_identity=True,
         use_pure=True
