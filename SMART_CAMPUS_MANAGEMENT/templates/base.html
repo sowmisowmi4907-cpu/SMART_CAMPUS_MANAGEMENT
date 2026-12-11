@@ -34,7 +34,7 @@
             min-height: 100vh;
         }
 
-        /* SIDEBAR */
+        /* DESKTOP SIDEBAR */
 
         .sidebar {
             position: fixed;
@@ -90,6 +90,7 @@
             font-weight: 600;
             transition: 0.3s;
             border: 1px solid transparent;
+            min-width: 0;
         }
 
         .menu a:hover {
@@ -190,6 +191,7 @@
         .page-content {
             width: 100%;
             max-width: 100%;
+            min-width: 0;
             padding: 20px;
             min-height: calc(100vh - 130px);
             overflow-x: hidden;
@@ -210,13 +212,14 @@
             margin: 0 20px;
         }
 
-        /* RESPONSIVE */
+        /* TABLET AND MOBILE */
 
-        @media (max-width: 850px) {
+        @media screen and (max-width: 850px) {
 
             .layout {
                 display: flex;
                 flex-direction: column;
+                width: 100%;
             }
 
             .sidebar {
@@ -226,48 +229,101 @@
                 width: 100%;
                 height: auto;
                 min-height: auto;
+                padding: 15px;
                 overflow: visible;
+                border-right: none;
+                border-bottom: 2px solid #D8B66A;
+            }
+
+            .logo {
+                padding-bottom: 12px;
+            }
+
+            .logo h2 {
+                font-size: 17px;
+            }
+
+            .menu-title {
+                margin: 15px 5px 10px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+                width: 100%;
+            }
+
+            .menu a {
+                margin: 0;
+                padding: 11px 9px;
+                font-size: 12px;
+                gap: 7px;
+            }
+
+            .menu a:hover {
+                transform: none;
             }
 
             .main {
                 margin-left: 0;
                 width: 100%;
-            }
-
-            .menu {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 4px;
+                min-width: 0;
+                overflow-x: hidden;
             }
 
             .topbar {
                 padding: 12px 15px;
+                gap: 8px;
             }
 
             .page-content {
+                width: 100%;
                 padding: 12px;
+                min-width: 0;
             }
 
             .footer {
-                margin: 0 15px;
+                margin: 0 10px;
             }
         }
 
-        @media (max-width: 500px) {
+        /* SMALL MOBILE */
+
+        @media screen and (max-width: 500px) {
 
             .topbar h2 {
-                font-size: 14px;
+                font-size: 13px;
             }
 
             .admin-name {
                 display: none;
             }
 
+            .avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .logout {
+                padding: 8px 11px;
+                font-size: 10px;
+            }
+
             .menu {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .menu a {
+                font-size: 11px;
+                padding: 10px 7px;
+            }
+
+            .page-content {
+                padding: 8px;
             }
         }
-
     </style>
 
     {% block extra_head %}{% endblock %}
@@ -277,8 +333,6 @@
 <body>
 
 <div class="layout">
-
-    <!-- SIDEBAR -->
 
     <aside class="sidebar">
 
@@ -292,8 +346,6 @@
         <nav class="menu">
 
             {% if session.get('student_id') and not session.get('admin_id') %}
-
-                <!-- STUDENT MENU -->
 
                 <a href="/student-dashboard">
                     <span class="menu-icon">🏠</span>
@@ -336,8 +388,6 @@
                 </a>
 
             {% else %}
-
-                <!-- ADMIN MENU -->
 
                 <a href="/admin-dashboard">
                     <span class="menu-icon">🏠</span>
@@ -384,8 +434,6 @@
         </nav>
 
     </aside>
-
-    <!-- MAIN SECTION -->
 
     <main class="main">
 
