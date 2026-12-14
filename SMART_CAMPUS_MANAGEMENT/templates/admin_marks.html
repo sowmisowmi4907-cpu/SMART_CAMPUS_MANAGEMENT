@@ -6,6 +6,19 @@
 
 {% block extra_head %}
 <style>
+
+/* COLLEGE BACKGROUND */
+
+body {
+    background:
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
 .marks-page,
 .marks-page * {
     box-sizing: border-box;
@@ -31,7 +44,7 @@
     max-width: 480px;
     margin: 0 auto 25px;
     padding: 25px;
-    background: #FFFFFF;
+    background: rgba(255,255,255,0.96);
     border-radius: 14px;
     border: 1px solid #DCEAF4;
     border-top: 5px solid #D8B66A;
@@ -94,7 +107,7 @@
 
 .marks-page .table-wrap {
     overflow-x: auto;
-    background: #FFFFFF;
+    background: rgba(255,255,255,0.97);
     padding: 18px;
     border-radius: 14px;
     border: 1px solid #DCEAF4;
@@ -204,6 +217,11 @@
 }
 
 @media(max-width: 600px) {
+
+    body {
+        background-attachment: scroll !important;
+    }
+
     .marks-page {
         padding: 8px;
     }
@@ -220,6 +238,7 @@
         padding: 10px;
     }
 }
+
 </style>
 {% endblock %}
 
