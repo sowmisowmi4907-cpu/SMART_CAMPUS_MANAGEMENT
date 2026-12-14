@@ -16,7 +16,19 @@
 
         body {
             margin: 0;
-            background: linear-gradient(135deg, #24466F, #397DA6, #F0F7FC);
+
+            background:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.35),
+                    rgba(255, 255, 255, 0.35)
+                ),
+                url('/static/images/college-bg.png');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -25,7 +37,7 @@
         }
 
         .login-box {
-            background: #FFFFFF;
+            background: rgba(255, 255, 255, 0.95);
             width: 100%;
             max-width: 400px;
             padding: 38px 32px;
@@ -92,6 +104,10 @@
         }
 
         @media(max-width: 450px) {
+            body {
+                background-attachment: scroll;
+            }
+
             .login-box {
                 padding: 30px 22px;
             }
