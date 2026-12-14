@@ -6,6 +6,17 @@
 
 {% block extra_head %}
 <style>
+/* COLLEGE BACKGROUND */
+body {
+    background:
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
 .timetable-menu,
 .timetable-menu * {
     box-sizing: border-box;
@@ -43,7 +54,7 @@
 
 .timetable-menu .menu-card {
     display: block;
-    background: #FFFFFF;
+    background: rgba(255,255,255,0.96);
     padding: 38px 22px;
     text-align: center;
     border-radius: 15px;
@@ -118,6 +129,10 @@
 }
 
 @media(max-width: 600px) {
+    body {
+        background-attachment: scroll !important;
+    }
+
     .timetable-menu {
         padding: 10px;
     }
