@@ -1,0 +1,124 @@
+
+{% extends "base.html" %}
+
+{% block title %}Complaint Menu{% endblock %}
+{% block heading %}COMPLAINT MENU{% endblock %}
+
+{% block extra_head %}
+<style>
+    .complaint-menu-page {
+        min-height: calc(100vh - 100px);
+        background: #F0F7FC;
+        padding: 65px 20px 35px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .complaint-menu-container {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        gap: 30px;
+        flex-wrap: wrap;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .complaint-card {
+        background: #FFFFFF;
+        width: 280px;
+        padding: 38px 22px;
+        text-align: center;
+        border-radius: 15px;
+        border-top: 5px solid #D8B66A;
+        box-shadow: 0 5px 18px rgba(49, 95, 145, 0.10);
+        transition: 0.3s;
+    }
+
+    .complaint-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 9px 24px rgba(49, 95, 145, 0.16);
+    }
+
+    .complaint-card h3 {
+        color: #315F91;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .complaint-card p {
+        color: #64748B;
+        font-size: 13px;
+        line-height: 1.7;
+        min-height: 45px;
+    }
+
+    .complaint-card a {
+        display: inline-block;
+        background: #315F91;
+        color: white;
+        padding: 12px 25px;
+        text-decoration: none;
+        border-radius: 8px;
+        margin-top: 15px;
+        font-size: 13px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .complaint-card a:hover {
+        background: #24466F;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        color: #315F91;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 35px auto 0;
+    }
+
+    .back-link:hover {
+        color: #B8863D;
+    }
+
+    @media (max-width: 600px) {
+        .complaint-menu-page {
+            padding-top: 35px;
+        }
+
+        .complaint-card {
+            width: 100%;
+            max-width: 350px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="complaint-menu-page">
+
+    <div class="complaint-menu-container">
+
+        <div class="complaint-card">
+            <h3>SUBMIT COMPLAINT</h3>
+            <p>Submit your complaint here.</p>
+            <a href="/student-complaint">SUBMIT</a>
+        </div>
+
+        <div class="complaint-card">
+            <h3>MY COMPLAINTS</h3>
+            <p>View your submitted complaints and status.</p>
+            <a href="/student-my-complaints">VIEW</a>
+        </div>
+
+    </div>
+
+    <a class="back-link" href="/student-dashboard">
+        BACK TO DASHBOARD
+    </a>
+
+</div>
+{% endblock %}

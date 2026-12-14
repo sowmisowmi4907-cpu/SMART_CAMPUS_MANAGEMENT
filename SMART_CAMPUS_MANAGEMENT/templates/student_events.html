@@ -1,0 +1,370 @@
+
+{% extends "base.html" %}
+
+{% block title %}College Events{% endblock %}
+{% block heading %}COLLEGE EVENTS{% endblock %}
+
+{% block extra_head %}
+<style>
+    .events-page {
+        min-height: calc(100vh - 100px);
+        background: #F0F7FC;
+        padding: 25px 20px 40px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .events-wrap {
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .page-title {
+        color: #315F91;
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 22px;
+    }
+
+    .event {
+        background: #FFFFFF;
+        padding: 25px;
+        margin-bottom: 24px;
+        border-radius: 14px;
+        border-top: 5px solid #D8B66A;
+        box-shadow: 0 5px 18px rgba(49, 95, 145, 0.09);
+    }
+
+    .event h3 {
+        color: #315F91;
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0 0 15px;
+    }
+
+    .event p {
+        color: #52647A;
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 8px 0;
+    }
+
+    .event strong,
+    .event b {
+        color: #315F91;
+    }
+
+    .event hr {
+        border: 0;
+        border-top: 1px solid #E2EAF3;
+        margin: 22px 0;
+    }
+
+    .student-details,
+    .competition-list {
+        background: #F3F8FE;
+        padding: 17px;
+        border-radius: 10px;
+        margin-top: 15px;
+        border: 1px solid #D5E1EF;
+    }
+
+    .student-details p {
+        margin: 8px 0;
+    }
+
+    .competition-item {
+        background: #FFFFFF;
+        border: 1px solid #D5E1EF;
+        border-left: 4px solid #D8B66A;
+        border-radius: 8px;
+        padding: 14px;
+        margin: 10px 0;
+    }
+
+    .competition-item b {
+        color: #315F91;
+        font-size: 14px;
+    }
+
+    .competition-item p {
+        margin: 5px 0;
+    }
+
+    .events-page label {
+        display: block;
+        font-weight: 700;
+        font-size: 13px;
+        color: #315F91;
+        margin-top: 17px;
+        margin-bottom: 7px;
+    }
+
+    .events-page input,
+    .events-page select,
+    .events-page textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #D5E1EF;
+        border-radius: 8px;
+        font-size: 13px;
+        font-family: 'Poppins', sans-serif;
+        background: #FAFCFF;
+        color: #35405B;
+        outline: none;
+    }
+
+    .events-page input:focus,
+    .events-page select:focus,
+    .events-page textarea:focus {
+        border-color: #397DA6;
+        box-shadow: 0 0 0 3px rgba(57, 125, 166, 0.10);
+    }
+
+    .events-page textarea {
+        min-height: 85px;
+        resize: vertical;
+    }
+
+    .event-file {
+        display: inline-block;
+        margin: 10px 12px 8px 0;
+    }
+
+    .event-file a {
+        display: inline-block;
+        color: #315F91;
+        background: #F8F0DC;
+        border: 1px solid #E7C985;
+        padding: 9px 13px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .event-file a:hover {
+        background: #E7C985;
+    }
+
+    .events-page button {
+        width: 100%;
+        padding: 13px;
+        margin-top: 18px;
+        background: #315F91;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 800;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .events-page button:hover {
+        background: #24466F;
+    }
+
+    .events-page .cancel-btn {
+        background: #B94A48;
+    }
+
+    .events-page .cancel-btn:hover {
+        background: #963B39;
+    }
+
+    .message {
+        padding: 13px 16px;
+        margin-bottom: 18px;
+        border-radius: 8px;
+        background: #DCFCE7;
+        color: #166534;
+        border-left: 4px solid #22C55E;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .message.error {
+        background: #FEE2E2;
+        color: #991B1B;
+        border-left-color: #EF4444;
+    }
+
+    .registered {
+        color: #15803D !important;
+        font-weight: 800;
+        background: #DCFCE7;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .muted {
+        color: #64748B !important;
+        font-size: 13px;
+    }
+
+    @media(max-width: 600px) {
+        .events-page {
+            padding: 18px 12px 30px;
+        }
+
+        .event {
+            padding: 19px 15px;
+        }
+
+        .page-title {
+            font-size: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="events-page">
+
+    <main class="events-wrap">
+
+        <h2 class="page-title">UPCOMING EVENTS</h2>
+
+        {% if status == 'success' %}
+        <div class="message">
+            Successfully registered for the event!
+        </div>
+        {% elif status == 'already' %}
+        <div class="message error">
+            You have already registered for this event.
+        </div>
+        {% elif status == 'invalid' %}
+        <div class="message error">
+            Please select valid registration details.
+        </div>
+        {% elif status == 'cancelled' %}
+        <div class="message">
+            Your event registration has been cancelled successfully!
+        </div>
+        {% endif %}
+
+        {% for event in events %}
+
+        <article class="event">
+
+            <h3>{{ event.title }}</h3>
+
+            <p><b>Date:</b> {{ event.event_date }}</p>
+
+            {% if event.description %}
+            <p>{{ event.description }}</p>
+            {% endif %}
+
+            {% if event.poster_file %}
+            <div class="event-file">
+                <a href="{{ url_for('static', filename='uploads/events/' ~ event.poster_file) }}"
+                   target="_blank">VIEW EVENT POSTER</a>
+            </div>
+            {% endif %}
+
+            {% if event.brochure_file %}
+            <div class="event-file">
+                <a href="{{ url_for('static', filename='uploads/events/' ~ event.brochure_file) }}"
+                   target="_blank">VIEW RULES / BROCHURE PDF</a>
+            </div>
+            {% endif %}
+
+            <hr>
+
+            {% if event.competitions %}
+
+            <h3>AVAILABLE COMPETITIONS</h3>
+
+            <div class="competition-list">
+
+                {% for competition in event.competitions %}
+                <div class="competition-item">
+                    <b>{{ competition.competition_name }}</b>
+                    <p><b>Time:</b> {{ competition.competition_time }}</p>
+                    <p><b>Venue:</b> {{ competition.venue }}</p>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+            <p class="muted">No competitions added for this event.</p>
+            {% endif %}
+
+            {% if event.id in registered_events %}
+
+                <p class="registered">
+                    You have already registered for this event.
+                </p>
+
+                <form method="POST"
+                      action="/student-events/cancel/{{ event.id }}"
+                      onsubmit="return confirm('Are you sure you want to cancel your registration?');">
+
+                    <button type="submit" class="cancel-btn">
+                        CANCEL REGISTRATION
+                    </button>
+
+                </form>
+
+            {% elif event.competitions %}
+
+                <h3>EVENT REGISTRATION FORM</h3>
+
+                <div class="student-details">
+                    <p><b>Student Name:</b> {{ student.name }}</p>
+                    <p><b>Register Number:</b> {{ student.register_no }}</p>
+                    <p><b>Department:</b> {{ student.department }}</p>
+                    <p><b>Year:</b> {{ student.year }}</p>
+                </div>
+
+                <form method="POST"
+                      action="/student-events/register/{{ event.id }}">
+
+                    <label>Select Competition</label>
+
+                    <select name="competition_name" required>
+                        <option value="">Select Competition</option>
+
+                        {% for competition in event.competitions %}
+                        <option value="{{ competition.competition_name }}">
+                            {{ competition.competition_name }}
+                            - {{ competition.competition_time }}
+                            - {{ competition.venue }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                    <label>Participation Type</label>
+
+                    <select name="participation_type" required>
+                        <option value="">Select Participation Type</option>
+                        <option value="Individual">Individual</option>
+                        <option value="Team">Team</option>
+                    </select>
+
+                    <label>Additional Details (Optional)</label>
+
+                    <textarea name="additional_details"
+                              placeholder="Enter team details or other information..."></textarea>
+
+                    <button type="submit">REGISTER NOW</button>
+
+                </form>
+
+            {% endif %}
+
+        </article>
+
+        {% else %}
+
+        <p class="muted">No events are available currently.</p>
+
+        {% endfor %}
+
+    </main>
+
+</div>
+{% endblock %}

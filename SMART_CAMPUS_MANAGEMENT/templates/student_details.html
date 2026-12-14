@@ -1,0 +1,179 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Profile{% endblock %}
+{% block heading %}STUDENT PROFILE{% endblock %}
+
+{% block extra_head %}
+<style>
+.profile-page {
+    padding: 25px;
+    background: #F0F7FC;
+    min-height: 80vh;
+}
+
+.profile-card {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    border-top: 5px solid #D8B66A;
+    box-shadow: 0 5px 20px rgba(49,95,145,0.09);
+}
+
+.profile-card h2 {
+    text-align: center;
+    color: #315F91;
+    margin-bottom: 8px;
+}
+
+.profile-subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.profile-item {
+    background: #F5F9FD;
+    padding: 15px;
+    border-radius: 9px;
+    border-left: 3px solid #D8B66A;
+}
+
+.profile-item label {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.profile-item p {
+    color: #243653;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    color: #258052 !important;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #315F91;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #24466F;
+}
+
+@media(max-width: 600px) {
+    .profile-page {
+        padding: 12px;
+    }
+
+    .profile-card {
+        padding: 20px 14px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <h2>STUDENT PROFILE</h2>
+        <p class="profile-subtitle">
+            Student Personal Information
+        </p>
+
+        <div class="profile-grid">
+
+            <div class="profile-item">
+                <label>REGISTER NUMBER</label>
+                <p>{{ student.register_no or 'Not Provided' }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>STUDENT NAME</label>
+                <p>{{ student.name or 'Not Provided' }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>DEPARTMENT</label>
+                <p>{{ student.department or 'Not Provided' }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>YEAR</label>
+                <p>{{ student.year or 'Not Provided' }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>DATE OF BIRTH</label>
+                <p>{{ student.dob or 'Not Provided' }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>GENDER</label>
+                <p>{{ student.gender or 'Not Provided' }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>EMAIL</label>
+                <p>{{ student.email or 'Not Provided' }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>PHONE</label>
+                <p>{{ student.phone or 'Not Provided' }}</p>
+            </div>
+
+            <div class="profile-item" style="grid-column:1/-1;">
+                <label>ADDRESS</label>
+                <p>{{ student.address or 'Not Provided' }}</p>
+            </div>
+
+            <div class="profile-item" style="grid-column:1/-1;">
+                <label>PROFILE STATUS</label>
+                <p class="status">
+                    {% if student.profile_completed %}
+                        Completed
+                    {% else %}
+                        Not Completed
+                    {% endif %}
+                </p>
+            </div>
+
+        </div>
+
+        <a href="/students" class="back-btn">
+            ← BACK TO STUDENT MANAGEMENT
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

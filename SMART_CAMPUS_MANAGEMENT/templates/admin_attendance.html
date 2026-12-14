@@ -1,0 +1,538 @@
+
+{% extends "base.html" %}
+
+{% block title %}Mark Attendance | Smart Campus{% endblock %}
+{% block heading %}MARK ATTENDANCE{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+/* COLLEGE BACKGROUND */
+
+body {
+    background:
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 10px auto;
+    padding: 35px;
+    background: rgba(255,255,255,0.96);
+    border: 1px solid #E5D3A9;
+    border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(65,130,170,0.12);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: #F8F0DC;
+    color: #9B7538;
+    border: 1px solid #E8D5A9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.container h1 {
+    color: #174D70;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.subtitle {
+    color: #71899A;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.heading-line {
+    width: 75px;
+    height: 4px;
+    background: linear-gradient(90deg, #B8863D, #E7C985);
+    margin: 20px auto 0;
+    border-radius: 10px;
+}
+
+.message {
+    text-align: center;
+    color: #166534;
+    background: #DCFCE7;
+    border: 1px solid #BBF7D0;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.selection-card {
+    background: linear-gradient(135deg, #F0F9FF, #E7F5FC);
+    border: 1px solid #E5D3A9;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 32px;
+}
+
+.section-title {
+    color: #174D70;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.selection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.selection label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #36596F;
+}
+
+.selection input,
+.selection select {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #C9DFEC;
+    border-radius: 11px;
+    background: white;
+    color: #26485D;
+    outline: none;
+    font-size: 13px;
+}
+
+.selection input:focus,
+.selection select:focus {
+    border-color: #B8863D;
+    box-shadow: 0 0 0 4px rgba(184,134,61,0.10);
+}
+
+.student-section {
+    margin-top: 25px;
+}
+
+.student-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.student-heading h3 {
+    color: #174D70;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.student-label {
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: #F8F0DC;
+    color: #9B7538;
+    border: 1px solid #E8D5A9;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid #D8EAF4;
+    box-shadow: 0 6px 20px rgba(55,125,165,0.08);
+}
+
+#attendanceTable {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+}
+
+#attendanceTable th {
+    padding: 15px 5px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+#attendanceTable td {
+    padding: 14px 5px;
+    border-bottom: 1px solid #E4EEF4;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #36566B;
+    background: white;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+#attendanceTable th:nth-child(1),
+#attendanceTable td:nth-child(1) {
+    width: 9%;
+}
+
+#attendanceTable th:nth-child(2),
+#attendanceTable td:nth-child(2) {
+    width: 25%;
+}
+
+#attendanceTable th:nth-child(3),
+#attendanceTable td:nth-child(3) {
+    width: 30%;
+}
+
+#attendanceTable th:nth-child(4),
+#attendanceTable td:nth-child(4) {
+    width: 36%;
+}
+
+#attendanceTable tbody tr:nth-child(even) td {
+    background: #F4FAFE;
+}
+
+#attendanceTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.attendance-toggle {
+    width: 100%;
+    max-width: 105px;
+    padding: 10px 4px;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.attendance-toggle.absent {
+    background: linear-gradient(135deg, #EF4444, #B91C1C);
+}
+
+.save-btn {
+    width: 100%;
+    padding: 17px;
+    margin-top: 28px;
+    background: linear-gradient(135deg, #55A9D8, #318BBE);
+    color: white;
+    border: 1px solid #D8B66A;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: linear-gradient(135deg, #B8863D, #E7C985);
+}
+
+.back {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 22px;
+    background: #F8F0DC;
+    color: #896326;
+    text-decoration: none;
+    border: 1px solid #D8B66A;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 8px auto !important;
+        padding: 14px 8px !important;
+        border-radius: 14px;
+    }
+
+    .container h1 {
+        font-size: 20px;
+    }
+
+    .header {
+        margin-bottom: 22px;
+    }
+
+    .selection-card {
+        padding: 16px 12px;
+    }
+
+    .selection {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .student-heading h3 {
+        font-size: 16px;
+    }
+
+    .table-wrapper {
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    #attendanceTable {
+        display: table !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        table-layout: fixed !important;
+    }
+
+    #attendanceTable thead {
+        display: table-header-group !important;
+    }
+
+    #attendanceTable tbody {
+        display: table-row-group !important;
+    }
+
+    #attendanceTable tr {
+        display: table-row !important;
+    }
+
+    #attendanceTable th,
+    #attendanceTable td {
+        display: table-cell !important;
+        padding: 10px 3px !important;
+        font-size: 10px !important;
+        white-space: normal !important;
+        text-align: center !important;
+        vertical-align: middle !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #attendanceTable th:nth-child(1),
+    #attendanceTable td:nth-child(1) {
+        width: 9% !important;
+    }
+
+    #attendanceTable th:nth-child(2),
+    #attendanceTable td:nth-child(2) {
+        width: 25% !important;
+    }
+
+    #attendanceTable th:nth-child(3),
+    #attendanceTable td:nth-child(3) {
+        width: 30% !important;
+    }
+
+    #attendanceTable th:nth-child(4),
+    #attendanceTable td:nth-child(4) {
+        width: 36% !important;
+    }
+
+    .attendance-toggle {
+        width: 100% !important;
+        max-width: 75px !important;
+        padding: 9px 2px !important;
+        font-size: 9px !important;
+    }
+
+    .save-btn {
+        padding: 14px;
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    #attendanceTable th,
+    #attendanceTable td {
+        font-size: 9px !important;
+        padding: 8px 2px !important;
+    }
+
+    .attendance-toggle {
+        font-size: 8px !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="header">
+        <span class="tag">SMART CAMPUS MANAGEMENT</span>
+        <h1>MARK STUDENT ATTENDANCE</h1>
+        <p class="subtitle">Admin Attendance Management</p>
+        <div class="heading-line"></div>
+    </div>
+
+    {% if saved %}
+    <p class="message">
+        ATTENDANCE SAVED SUCCESSFULLY!
+    </p>
+    {% endif %}
+
+    <form method="POST" action="/admin-attendance">
+
+        <div class="selection-card">
+            <h3 class="section-title">ATTENDANCE DETAILS</h3>
+
+            <div class="selection">
+                <div>
+                    <label>ATTENDANCE DATE</label>
+                    <input
+                        type="text"
+                        id="attendance_date"
+                        name="attendance_date"
+                        placeholder="DD-MM-YYYY"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>SELECT HOUR</label>
+                    <select name="hour_number" required>
+                        <option value="">Select Hour</option>
+                        {% for hour in range(1, 9) %}
+                        <option value="{{ hour }}">Hour {{ hour }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="student-section">
+
+            <div class="student-heading">
+                <h3>STUDENT LIST</h3>
+                <span class="student-label">ATTENDANCE STATUS</span>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>S.NO</th>
+                            <th>REGISTER NUMBER</th>
+                            <th>STUDENT NAME</th>
+                            <th>ATTENDANCE STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ student.register_no }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>
+                                <input
+                                    type="hidden"
+                                    id="status_{{ student.id }}"
+                                    name="status_{{ student.id }}"
+                                    value="Present"
+                                >
+
+                                <button
+                                    type="button"
+                                    class="attendance-toggle"
+                                    onclick="toggleAttendance(this, '{{ student.id }}')"
+                                >
+                                    PRESENT
+                                </button>
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="4">No Students Found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <button type="submit" class="save-btn">
+            SAVE ATTENDANCE
+        </button>
+
+    </form>
+
+    <a href="/admin-attendance-menu" class="back">
+        ← BACK
+    </a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+flatpickr("#attendance_date", {
+    dateFormat: "Y-m-d",
+    altInput: true,
+    altFormat: "d-m-Y",
+    allowInput: true,
+    monthSelectorType: "dropdown"
+});
+
+function toggleAttendance(button, studentId) {
+
+    const statusInput = document.getElementById("status_" + studentId);
+
+    if (statusInput.value === "Present") {
+        statusInput.value = "Absent";
+        button.textContent = "ABSENT";
+        button.classList.add("absent");
+    } else {
+        statusInput.value = "Present";
+        button.textContent = "PRESENT";
+        button.classList.remove("absent");
+    }
+}
+</script>
+
+{% endblock %}

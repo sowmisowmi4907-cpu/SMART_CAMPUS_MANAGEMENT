@@ -1,0 +1,327 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Notices{% endblock %}
+{% block heading %}STUDENT NOTIFICATIONS{% endblock %}
+
+{% block extra_head %}
+<style>
+    .notices-container {
+        max-width: 1200px;
+        margin: 25px auto;
+        padding: 10px;
+    }
+
+    .section {
+        background: #FFFFFF;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 16px;
+        border: 1px solid #E2EAF3;
+        box-shadow: 0 5px 18px rgba(30, 64, 100, 0.07);
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 22px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid #E7C985;
+    }
+
+    .section-heading h3 {
+        margin: 0;
+        color: #174A78;
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .view-btn {
+        background: #174A78;
+        color: white;
+        padding: 11px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+        border: 1px solid #D8B66A;
+        transition: 0.2s;
+    }
+
+    .view-btn:hover {
+        background: #0F3558;
+    }
+
+    .notice-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .notice {
+        border: 1px solid #DCEAF6;
+        border-radius: 12px;
+        padding: 20px;
+        background: #FFFFFF;
+        min-width: 0;
+        overflow: hidden;
+        transition: 0.2s;
+    }
+
+    .notice:hover {
+        border-color: #D8B66A;
+        box-shadow: 0 5px 15px rgba(30, 64, 100, 0.08);
+        transform: translateY(-2px);
+    }
+
+    .notice h4 {
+        margin: 0 0 12px;
+        color: #174A78;
+        font-size: 17px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .notice p {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #475569;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .notice img {
+        display: block;
+        width: 100%;
+        height: 190px;
+        object-fit: contain;
+        background: #F2F8FD;
+        border: 1px solid #DCEAF6;
+        border-radius: 9px;
+        margin: 14px 0;
+    }
+
+    .attachment {
+        margin-top: 14px;
+        padding: 14px;
+        background: #F2F8FD;
+        border: 1px solid #D8B66A;
+        border-radius: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .attachment a {
+        color: #174A78;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .attachment a:hover {
+        text-decoration: underline;
+    }
+
+    .file-name {
+        color: #718096;
+        font-size: 12px;
+        margin: 8px 0 0;
+    }
+
+    .posted {
+        color: #718096;
+        font-size: 12px;
+        border-top: 1px solid #E2EAF3;
+        padding-top: 12px;
+        margin-top: 15px;
+        font-weight: 600;
+    }
+
+    .unread {
+        border-left: 5px solid #D8B66A;
+    }
+
+    .new-label {
+        display: inline-block;
+        background: #F8F0DC;
+        color: #946C20;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .empty {
+        color: #718096;
+        padding: 20px 0;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+        .notice-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .notices-container {
+            padding: 5px;
+        }
+
+        .section {
+            padding: 17px;
+        }
+
+        .section-heading {
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="notices-container">
+
+    <!-- NEW NOTICES -->
+
+    {% if unread_notices %}
+
+    <div class="section">
+
+        <div class="section-heading">
+            <h3>NEW NOTICES</h3>
+
+            <a href="{{ url_for('student_notices', view='all') }}"
+               class="view-btn">
+                VIEW ALL NOTICES
+            </a>
+        </div>
+
+        <div class="notice-grid">
+
+            {% for notice in unread_notices %}
+
+            <div class="notice unread">
+
+                <span class="new-label">NEW NOTICE</span>
+
+                <h4>{{ notice.title }}</h4>
+
+                <p>{{ notice.description }}</p>
+
+                {% if notice.image_filename %}
+                <img src="{{ url_for('static', filename='uploads/notices/' + notice.image_filename) }}"
+                     alt="Notice Image">
+                {% endif %}
+
+                {% if notice.file_filename %}
+                <div class="attachment">
+                    <a href="{{ url_for('notice_download', notice_id=notice.id) }}">
+                        DOWNLOAD ATTACHMENT
+                    </a>
+
+                    <p class="file-name">
+                        {{ notice.original_file_name }}
+                    </p>
+                </div>
+                {% endif %}
+
+                <div class="posted">
+                    Posted: {{ notice.created_at }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <!-- ALL NOTICES -->
+
+    {% if show_all %}
+
+    <div class="section">
+
+        <div class="section-heading">
+            <h3>ALL NOTICES</h3>
+        </div>
+
+        {% if notices %}
+
+        <div class="notice-grid">
+
+            {% for notice in notices %}
+
+            <div class="notice">
+
+                <h4>{{ notice.title }}</h4>
+
+                <p>{{ notice.description }}</p>
+
+                {% if notice.image_filename %}
+                <img src="{{ url_for('static', filename='uploads/notices/' + notice.image_filename) }}"
+                     alt="Notice Image">
+                {% endif %}
+
+                {% if notice.file_filename %}
+                <div class="attachment">
+                    <a href="{{ url_for('notice_download', notice_id=notice.id) }}">
+                        DOWNLOAD ATTACHMENT
+                    </a>
+
+                    <p class="file-name">
+                        {{ notice.original_file_name }}
+                    </p>
+                </div>
+                {% endif %}
+
+                <div class="posted">
+                    Posted: {{ notice.created_at }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">No notices available.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    {% if not unread_notices %}
+
+    <div class="section">
+
+        <p class="empty">No new notices available.</p>
+
+        <div style="text-align:center;">
+            <a href="{{ url_for('student_notices', view='all') }}"
+               class="view-btn">
+                VIEW ALL NOTICES
+            </a>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,179 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Marks{% endblock %}
+{% block heading %}MY MARKS{% endblock %}
+
+{% block extra_head %}
+<style>
+    .marks-container {
+        max-width: 1100px;
+        margin: 25px auto;
+        padding: 10px;
+    }
+
+    .subject-card {
+        background: #FFFFFF;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 16px;
+        border: 1px solid #E2EAF3;
+        border-top: 4px solid #D8B66A;
+        box-shadow: 0 5px 18px rgba(30, 64, 100, 0.07);
+    }
+
+    .subject-card h3 {
+        color: #174A78;
+        margin: 0 0 22px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #E7C985;
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .marks-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+    }
+
+    .mark-box {
+        background: #F2F8FD;
+        padding: 22px 12px;
+        text-align: center;
+        border-radius: 12px;
+        border: 1px solid #DCEAF6;
+        transition: 0.2s;
+    }
+
+    .mark-box:hover {
+        border-color: #D8B66A;
+        transform: translateY(-3px);
+    }
+
+    .mark-box h4 {
+        margin: 0 0 15px;
+        color: #174A78;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .mark {
+        font-size: 25px;
+        font-weight: 800;
+        color: #21804D;
+    }
+
+    .not-entered {
+        font-size: 14px;
+        color: #7B8796;
+        font-weight: 700;
+    }
+
+    .label {
+        color: #718096;
+        font-size: 11px;
+        margin-top: 10px;
+        font-weight: 700;
+    }
+
+    @media (max-width: 750px) {
+        .marks-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .subject-card {
+            padding: 18px;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .marks-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="marks-container">
+
+    <!-- 5G TECHNOLOGY -->
+    <div class="subject-card">
+        <h3>5G TECHNOLOGY</h3>
+
+        <div class="marks-grid">
+            {% for ca, total in [('CA1', 60), ('CA2', 60), ('CA3', 60), ('CA4', 100)] %}
+            <div class="mark-box">
+                <h4>{{ ca }}</h4>
+
+                {% set key = '5G TECHNOLOGY - ' ~ ca %}
+
+                {% if marks_data.get(key) is not none %}
+                    <div class="mark">
+                        {{ marks_data.get(key) }}/{{ total }}
+                    </div>
+                    <div class="label">OBTAINED / TOTAL MARKS</div>
+                {% else %}
+                    <div class="not-entered">Not Entered</div>
+                    <div class="label">TOTAL MARKS: {{ total }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- DATA VISUALIZATION -->
+    <div class="subject-card">
+        <h3>DATA VISUALIZATION</h3>
+
+        <div class="marks-grid">
+            {% for ca, total in [('CA1', 60), ('CA2', 60), ('CA3', 60), ('CA4', 100)] %}
+            <div class="mark-box">
+                <h4>{{ ca }}</h4>
+
+                {% set key = 'DATA VISUALIZATION - ' ~ ca %}
+
+                {% if marks_data.get(key) is not none %}
+                    <div class="mark">
+                        {{ marks_data.get(key) }}/{{ total }}
+                    </div>
+                    <div class="label">OBTAINED / TOTAL MARKS</div>
+                {% else %}
+                    <div class="not-entered">Not Entered</div>
+                    <div class="label">TOTAL MARKS: {{ total }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- IN HOUSE PROJECT -->
+    <div class="subject-card">
+        <h3>IN HOUSE PROJECT</h3>
+
+        <div class="marks-grid">
+            {% for ca, total in [('CA1', 60), ('CA2', 60), ('CA3', 60), ('CA4', 100)] %}
+            <div class="mark-box">
+                <h4>{{ ca }}</h4>
+
+                {% set key = 'IN HOUSE PROJECT - ' ~ ca %}
+
+                {% if marks_data.get(key) is not none %}
+                    <div class="mark">
+                        {{ marks_data.get(key) }}/{{ total }}
+                    </div>
+                    <div class="label">OBTAINED / TOTAL MARKS</div>
+                {% else %}
+                    <div class="not-entered">Not Entered</div>
+                    <div class="label">TOTAL MARKS: {{ total }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

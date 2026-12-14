@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Smart Campus Management{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background:
+                linear-gradient(rgba(10,20,40,0.25), rgba(10,20,40,0.25)),
+                url('/static/images/college-bg.png') center center / cover no-repeat fixed !important;
+            color: #24577A;
+        }
+
+        .layout {
+            display: block;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 255px;
+            height: 100vh;
+            padding: 25px 16px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #DDF2FF, #C6E8FA, #EAF7FF);
+            border-right: 2px solid #D8B66A;
+            box-shadow: 3px 0 15px rgba(20,70,110,0.12);
+            z-index: 1000;
+        }
+
+        .logo {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #D8B66A;
+        }
+
+        .logo h2 {
+            font-size: 19px;
+            color: #24577A;
+            font-weight: 800;
+        }
+
+        .logo p {
+            font-size: 11px;
+            color: #315D7A;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #A17B3E;
+            margin: 28px 12px 12px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: #244B70;
+            padding: 13px 14px;
+            margin: 7px 0;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            min-width: 0;
+        }
+
+        .menu a:hover {
+            background: linear-gradient(135deg, #FFFFFF, #FFF8E8);
+            color: #956B2D;
+            transform: translateX(4px);
+            border-color: #D8B66A;
+            box-shadow: 0 3px 10px rgba(184,134,61,0.12);
+        }
+
+        .menu-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            min-width: 0;
+            min-height: 100vh;
+            background: transparent;
+            overflow-x: hidden;
+        }
+
+        /* TOP HEADER */
+
+        .topbar {
+            position: relative;
+            width: 100%;
+            min-height: 112px;
+            background: rgba(235,248,255,0.97);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 20px 150px;
+            box-shadow: 0 4px 15px rgba(20,70,110,0.12);
+            border-bottom: 2px solid #D8B66A;
+            border-radius: 0 0 16px 16px;
+            text-align: center;
+        }
+
+        .topbar h2 {
+            font-size: 21px;
+            font-weight: 800;
+            color: #24577A;
+            letter-spacing: 1px;
+        }
+
+        .admin-info {
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            background: linear-gradient(135deg, #B9DFF5, #E8D5A9);
+            color: #174D78;
+            border: 2px solid #D8B66A;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .admin-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #244B70;
+        }
+
+        .logout {
+            text-decoration: none;
+            background: linear-gradient(135deg, #318BBE, #176A9E);
+            color: #FFFFFF !important;
+            padding: 9px 17px;
+            border: 1px solid #D8B66A;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: linear-gradient(135deg, #B8863D, #E7C985);
+            color: #FFFFFF !important;
+        }
+
+        /* PAGE CONTENT */
+
+        .page-content {
+            width: calc(100% - 40px);
+            max-width: 100%;
+            min-width: 0;
+            padding: 25px;
+            margin: 22px 20px;
+            min-height: calc(100vh - 190px);
+            overflow-x: hidden;
+            background: rgba(255,255,255,0.96);
+            color: #263B53;
+            border: 1px solid #E4EDF4;
+            border-radius: 17px;
+            box-shadow: 0 8px 25px rgba(45,95,130,0.08);
+        }
+
+        .page-content > * {
+            max-width: 100%;
+        }
+
+        /* COMMON PAGE HEADINGS */
+
+        .page-content h1,
+        .page-content h2,
+        .page-content h3 {
+            color: #24577A !important;
+            font-weight: 800 !important;
+            text-align: center;
+        }
+
+        .page-content h1 {
+            font-size: 23px;
+            padding: 20px;
+            margin: 10px auto 22px;
+            background: linear-gradient(135deg, #DDF2FF, #FFFFFF);
+            border: 1px solid #D5EAF7;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(70,140,180,0.08);
+            width: 100%;
+        }
+
+        .page-content h2 {
+            font-size: 21px;
+            margin: 12px 0;
+        }
+
+        .page-content h3 {
+            font-size: 17px;
+            margin: 10px 0;
+        }
+
+        .page-content h4,
+        .page-content h5,
+        .page-content h6 {
+            color: #24577A !important;
+            font-weight: 700 !important;
+        }
+
+        /* COMMON TEXT */
+
+        .page-content p,
+        .page-content label,
+        .page-content small,
+        .page-content li {
+            color: #315675;
+        }
+
+        .page-content p {
+            line-height: 1.7;
+        }
+
+        /* COMMON WHITE CARDS */
+
+        .page-content .card,
+        .page-content .event-card,
+        .page-content .action-card,
+        .page-content .menu-card,
+        .page-content .dashboard-card,
+        .page-content .stat-card,
+        .page-content .content-card,
+        .page-content .form-container,
+        .page-content .form-card,
+        .page-content .table-container,
+        .page-content .notice-card,
+        .page-content .complaint-card,
+        .page-content .attendance-card,
+        .page-content .marks-card,
+        .page-content .timetable-card {
+            background: #FFFFFF !important;
+            color: #263B53 !important;
+            border: 1px solid #D5EAF7;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(70,140,180,0.08);
+        }
+
+        /* CARD HEADINGS */
+
+        .page-content [class*="card"] h1,
+        .page-content [class*="card"] h2,
+        .page-content [class*="card"] h3 {
+            color: #24577A !important;
+        }
+
+        /* COMMON GOLD TAG */
+
+        .page-content .tag {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 12px;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: #F8F0DC;
+            color: #9B7538 !important;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        /* COMMON HEADING LINE */
+
+        .page-content .heading-line {
+            width: 75px;
+            height: 4px;
+            background: linear-gradient(90deg, #B8863D, #E7C985);
+            margin: 14px auto;
+            border-radius: 10px;
+        }
+
+        /* COMMON SUBTITLE */
+
+        .page-content .subtitle {
+            text-align: center;
+            color: #8293A5 !important;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        /* INPUTS */
+
+        .page-content input,
+        .page-content select,
+        .page-content textarea {
+            color: #24577A !important;
+            background: #FFFFFF !important;
+            border: 1px solid #B9D7E9;
+            border-radius: 7px;
+            padding: 9px;
+        }
+
+        .page-content input:focus,
+        .page-content select:focus,
+        .page-content textarea:focus {
+            outline: none;
+            border-color: #318BBE;
+            box-shadow: 0 0 5px rgba(49,139,190,0.2);
+        }
+
+        /* BUTTONS */
+
+        .page-content button,
+        .page-content input[type="submit"],
+        .page-content input[type="button"] {
+            font-weight: 700;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .page-content button:hover,
+        .page-content input[type="submit"]:hover,
+        .page-content input[type="button"]:hover {
+            filter: brightness(0.94);
+        }
+
+        /* TABLES */
+
+        .page-content table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #FFFFFF;
+            color: #244B70;
+        }
+
+        .page-content th {
+            background: linear-gradient(135deg, #55A9D8, #318BBE);
+            color: #FFFFFF !important;
+            font-weight: 800;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .page-content td {
+            color: #35405B;
+            padding: 10px;
+            border-bottom: 1px solid #E3EDF4;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 18px 10px;
+            color: #FFFFFF;
+            font-size: 11px;
+            border-top: 1px solid rgba(232,213,169,0.6);
+            margin: 0 20px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+        }
+
+        /* TABLET AND MOBILE */
+
+        @media screen and (max-width: 850px) {
+
+            body {
+                background-attachment: scroll !important;
+            }
+
+            .layout {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                min-height: auto;
+                padding: 15px;
+                overflow: visible;
+                border-right: none;
+                border-bottom: 2px solid #D8B66A;
+            }
+
+            .logo {
+                padding-bottom: 12px;
+            }
+
+            .logo h2 {
+                font-size: 17px;
+            }
+
+            .menu-title {
+                margin: 15px 5px 10px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 5px;
+                width: 100%;
+            }
+
+            .menu a {
+                margin: 0;
+                padding: 11px 9px;
+                font-size: 12px;
+                gap: 7px;
+            }
+
+            .menu a:hover {
+                transform: none;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                min-width: 0;
+                overflow-x: hidden;
+            }
+
+            .topbar {
+                padding: 18px 15px;
+                min-height: 95px;
+            }
+
+            .topbar h2 {
+                font-size: 18px;
+            }
+
+            .admin-info {
+                position: static;
+                transform: none;
+                margin-top: 8px;
+            }
+
+            .page-content {
+                width: calc(100% - 24px);
+                padding: 16px;
+                margin: 12px;
+                min-width: 0;
+            }
+
+            .footer {
+                margin: 0 10px;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media screen and (max-width: 500px) {
+
+            .topbar h2 {
+                font-size: 15px;
+            }
+
+            .admin-name {
+                font-size: 11px;
+            }
+
+            .avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .logout {
+                padding: 8px 11px;
+                font-size: 10px;
+            }
+
+            .menu {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .menu a {
+                font-size: 11px;
+                padding: 10px 7px;
+            }
+
+            .page-content {
+                padding: 10px;
+            }
+
+            .page-content h1 {
+                font-size: 19px;
+                padding: 12px;
+            }
+
+            .page-content h2 {
+                font-size: 17px;
+            }
+
+            .page-content h3 {
+                font-size: 15px;
+            }
+        }
+    
+
+        /* SHARED BLUE & GOLD THEME FOR ADMIN / STUDENT MODULE PAGES */
+        .shared-page-header {
+            width: 100%;
+            padding: 23px 18px;
+            margin: 0 0 22px;
+            text-align: center;
+            background: linear-gradient(135deg, #DDF2FF, #FFFFFF) !important;
+            border: 1px solid #D5EAF7 !important;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(70,140,180,0.08);
+        }
+        .shared-page-header h2 {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            color: #24577A !important;
+            font-size: 23px !important;
+            font-weight: 800 !important;
+            letter-spacing: 1px;
+        }
+        .shared-page-header p {
+            margin: 8px 0 0 !important;
+            color: #A17B3E !important;
+            font-size: 11px !important;
+            font-weight: 800 !important;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .page-content {
+            background: rgba(255,255,255,0.97) !important;
+            border: 1px solid #E4EDF4 !important;
+            border-radius: 17px !important;
+            box-shadow: 0 8px 25px rgba(45,95,130,0.08) !important;
+        }
+        .page-content table thead th,
+        .page-content table th {
+            background: linear-gradient(135deg, #55A9D8, #318BBE) !important;
+            color: #FFFFFF !important;
+        }
+        .page-content table td { color: #35405B; }
+        .page-content input, .page-content select, .page-content textarea {
+            border: 1px solid #B9D7E9 !important;
+            border-radius: 7px !important;
+            background: #FFFFFF !important;
+        }
+        .page-content button, .page-content input[type="submit"],
+        .page-content input[type="button"], .page-content .btn,
+        .page-content a.button, .page-content .back, .page-content .card-link {
+            background: linear-gradient(135deg, #55A9D8, #318BBE);
+            color: #FFFFFF !important;
+            border: 1px solid #D8B66A !important;
+            border-radius: 8px;
+        }
+        .page-content button:hover, .page-content input[type="submit"]:hover,
+        .page-content .btn:hover, .page-content .back:hover {
+            background: linear-gradient(135deg, #B8863D, #E7C985) !important;
+            color: #FFFFFF !important;
+        }
+        .page-content .tag { background: #F8F0DC !important; color: #9B7538 !important; }
+        .page-content .heading-line { background: linear-gradient(90deg, #B8863D, #E7C985) !important; }
+        @media(max-width: 650px) {
+            .shared-page-header { padding: 18px 10px; }
+            .shared-page-header h2 { font-size: 18px !important; }
+            .shared-page-header p { font-size: 9px !important; }
+        }
+
+</style>
+
+    {% block extra_head %}{% endblock %}
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>SMART CAMPUS</h2>
+            <p>MANAGEMENT SYSTEM</p>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="menu">
+
+            {% if session.get('student_id') and not session.get('admin_id') %}
+
+                <a href="/student-dashboard">
+                    <span class="menu-icon">🏠</span>
+                    Dashboard
+                </a>
+
+                <a href="/complete-profile">
+                    <span class="menu-icon">👤</span>
+                    Student Profile
+                </a>
+
+                <a href="/student-attendance">
+                    <span class="menu-icon">📋</span>
+                    Attendance
+                </a>
+
+                <a href="/student-marks">
+                    <span class="menu-icon">📊</span>
+                    Marks
+                </a>
+
+                <a href="/student-notices">
+                    <span class="menu-icon">📢</span>
+                    Notices
+                </a>
+
+                <a href="/student-events">
+                    <span class="menu-icon">🎉</span>
+                    Events
+                </a>
+
+                <a href="/student-timetable">
+                    <span class="menu-icon">🗓️</span>
+                    Timetable
+                </a>
+
+                <a href="/student-complaint-menu">
+                    <span class="menu-icon">💬</span>
+                    Complaints
+                </a>
+
+            {% else %}
+
+                <a href="/admin-dashboard">
+                    <span class="menu-icon">🏠</span>
+                    Dashboard
+                </a>
+
+                <a href="/students">
+                    <span class="menu-icon">👨‍🎓</span>
+                    Students
+                </a>
+
+                <a href="/admin-attendance-menu">
+                    <span class="menu-icon">📋</span>
+                    Attendance
+                </a>
+
+                <a href="/admin-marks">
+                    <span class="menu-icon">📊</span>
+                    Marks
+                </a>
+
+                <a href="/admin-notices">
+                    <span class="menu-icon">📢</span>
+                    Notices
+                </a>
+
+                <a href="/admin-events-menu">
+                    <span class="menu-icon">🎉</span>
+                    Events
+                </a>
+
+                <a href="/admin-timetable-menu">
+                    <span class="menu-icon">🗓️</span>
+                    Timetable
+                </a>
+
+                <a href="/admin-complaints">
+                    <span class="menu-icon">💬</span>
+                    Complaints
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <h2>{% block heading %}SMART CAMPUS MANAGEMENT{% endblock %}</h2>
+
+            <div class="admin-info">
+
+                {% if session.get('student_id') and not session.get('admin_id') %}
+
+                    <div class="avatar">S</div>
+
+                    <span class="admin-name">
+                        {{ session.get('student_name', 'STUDENT') }}
+                    </span>
+
+                {% else %}
+
+                    <div class="avatar">A</div>
+
+                    <span class="admin-name">ADMIN</span>
+
+                {% endif %}
+
+                <a href="/logout" class="logout">LOGOUT</a>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            {% if request.path not in ['/admin-complaints', '/admin-attendance-menu'] %}
+            <div class="shared-page-header">
+                <h2>SMART CAMPUS MANAGEMENT</h2>
+                <p>{{ self.heading() }}</p>
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+
+        </section>
+
+        <footer class="footer">
+            © 2026 SMART CAMPUS MANAGEMENT SYSTEM
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
