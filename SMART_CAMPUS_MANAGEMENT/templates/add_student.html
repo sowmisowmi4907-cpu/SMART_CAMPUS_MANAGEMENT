@@ -1,4 +1,5 @@
 
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,42 +20,18 @@
 body {
     min-height: 100vh;
     background:
-        radial-gradient(circle at 10% 15%, #513b83 0%, transparent 35%),
-        radial-gradient(circle at 90% 85%, #183f65 0%, transparent 35%),
-        linear-gradient(135deg, #090d20, #17152f, #101e35);
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 30px 15px;
     overflow-x: hidden;
     position: relative;
-}
-
-/* BACKGROUND EFFECT */
-
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(2px);
-    pointer-events: none;
-}
-
-body::before {
-    width: 350px;
-    height: 350px;
-    background: rgba(174, 131, 255, 0.12);
-    top: -130px;
-    right: -100px;
-}
-
-body::after {
-    width: 300px;
-    height: 300px;
-    background: rgba(221, 174, 92, 0.10);
-    bottom: -100px;
-    left: -80px;
 }
 
 /* MAIN FORM CONTAINER */
@@ -277,25 +254,19 @@ select {
     <div class="form-panel">
 
         <div class="form-heading">
-
             <span class="tag">STUDENT REGISTRATION</span>
-
             <h2>Add Student</h2>
-
             <p>
                 Enter the student details below to create an account.
             </p>
-
         </div>
 
         <form action="/add-student" method="POST">
 
             <div class="form-group">
                 <label>REGISTER NUMBER</label>
-
                 <div class="input-box">
                     <span class="input-icon">▤</span>
-
                     <input type="text"
                            name="register_no"
                            placeholder="Enter register number"
@@ -305,10 +276,8 @@ select {
 
             <div class="form-group">
                 <label>STUDENT NAME</label>
-
                 <div class="input-box">
                     <span class="input-icon">♙</span>
-
                     <input type="text"
                            name="name"
                            placeholder="Enter student name"
@@ -318,10 +287,8 @@ select {
 
             <div class="form-group">
                 <label>USERNAME</label>
-
                 <div class="input-box">
                     <span class="input-icon">♧</span>
-
                     <input type="text"
                            name="username"
                            placeholder="Create username"
@@ -331,10 +298,8 @@ select {
 
             <div class="form-group">
                 <label>PASSWORD</label>
-
                 <div class="input-box">
                     <span class="input-icon">♙</span>
-
                     <input type="password"
                            name="password"
                            placeholder="Create password"
@@ -346,10 +311,8 @@ select {
 
                 <div class="form-group">
                     <label>DEPARTMENT</label>
-
                     <div class="input-box">
                         <span class="input-icon">▣</span>
-
                         <select name="department" required>
                             <option value="">Select</option>
                             <option value="CSE">CSE</option>
@@ -363,10 +326,8 @@ select {
 
                 <div class="form-group">
                     <label>YEAR</label>
-
                     <div class="input-box">
                         <span class="input-icon">▦</span>
-
                         <select name="year" required>
                             <option value="">Select</option>
                             <option value="I YEAR">I YEAR</option>
@@ -394,3 +355,4 @@ select {
 
 </body>
 </html>
+```
