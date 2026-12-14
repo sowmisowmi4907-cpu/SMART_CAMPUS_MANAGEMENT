@@ -25,9 +25,9 @@
 
         body {
             background:
-                linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+                linear-gradient(rgba(10,20,40,0.25), rgba(10,20,40,0.25)),
                 url('/static/images/college-bg.png') center center / cover no-repeat fixed !important;
-            color: #244B70;
+            color: #174D78;
         }
 
         .layout {
@@ -36,7 +36,7 @@
             min-height: 100vh;
         }
 
-        /* DESKTOP SIDEBAR */
+        /* SIDEBAR */
 
         .sidebar {
             position: fixed;
@@ -47,9 +47,9 @@
             padding: 25px 16px;
             overflow-y: auto;
             overflow-x: hidden;
-            background: linear-gradient(180deg, #C5E7FA, #B5DDF5, #D5EEFB);
+            background: linear-gradient(180deg, #DDF2FF, #C6E8FA, #EAF7FF);
             border-right: 2px solid #D8B66A;
-            box-shadow: 3px 0 12px rgba(65,140,185,0.08);
+            box-shadow: 3px 0 15px rgba(20,70,110,0.12);
             z-index: 1000;
         }
 
@@ -61,7 +61,7 @@
 
         .logo h2 {
             font-size: 19px;
-            color: #174D78;
+            color: #123F68;
             font-weight: 800;
         }
 
@@ -69,11 +69,12 @@
             font-size: 11px;
             color: #315D7A;
             margin-top: 5px;
+            font-weight: 600;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #805A20;
+            color: #956B2D;
             margin: 28px 12px 12px;
             letter-spacing: 1.5px;
             font-weight: 800;
@@ -84,7 +85,7 @@
             align-items: center;
             gap: 13px;
             text-decoration: none;
-            color: #244B70;
+            color: #174D78;
             padding: 13px 14px;
             margin: 7px 0;
             border-radius: 9px;
@@ -96,8 +97,8 @@
         }
 
         .menu a:hover {
-            background: linear-gradient(135deg, #FFFFFF, #FFF9EB);
-            color: #805A20;
+            background: linear-gradient(135deg, #FFFFFF, #FFF8E8);
+            color: #956B2D;
             transform: translateX(4px);
             border-color: #D8B66A;
             box-shadow: 0 3px 10px rgba(184,134,61,0.12);
@@ -121,33 +122,40 @@
             overflow-x: hidden;
         }
 
-        /* TOPBAR */
+        /* TOP HEADER */
 
         .topbar {
+            position: relative;
             width: 100%;
-            min-height: 75px;
-            background: #FFFFFF;
+            min-height: 112px;
+            background: rgba(235,248,255,0.97);
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 12px 30px;
-            box-shadow: 0 3px 12px rgba(65,140,185,0.06);
-            border-bottom: 2px solid #E8D5A9;
+            justify-content: center;
+            gap: 5px;
+            padding: 20px 150px;
+            box-shadow: 0 4px 15px rgba(20,70,110,0.12);
+            border-bottom: 2px solid #D8B66A;
+            border-radius: 0 0 16px 16px;
+            text-align: center;
         }
 
         .topbar h2 {
-            font-size: 19px;
+            font-size: 21px;
             font-weight: 800;
-            color: #174D78;
-            min-width: 0;
+            color: #123F68;
+            letter-spacing: 1px;
         }
 
         .admin-info {
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
             display: flex;
             align-items: center;
-            gap: 12px;
-            flex-shrink: 0;
+            gap: 10px;
         }
 
         .avatar {
@@ -188,50 +196,79 @@
             color: #FFFFFF !important;
         }
 
-        /* PAGE CONTENT */
+        /* PAGE CONTENT PANEL */
 
         .page-content {
-            width: 100%;
+            width: calc(100% - 40px);
             max-width: 100%;
             min-width: 0;
-            padding: 20px;
-            min-height: calc(100vh - 130px);
+            padding: 25px;
+            margin: 22px 20px;
+            min-height: calc(100vh - 190px);
             overflow-x: hidden;
-            background: transparent;
+            background: rgba(255,255,255,0.94);
             color: #244B70;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(15,60,95,0.13);
+            border: 1px solid rgba(255,255,255,0.8);
         }
 
         .page-content > * {
             max-width: 100%;
         }
 
-        /* MAKE PAGE TEXT CLEAR */
+        /* MAIN HEADINGS */
 
         .page-content h1,
         .page-content h2,
-        .page-content h3,
+        .page-content h3 {
+            color: #123F68 !important;
+            font-weight: 800 !important;
+            text-align: center;
+        }
+
+        .page-content h1 {
+            font-size: 25px;
+            padding: 12px 18px;
+            margin: 10px auto 18px;
+            background: linear-gradient(135deg, #E0F2FF, #F0F9FF);
+            border-radius: 10px;
+            border-bottom: 3px solid #D8B66A;
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .page-content h2 {
+            font-size: 21px;
+            margin: 12px 0;
+        }
+
+        .page-content h3 {
+            font-size: 17px;
+            margin: 10px 0;
+        }
+
         .page-content h4,
         .page-content h5,
         .page-content h6 {
-            color: #123F68 !important;
-            font-weight: 800;
+            color: #174D78 !important;
+            font-weight: 700 !important;
         }
+
+        /* TEXT */
 
         .page-content p,
         .page-content label,
         .page-content small,
         .page-content li {
-            color: #315675 !important;
+            color: #315675;
         }
 
-        .page-content input,
-        .page-content select,
-        .page-content textarea {
-            color: #173F60 !important;
-            background-color: #FFFFFF !important;
+        .page-content p {
+            line-height: 1.7;
         }
 
-        /* MAKE CONTENT BOXES FULL WHITE */
+        /* CONTENT CARDS */
 
         .page-content .card,
         .page-content .event-card,
@@ -247,28 +284,43 @@
         .page-content .complaint-card,
         .page-content .attendance-card,
         .page-content .marks-card,
-        .page-content .timetable-card,
-        .page-content [class*="card"],
-        .page-content [class*="box"] {
-            background-color: #FFFFFF !important;
-            background-image: none;
+        .page-content .timetable-card {
+            background: #FFFFFF !important;
             color: #244B70 !important;
+            border: 1px solid #D8EAF5;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(30,90,130,0.08);
         }
 
-        /* BOX HEADINGS AND DESCRIPTIONS */
+        /* CARD HEADINGS */
 
+        .page-content .card h1,
+        .page-content .card h2,
+        .page-content .card h3,
         .page-content [class*="card"] h1,
         .page-content [class*="card"] h2,
-        .page-content [class*="card"] h3,
-        .page-content [class*="box"] h1,
-        .page-content [class*="box"] h2,
-        .page-content [class*="box"] h3 {
+        .page-content [class*="card"] h3 {
             color: #123F68 !important;
         }
 
-        .page-content [class*="card"] p,
-        .page-content [class*="box"] p {
-            color: #315675 !important;
+        /* INPUTS */
+
+        .page-content input,
+        .page-content select,
+        .page-content textarea {
+            color: #173F60 !important;
+            background-color: #FFFFFF !important;
+            border: 1px solid #B8D9EC;
+            border-radius: 7px;
+            padding: 9px;
+        }
+
+        .page-content input:focus,
+        .page-content select:focus,
+        .page-content textarea:focus {
+            outline: none;
+            border-color: #318BBE;
+            box-shadow: 0 0 5px rgba(49,139,190,0.2);
         }
 
         /* BUTTONS */
@@ -277,13 +329,44 @@
         .page-content input[type="submit"],
         .page-content input[type="button"] {
             font-weight: 700;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .page-content button:hover,
+        .page-content input[type="submit"]:hover,
+        .page-content input[type="button"]:hover {
+            filter: brightness(0.94);
+        }
+
+        /* TABLES */
+
+        .page-content table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #FFFFFF;
+            color: #244B70;
+        }
+
+        .page-content th {
+            background: #DDF1FF;
+            color: #123F68 !important;
+            font-weight: 700;
+            padding: 12px;
+        }
+
+        .page-content td {
+            color: #315675;
+            padding: 10px;
+            border-bottom: 1px solid #E3EDF4;
         }
 
         /* FOOTER */
 
         .footer {
             text-align: center;
-            padding: 20px 10px;
+            padding: 18px 10px;
             color: #FFFFFF;
             font-size: 11px;
             border-top: 1px solid rgba(232,213,169,0.6);
@@ -291,7 +374,7 @@
             text-shadow: 0 1px 3px rgba(0,0,0,0.7);
         }
 
-        /* TABLET AND MOBILE */
+        /* TABLET */
 
         @media screen and (max-width: 850px) {
 
@@ -307,8 +390,6 @@
 
             .sidebar {
                 position: relative;
-                top: auto;
-                left: auto;
                 width: 100%;
                 height: auto;
                 min-height: auto;
@@ -356,13 +437,24 @@
             }
 
             .topbar {
-                padding: 12px 15px;
-                gap: 8px;
+                padding: 18px 15px;
+                min-height: 95px;
+            }
+
+            .topbar h2 {
+                font-size: 18px;
+            }
+
+            .admin-info {
+                position: static;
+                transform: none;
+                margin-top: 8px;
             }
 
             .page-content {
-                width: 100%;
-                padding: 12px;
+                width: calc(100% - 24px);
+                padding: 16px;
+                margin: 12px;
                 min-width: 0;
             }
 
@@ -376,11 +468,11 @@
         @media screen and (max-width: 500px) {
 
             .topbar h2 {
-                font-size: 13px;
+                font-size: 15px;
             }
 
             .admin-name {
-                display: none;
+                font-size: 11px;
             }
 
             .avatar {
@@ -404,7 +496,20 @@
             }
 
             .page-content {
-                padding: 8px;
+                padding: 10px;
+            }
+
+            .page-content h1 {
+                font-size: 19px;
+                padding: 10px;
+            }
+
+            .page-content h2 {
+                font-size: 17px;
+            }
+
+            .page-content h3 {
+                font-size: 15px;
             }
         }
     </style>
