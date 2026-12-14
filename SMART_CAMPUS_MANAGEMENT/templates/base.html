@@ -27,7 +27,7 @@
             background:
                 linear-gradient(rgba(10,20,40,0.25), rgba(10,20,40,0.25)),
                 url('/static/images/college-bg.png') center center / cover no-repeat fixed !important;
-            color: #174D78;
+            color: #24577A;
         }
 
         .layout {
@@ -61,7 +61,7 @@
 
         .logo h2 {
             font-size: 19px;
-            color: #123F68;
+            color: #24577A;
             font-weight: 800;
         }
 
@@ -74,7 +74,7 @@
 
         .menu-title {
             font-size: 11px;
-            color: #956B2D;
+            color: #A17B3E;
             margin: 28px 12px 12px;
             letter-spacing: 1.5px;
             font-weight: 800;
@@ -85,7 +85,7 @@
             align-items: center;
             gap: 13px;
             text-decoration: none;
-            color: #174D78;
+            color: #244B70;
             padding: 13px 14px;
             margin: 7px 0;
             border-radius: 9px;
@@ -144,7 +144,7 @@
         .topbar h2 {
             font-size: 21px;
             font-weight: 800;
-            color: #123F68;
+            color: #24577A;
             letter-spacing: 1px;
         }
 
@@ -196,7 +196,7 @@
             color: #FFFFFF !important;
         }
 
-        /* PAGE CONTENT PANEL */
+        /* PAGE CONTENT */
 
         .page-content {
             width: calc(100% - 40px);
@@ -206,36 +206,36 @@
             margin: 22px 20px;
             min-height: calc(100vh - 190px);
             overflow-x: hidden;
-            background: rgba(255,255,255,0.94);
-            color: #244B70;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(15,60,95,0.13);
-            border: 1px solid rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.96);
+            color: #263B53;
+            border: 1px solid #E4EDF4;
+            border-radius: 17px;
+            box-shadow: 0 8px 25px rgba(45,95,130,0.08);
         }
 
         .page-content > * {
             max-width: 100%;
         }
 
-        /* MAIN HEADINGS */
+        /* COMMON PAGE HEADINGS */
 
         .page-content h1,
         .page-content h2,
         .page-content h3 {
-            color: #123F68 !important;
+            color: #24577A !important;
             font-weight: 800 !important;
             text-align: center;
         }
 
         .page-content h1 {
-            font-size: 25px;
-            padding: 12px 18px;
-            margin: 10px auto 18px;
-            background: linear-gradient(135deg, #E0F2FF, #F0F9FF);
-            border-radius: 10px;
-            border-bottom: 3px solid #D8B66A;
-            width: fit-content;
-            max-width: 100%;
+            font-size: 23px;
+            padding: 20px;
+            margin: 10px auto 22px;
+            background: linear-gradient(135deg, #DDF2FF, #FFFFFF);
+            border: 1px solid #D5EAF7;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(70,140,180,0.08);
+            width: 100%;
         }
 
         .page-content h2 {
@@ -251,11 +251,11 @@
         .page-content h4,
         .page-content h5,
         .page-content h6 {
-            color: #174D78 !important;
+            color: #24577A !important;
             font-weight: 700 !important;
         }
 
-        /* TEXT */
+        /* COMMON TEXT */
 
         .page-content p,
         .page-content label,
@@ -268,7 +268,7 @@
             line-height: 1.7;
         }
 
-        /* CONTENT CARDS */
+        /* COMMON WHITE CARDS */
 
         .page-content .card,
         .page-content .event-card,
@@ -286,21 +286,52 @@
         .page-content .marks-card,
         .page-content .timetable-card {
             background: #FFFFFF !important;
-            color: #244B70 !important;
-            border: 1px solid #D8EAF5;
-            border-radius: 12px;
-            box-shadow: 0 4px 14px rgba(30,90,130,0.08);
+            color: #263B53 !important;
+            border: 1px solid #D5EAF7;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(70,140,180,0.08);
         }
 
         /* CARD HEADINGS */
 
-        .page-content .card h1,
-        .page-content .card h2,
-        .page-content .card h3,
         .page-content [class*="card"] h1,
         .page-content [class*="card"] h2,
         .page-content [class*="card"] h3 {
-            color: #123F68 !important;
+            color: #24577A !important;
+        }
+
+        /* COMMON GOLD TAG */
+
+        .page-content .tag {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 12px;
+            padding: 8px 18px;
+            border-radius: 30px;
+            background: #F8F0DC;
+            color: #9B7538 !important;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        /* COMMON HEADING LINE */
+
+        .page-content .heading-line {
+            width: 75px;
+            height: 4px;
+            background: linear-gradient(90deg, #B8863D, #E7C985);
+            margin: 14px auto;
+            border-radius: 10px;
+        }
+
+        /* COMMON SUBTITLE */
+
+        .page-content .subtitle {
+            text-align: center;
+            color: #8293A5 !important;
+            font-size: 12px;
+            margin-bottom: 22px;
         }
 
         /* INPUTS */
@@ -308,9 +339,9 @@
         .page-content input,
         .page-content select,
         .page-content textarea {
-            color: #173F60 !important;
-            background-color: #FFFFFF !important;
-            border: 1px solid #B8D9EC;
+            color: #24577A !important;
+            background: #FFFFFF !important;
+            border: 1px solid #B9D7E9;
             border-radius: 7px;
             padding: 9px;
         }
@@ -350,14 +381,15 @@
         }
 
         .page-content th {
-            background: #DDF1FF;
-            color: #123F68 !important;
-            font-weight: 700;
+            background: linear-gradient(135deg, #55A9D8, #318BBE);
+            color: #FFFFFF !important;
+            font-weight: 800;
             padding: 12px;
+            text-align: center;
         }
 
         .page-content td {
-            color: #315675;
+            color: #35405B;
             padding: 10px;
             border-bottom: 1px solid #E3EDF4;
         }
@@ -374,7 +406,7 @@
             text-shadow: 0 1px 3px rgba(0,0,0,0.7);
         }
 
-        /* TABLET */
+        /* TABLET AND MOBILE */
 
         @media screen and (max-width: 850px) {
 
@@ -501,7 +533,7 @@
 
             .page-content h1 {
                 font-size: 19px;
-                padding: 10px;
+                padding: 12px;
             }
 
             .page-content h2 {
