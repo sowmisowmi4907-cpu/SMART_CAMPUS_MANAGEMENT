@@ -15,9 +15,22 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
-            background: #F0F7FC;
+            background:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.45),
+                    rgba(255, 255, 255, 0.45)
+                ),
+                url('/static/images/college-bg.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             color: #31546D;
         }
 
@@ -31,12 +44,17 @@
         .sidebar {
             width: 255px;
             min-width: 255px;
-            min-height: 100vh;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
             padding: 25px 16px;
             background: linear-gradient(180deg, #C5E7FA, #B5DDF5, #D5EEFB);
             color: #315D7A;
             border-right: 2px solid #D8B66A;
             box-shadow: 3px 0 12px rgba(65, 140, 185, 0.08);
+            overflow: hidden;
+            z-index: 1000;
         }
 
         .logo {
@@ -99,14 +117,15 @@
         .main {
             flex: 1;
             min-width: 0;
-            background: #F0F7FC;
+            margin-left: 255px;
+            background: rgba(240, 247, 252, 0.45);
         }
 
         /* TOPBAR */
 
         .topbar {
             height: 75px;
-            background: #FFFFFF;
+            background: rgba(255, 255, 255, 0.95);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -208,7 +227,7 @@
         /* COLLEGE PHOTO CARD */
 
         .campus-card {
-            background: #FFFFFF;
+            background: rgba(255, 255, 255, 0.96);
             border-radius: 14px;
             padding: 22px;
             border: 1px solid #E5D3A9;
@@ -280,14 +299,25 @@
         /* RESPONSIVE DESIGN */
 
         @media (max-width: 850px) {
+
+            body {
+                background-attachment: scroll;
+            }
+
             .layout {
                 flex-direction: column;
             }
 
             .sidebar {
+                position: relative;
                 width: 100%;
                 min-width: 0;
+                height: auto;
                 min-height: auto;
+            }
+
+            .main {
+                margin-left: 0;
             }
 
             .menu {
@@ -314,6 +344,7 @@
         }
 
         @media (max-width: 500px) {
+
             .topbar h2 {
                 font-size: 14px;
             }
@@ -334,6 +365,7 @@
                 grid-template-columns: 1fr;
             }
         }
+
     </style>
 </head>
 
@@ -419,8 +451,6 @@
 
         <section class="content">
 
-            <!-- WELCOME BANNER -->
-
             <div class="welcome">
 
                 <h1>WELCOME TO SMART CAMPUS MANAGEMENT</h1>
@@ -460,8 +490,6 @@
             </div>
 
         </section>
-
-        <!-- FOOTER -->
 
         <footer class="footer">
             © 2026 SMART CAMPUS MANAGEMENT SYSTEM
