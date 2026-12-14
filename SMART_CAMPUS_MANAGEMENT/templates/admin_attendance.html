@@ -1,4 +1,5 @@
 
+```html
 {% extends "base.html" %}
 
 {% block title %}Mark Attendance | Smart Campus{% endblock %}
@@ -12,12 +13,26 @@
     box-sizing: border-box;
 }
 
+/* COLLEGE BACKGROUND */
+
+body {
+    background:
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+/* MAIN CONTAINER */
+
 .container {
     width: 100%;
     max-width: 1200px;
     margin: 10px auto;
     padding: 35px;
-    background: #FFFFFF;
+    background: rgba(255,255,255,0.96);
     border: 1px solid #E5D3A9;
     border-radius: 22px;
     box-shadow: 0 15px 45px rgba(65,130,170,0.12);
@@ -522,3 +537,4 @@ function toggleAttendance(button, studentId) {
 </script>
 
 {% endblock %}
+```
