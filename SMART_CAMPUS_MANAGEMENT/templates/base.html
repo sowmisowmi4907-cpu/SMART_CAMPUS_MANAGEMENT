@@ -26,8 +26,8 @@
         body {
             background:
                 linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
-                url('/static/images/college-bg.png') center center / cover no-repeat fixed;
-            color: #31546D;
+                url('/static/images/college-bg.png') center center / cover no-repeat fixed !important;
+            color: #244B70;
         }
 
         .layout {
@@ -61,19 +61,19 @@
 
         .logo h2 {
             font-size: 19px;
-            color: #397DA6;
+            color: #174D78;
             font-weight: 800;
         }
 
         .logo p {
             font-size: 11px;
-            color: #557E99;
+            color: #315D7A;
             margin-top: 5px;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #9B7538;
+            color: #805A20;
             margin: 28px 12px 12px;
             letter-spacing: 1.5px;
             font-weight: 800;
@@ -84,7 +84,7 @@
             align-items: center;
             gap: 13px;
             text-decoration: none;
-            color: #315D7A;
+            color: #244B70;
             padding: 13px 14px;
             margin: 7px 0;
             border-radius: 9px;
@@ -97,7 +97,7 @@
 
         .menu a:hover {
             background: linear-gradient(135deg, #FFFFFF, #FFF9EB);
-            color: #9B7538;
+            color: #805A20;
             transform: translateX(4px);
             border-color: #D8B66A;
             box-shadow: 0 3px 10px rgba(184,134,61,0.12);
@@ -126,7 +126,7 @@
         .topbar {
             width: 100%;
             min-height: 75px;
-            background: rgba(255,255,255,0.96);
+            background: #FFFFFF;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -139,7 +139,7 @@
         .topbar h2 {
             font-size: 19px;
             font-weight: 800;
-            color: #397DA6;
+            color: #174D78;
             min-width: 0;
         }
 
@@ -154,7 +154,7 @@
             width: 39px;
             height: 39px;
             background: linear-gradient(135deg, #B9DFF5, #E8D5A9);
-            color: #397DA6;
+            color: #174D78;
             border: 2px solid #D8B66A;
             border-radius: 50%;
             display: flex;
@@ -168,13 +168,13 @@
         .admin-name {
             font-size: 13px;
             font-weight: 700;
-            color: #52758E;
+            color: #244B70;
         }
 
         .logout {
             text-decoration: none;
-            background: linear-gradient(135deg, #55A9D8, #318BBE);
-            color: white;
+            background: linear-gradient(135deg, #318BBE, #176A9E);
+            color: #FFFFFF !important;
             padding: 9px 17px;
             border: 1px solid #D8B66A;
             border-radius: 7px;
@@ -185,7 +185,7 @@
 
         .logout:hover {
             background: linear-gradient(135deg, #B8863D, #E7C985);
-            color: white;
+            color: #FFFFFF !important;
         }
 
         /* PAGE CONTENT */
@@ -198,10 +198,85 @@
             min-height: calc(100vh - 130px);
             overflow-x: hidden;
             background: transparent;
+            color: #244B70;
         }
 
         .page-content > * {
             max-width: 100%;
+        }
+
+        /* MAKE PAGE TEXT CLEAR */
+
+        .page-content h1,
+        .page-content h2,
+        .page-content h3,
+        .page-content h4,
+        .page-content h5,
+        .page-content h6 {
+            color: #123F68 !important;
+            font-weight: 800;
+        }
+
+        .page-content p,
+        .page-content label,
+        .page-content small,
+        .page-content li {
+            color: #315675 !important;
+        }
+
+        .page-content input,
+        .page-content select,
+        .page-content textarea {
+            color: #173F60 !important;
+            background-color: #FFFFFF !important;
+        }
+
+        /* MAKE CONTENT BOXES FULL WHITE */
+
+        .page-content .card,
+        .page-content .event-card,
+        .page-content .action-card,
+        .page-content .menu-card,
+        .page-content .dashboard-card,
+        .page-content .stat-card,
+        .page-content .content-card,
+        .page-content .form-container,
+        .page-content .form-card,
+        .page-content .table-container,
+        .page-content .notice-card,
+        .page-content .complaint-card,
+        .page-content .attendance-card,
+        .page-content .marks-card,
+        .page-content .timetable-card,
+        .page-content [class*="card"],
+        .page-content [class*="box"] {
+            background-color: #FFFFFF !important;
+            background-image: none;
+            color: #244B70 !important;
+        }
+
+        /* BOX HEADINGS AND DESCRIPTIONS */
+
+        .page-content [class*="card"] h1,
+        .page-content [class*="card"] h2,
+        .page-content [class*="card"] h3,
+        .page-content [class*="box"] h1,
+        .page-content [class*="box"] h2,
+        .page-content [class*="box"] h3 {
+            color: #123F68 !important;
+        }
+
+        .page-content [class*="card"] p,
+        .page-content [class*="box"] p {
+            color: #315675 !important;
+        }
+
+        /* BUTTONS */
+
+        .page-content button,
+        .page-content input[type="submit"],
+        .page-content input[type="button"] {
+            font-weight: 700;
         }
 
         /* FOOTER */
@@ -213,7 +288,7 @@
             font-size: 11px;
             border-top: 1px solid rgba(232,213,169,0.6);
             margin: 0 20px;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.7);
         }
 
         /* TABLET AND MOBILE */
@@ -221,7 +296,7 @@
         @media screen and (max-width: 850px) {
 
             body {
-                background-attachment: scroll;
+                background-attachment: scroll !important;
             }
 
             .layout {
