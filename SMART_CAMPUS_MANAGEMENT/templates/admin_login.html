@@ -21,11 +21,22 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            background: linear-gradient(135deg, #DCEFFA, #F5F9FC, #E8F3FA);
+
+            background:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.35),
+                    rgba(255, 255, 255, 0.35)
+                ),
+                url('/static/images/college-bg.png');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
 
         .login-box {
-            background: #FFFFFF;
+            background: rgba(255, 255, 255, 0.95);
             width: 400px;
             max-width: 100%;
             padding: 40px 35px;
@@ -132,6 +143,16 @@
             background: #D8B66A;
             border-radius: 5px;
             margin: 25px auto 0;
+        }
+
+        @media(max-width: 450px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .login-box {
+                padding: 30px 22px;
+            }
         }
     </style>
 </head>
