@@ -6,12 +6,19 @@
 
 {% block extra_head %}
 <style>
-    /* WELCOME BANNER */
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* =========================
+       WELCOME BANNER
+    ========================= */
 
     .dashboard-welcome {
         position: relative;
-        min-height: 235px;
-        padding: 35px 40px;
+        min-height: 245px;
+        padding: 30px 40px;
         border-radius: 20px;
         overflow: hidden;
         display: flex;
@@ -19,12 +26,12 @@
         justify-content: space-between;
         background: linear-gradient(
             115deg,
-            #D9ECFA 0%,
-            #F5FAFE 55%,
-            #E7F1FA 100%
+            #DCEFFC 0%,
+            #F8FBFE 60%,
+            #EAF4FC 100%
         );
-        border: 1px solid #C8DFEF;
-        box-shadow: 0 8px 25px rgba(35,83,120,.13);
+        border: 1px solid #C8E2F1;
+        box-shadow: 0 8px 24px rgba(40,100,140,.12);
         margin-bottom: 28px;
     }
 
@@ -33,10 +40,10 @@
         position: absolute;
         width: 260px;
         height: 260px;
-        right: 40px;
-        top: -120px;
+        right: 35px;
+        top: -125px;
         border-radius: 50%;
-        background: rgba(255,255,255,.55);
+        background: rgba(255,255,255,.75);
     }
 
     .dashboard-welcome::after {
@@ -44,10 +51,10 @@
         position: absolute;
         width: 180px;
         height: 180px;
-        right: 160px;
-        bottom: -125px;
+        right: 180px;
+        bottom: -135px;
         border-radius: 50%;
-        background: rgba(216,182,106,.15);
+        background: rgba(224,195,133,.18);
     }
 
     .welcome-text {
@@ -58,18 +65,24 @@
 
     .welcome-tag {
         display: inline-block;
-        background: #D9B568;
-        color: #294C68;
-        padding: 8px 18px;
+        background: #DDBB70;
+        color: #234D78;
+        padding: 9px 19px;
         border-radius: 25px;
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 1px;
-        margin-bottom: 15px;
+        margin-bottom: 16px;
     }
 
     .welcome-text h1 {
-        color: #174D78;
+        display: inline-block;
+        background: rgba(255,255,255,.78);
+        border: 1px solid #D2E8F6;
+        box-shadow: 0 5px 16px rgba(50,110,150,.07);
+        border-radius: 16px;
+        padding: 22px 28px;
+        color: #20577F;
         font-size: 27px;
         font-weight: 800;
         margin: 0 0 12px;
@@ -80,59 +93,41 @@
         font-size: 13px;
         line-height: 1.8;
         margin: 0;
-        max-width: 520px;
+        max-width: 540px;
     }
 
-    /* WELCOME ILLUSTRATION */
+    /* =========================
+       WELCOME ILLUSTRATION
+    ========================= */
 
     .welcome-art {
         position: relative;
         z-index: 2;
-        width: 230px;
-        min-width: 200px;
-        height: 165px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        width: 300px;
+        min-width: 260px;
+        height: 190px;
     }
 
-    .graduation-cap {
-        position: absolute;
-        top: 0;
-        right: 48px;
-        font-size: 78px;
-        transform: rotate(-8deg);
-        filter: drop-shadow(0 7px 5px rgba(30,70,100,.15));
-    }
-
-    .welcome-books {
-        position: absolute;
-        bottom: 0;
-        right: 15px;
-        font-size: 55px;
-        filter: drop-shadow(0 5px 4px rgba(30,70,100,.12));
-    }
-
-    .welcome-diploma {
-        position: absolute;
-        bottom: 12px;
-        left: 15px;
-        font-size: 48px;
-        transform: rotate(-15deg);
+    .welcome-art svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
     }
 
     .welcome-caption {
         position: absolute;
-        bottom: 3px;
-        right: 35px;
-        color: #9A793B;
+        bottom: 2px;
+        right: 8px;
+        color: #A47A35;
         font-size: 10px;
-        font-weight: 800;
+        font-weight: 900;
         letter-spacing: 3px;
         white-space: nowrap;
     }
 
-    /* SECTION HEADING */
+    /* =========================
+       SECTION HEADING
+    ========================= */
 
     .section-heading {
         color: #397DA6;
@@ -141,7 +136,9 @@
         margin: 25px 0 17px;
     }
 
-    /* DASHBOARD GRID */
+    /* =========================
+       DASHBOARD GRID
+    ========================= */
 
     .dashboard-grid {
         display: grid;
@@ -211,7 +208,9 @@
         font-weight: 800;
     }
 
-    /* BADGES */
+    /* =========================
+       NOTIFICATION BADGES
+    ========================= */
 
     .notice-badge,
     .complaint-badge {
@@ -226,7 +225,9 @@
         vertical-align: middle;
     }
 
-    /* NOTICE REMINDERS */
+    /* =========================
+       NOTICE REMINDERS
+    ========================= */
 
     .date-reminder {
         margin-top: 18px;
@@ -247,7 +248,9 @@
         margin-bottom: 7px;
     }
 
-    /* BOTTOM SECTION */
+    /* =========================
+       DASHBOARD BOTTOM
+    ========================= */
 
     .dashboard-bottom {
         margin-top: 25px;
@@ -260,53 +263,73 @@
         text-align: center;
     }
 
-    /* RESPONSIVE DESIGN */
+    /* =========================
+       RESPONSIVE DESIGN
+    ========================= */
 
     @media(max-width: 1000px) {
+
         .dashboard-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
     }
 
-    @media(max-width: 600px) {
-        .dashboard-grid {
-            grid-template-columns: 1fr;
-        }
+    @media(max-width: 700px) {
 
         .dashboard-welcome {
-            min-height: 190px;
             padding: 23px;
+            min-height: 210px;
         }
 
         .welcome-text h1 {
-            font-size: 22px;
+            font-size: 21px;
+            padding: 17px;
         }
 
         .welcome-art {
             position: absolute;
             right: 0;
+            width: 190px;
+            min-width: 190px;
             opacity: .22;
         }
 
         .welcome-caption {
             display: none;
         }
+
     }
+
+    @media(max-width: 600px) {
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
 </style>
 {% endblock %}
 
 
 {% block content %}
 
-<!-- WELCOME BANNER -->
+<!-- =========================
+     WELCOME BANNER
+========================= -->
 
 <section class="dashboard-welcome">
 
     <div class="welcome-text">
 
-        <span class="welcome-tag">STUDENT PORTAL</span>
+        <span class="welcome-tag">
+            STUDENT PORTAL
+        </span>
 
-        <h1>Welcome, {{ student_name }}!</h1>
+        <h1>
+            Welcome, {{ student_name }}!
+        </h1>
 
         <p>
             Welcome to your Smart Campus Student Dashboard.
@@ -316,13 +339,144 @@
 
     </div>
 
+
+    <!-- SVG ACADEMIC ILLUSTRATION -->
+
     <div class="welcome-art">
 
-        <div class="graduation-cap">🎓</div>
+        <svg viewBox="0 0 320 210"
+             xmlns="http://www.w3.org/2000/svg">
 
-        <div class="welcome-diploma">📜</div>
+            <defs>
 
-        <div class="welcome-books">📚</div>
+                <linearGradient id="capColor"
+                    x1="0" y1="0" x2="1" y2="1">
+
+                    <stop offset="0%"
+                          stop-color="#25213E"/>
+
+                    <stop offset="100%"
+                          stop-color="#65517F"/>
+
+                </linearGradient>
+
+            </defs>
+
+
+            <!-- DIPLOMA -->
+
+            <g transform="translate(25 95) rotate(-13)">
+
+                <rect x="0" y="0"
+                      width="48" height="63"
+                      rx="5"
+                      fill="#F8C77D"/>
+
+                <rect x="8" y="12"
+                      width="30" height="3"
+                      rx="2"
+                      fill="#C57B42"/>
+
+                <rect x="8" y="21"
+                      width="27" height="3"
+                      rx="2"
+                      fill="#C57B42"/>
+
+                <rect x="8" y="30"
+                      width="23" height="3"
+                      rx="2"
+                      fill="#C57B42"/>
+
+                <circle cx="38" cy="58"
+                        r="8"
+                        fill="#D99A50"/>
+
+                <path d="M34 63 L31 77 L38 72 L44 77 L42 63"
+                      fill="#C97B40"/>
+
+            </g>
+
+
+            <!-- BOOKS -->
+
+            <g transform="translate(180 112)">
+
+                <rect x="0" y="0"
+                      width="65" height="23"
+                      rx="4"
+                      fill="#79C96A"/>
+
+                <rect x="5" y="4"
+                      width="55" height="4"
+                      fill="#C6EBAE"/>
+
+
+                <rect x="8" y="24"
+                      width="68" height="23"
+                      rx="4"
+                      fill="#269BCA"/>
+
+                <rect x="13" y="28"
+                      width="58" height="4"
+                      fill="#9DDBEF"/>
+
+
+                <rect x="15" y="48"
+                      width="65" height="22"
+                      rx="4"
+                      fill="#E3B94F"/>
+
+                <rect x="20" y="52"
+                      width="55" height="4"
+                      fill="#F8E1A1"/>
+
+            </g>
+
+
+            <!-- GRADUATION CAP -->
+
+            <g transform="translate(90 22)">
+
+                <path d="M0 43 L75 12 L151 43 L75 74 Z"
+                      fill="url(#capColor)"/>
+
+                <path d="M24 54 L24 83 Q75 112 126 83 L126 54"
+                      fill="#393052"/>
+
+                <path d="M75 74 L75 91"
+                      stroke="#D7AD4F"
+                      stroke-width="5"/>
+
+                <path d="M151 43 L151 83"
+                      stroke="#D7AD4F"
+                      stroke-width="4"/>
+
+                <circle cx="151" cy="86"
+                        r="5"
+                        fill="#D7AD4F"/>
+
+                <path d="M75 12 L75 0"
+                      stroke="#D7AD4F"
+                      stroke-width="4"/>
+
+            </g>
+
+
+            <!-- DECORATIVE STARS -->
+
+            <path d="M265 35 L269 45 L280 49 L269 53 L265 64 L261 53 L250 49 L261 45 Z"
+                  fill="#DDBB70"/>
+
+            <circle cx="45" cy="50"
+                    r="4"
+                    fill="#DDBB70"/>
+
+            <circle cx="285" cy="95"
+                    r="5"
+                    fill="#83B8D7"/>
+
+        </svg>
+
 
         <div class="welcome-caption">
             LEARN • GROW • ACHIEVE
@@ -333,22 +487,32 @@
 </section>
 
 
-<!-- NOTICE REMINDERS -->
+<!-- =========================
+     NOTICE REMINDERS
+========================= -->
 
 {% if upcoming_notices %}
 
 <div class="date-reminder">
 
-    <div class="reminder-title">UPCOMING REMINDERS</div>
+    <div class="reminder-title">
+        UPCOMING REMINDERS
+    </div>
 
     {% for notice in upcoming_notices %}
 
         <p>
-            <strong>{{ notice.title }}</strong>
+
+            <strong>
+                {{ notice.title }}
+            </strong>
 
             {% if notice.event_date %}
+
                 - {{ notice.event_date.strftime('%d %b %Y') }}
+
             {% endif %}
+
         </p>
 
     {% endfor %}
@@ -358,21 +522,29 @@
 {% endif %}
 
 
-<!-- DASHBOARD CARDS -->
+<!-- =========================
+     STUDENT SERVICES
+========================= -->
 
-<h2 class="section-heading">STUDENT SERVICES</h2>
+<h2 class="section-heading">
+    STUDENT SERVICES
+</h2>
+
 
 <section class="dashboard-grid">
 
 
     <!-- STUDENT PROFILE -->
 
-    <a href="/complete-profile" class="dashboard-card">
+    <a href="/complete-profile"
+       class="dashboard-card">
 
         <div class="card-image">
+
             <img
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80"
                 alt="Student Profile">
+
         </div>
 
         <div class="card-content">
@@ -383,7 +555,9 @@
                 View and manage your personal and academic details.
             </p>
 
-            <span class="card-link">VIEW PROFILE →</span>
+            <span class="card-link">
+                VIEW PROFILE →
+            </span>
 
         </div>
 
@@ -392,12 +566,15 @@
 
     <!-- ATTENDANCE -->
 
-    <a href="/student-attendance" class="dashboard-card">
+    <a href="/student-attendance"
+       class="dashboard-card">
 
         <div class="card-image">
+
             <img
                 src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80"
                 alt="Student Attendance">
+
         </div>
 
         <div class="card-content">
@@ -408,7 +585,9 @@
                 Check your attendance records and percentage.
             </p>
 
-            <span class="card-link">VIEW ATTENDANCE →</span>
+            <span class="card-link">
+                VIEW ATTENDANCE →
+            </span>
 
         </div>
 
@@ -417,12 +596,15 @@
 
     <!-- MARKS -->
 
-    <a href="/student-marks" class="dashboard-card">
+    <a href="/student-marks"
+       class="dashboard-card">
 
         <div class="card-image">
+
             <img
                 src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80"
                 alt="Student Marks">
+
         </div>
 
         <div class="card-content">
@@ -433,7 +615,9 @@
                 View your semester marks and assessment results.
             </p>
 
-            <span class="card-link">VIEW MARKS →</span>
+            <span class="card-link">
+                VIEW MARKS →
+            </span>
 
         </div>
 
@@ -442,23 +626,29 @@
 
     <!-- NOTICES -->
 
-    <a href="/student-notices" class="dashboard-card">
+    <a href="/student-notices"
+       class="dashboard-card">
 
         <div class="card-image">
+
             <img
                 src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=700&q=80"
                 alt="College Notices">
+
         </div>
 
         <div class="card-content">
 
             <h3>
+
                 NOTICES
 
                 {% if notice_count and notice_count > 0 %}
+
                     <span class="notice-badge">
                         NEW {{ notice_count }}
                     </span>
+
                 {% endif %}
 
             </h3>
@@ -467,7 +657,9 @@
                 Read important college announcements and updates.
             </p>
 
-            <span class="card-link">VIEW NOTICES →</span>
+            <span class="card-link">
+                VIEW NOTICES →
+            </span>
 
         </div>
 
@@ -476,12 +668,15 @@
 
     <!-- EVENTS -->
 
-    <a href="/student-events" class="dashboard-card">
+    <a href="/student-events"
+       class="dashboard-card">
 
         <div class="card-image">
+
             <img
                 src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=80"
                 alt="College Events">
+
         </div>
 
         <div class="card-content">
@@ -492,7 +687,9 @@
                 Explore upcoming college events and competitions.
             </p>
 
-            <span class="card-link">VIEW EVENTS →</span>
+            <span class="card-link">
+                VIEW EVENTS →
+            </span>
 
         </div>
 
@@ -501,12 +698,15 @@
 
     <!-- TIMETABLE -->
 
-    <a href="/student-timetable" class="dashboard-card">
+    <a href="/student-timetable"
+       class="dashboard-card">
 
         <div class="card-image">
+
             <img
                 src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=700&q=80"
                 alt="Class Timetable">
+
         </div>
 
         <div class="card-content">
@@ -517,7 +717,9 @@
                 Check your daily class schedule and subjects.
             </p>
 
-            <span class="card-link">VIEW TIMETABLE →</span>
+            <span class="card-link">
+                VIEW TIMETABLE →
+            </span>
 
         </div>
 
@@ -526,12 +728,15 @@
 
     <!-- COMPLAINTS -->
 
-    <a href="/student-complaint-menu" class="dashboard-card">
+    <a href="/student-complaint-menu"
+       class="dashboard-card">
 
         <div class="card-image">
+
             <img
                 src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80"
                 alt="Student Support">
+
         </div>
 
         <div class="card-content">
@@ -541,9 +746,11 @@
                 COMPLAINTS
 
                 {% if complaint_count and complaint_count > 0 %}
+
                     <span class="complaint-badge">
                         {{ complaint_count }} NEW MSG
                     </span>
+
                 {% endif %}
 
             </h3>
@@ -552,21 +759,28 @@
                 Submit complaints and check their current status.
             </p>
 
-            <span class="card-link">VIEW COMPLAINTS →</span>
+            <span class="card-link">
+                VIEW COMPLAINTS →
+            </span>
 
         </div>
 
     </a>
 
+
 </section>
 
 
-<!-- DASHBOARD FOOTER -->
+<!-- =========================
+     DASHBOARD FOOTER
+========================= -->
 
 <div class="dashboard-bottom">
 
     SMART CAMPUS MANAGEMENT SYSTEM
+
     <br>
+
     Your Academic Information and Campus Services in One Place.
 
 </div>
