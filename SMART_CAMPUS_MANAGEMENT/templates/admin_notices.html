@@ -6,6 +6,17 @@
 
 {% block extra_head %}
 <style>
+/* COLLEGE BACKGROUND */
+body {
+    background:
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
 .notice-page,
 .notice-page * {
     box-sizing: border-box;
@@ -38,7 +49,7 @@
 
 .notice-page .form-card,
 .notice-page .notices-card {
-    background: #FFFFFF;
+    background: rgba(255,255,255,0.96);
     padding: 28px;
     border-radius: 15px;
     margin-bottom: 25px;
@@ -198,7 +209,7 @@
     border-top: 3px solid #D8B66A;
     border-radius: 12px;
     padding: 19px;
-    background: white;
+    background: rgba(255,255,255,0.97);
     min-width: 0;
     overflow: hidden;
     transition: 0.2s;
@@ -298,6 +309,10 @@
 }
 
 @media(max-width: 700px) {
+    body {
+        background-attachment: scroll !important;
+    }
+
     .notice-page .notice-grid {
         grid-template-columns: 1fr;
     }
@@ -460,15 +475,15 @@
 </div>
 
 <script>
-    const fileInput = document.getElementById("notice_file");
-    const fileName = document.getElementById("file-name");
+const fileInput = document.getElementById("notice_file");
+const fileName = document.getElementById("file-name");
 
-    fileInput.addEventListener("change", function() {
-        if (this.files.length > 0) {
-            fileName.textContent = this.files[0].name;
-        } else {
-            fileName.textContent = "No file selected";
-        }
-    });
+fileInput.addEventListener("change", function() {
+    if (this.files.length > 0) {
+        fileName.textContent = this.files[0].name;
+    } else {
+        fileName.textContent = "No file selected";
+    }
+});
 </script>
 {% endblock %}
