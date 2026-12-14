@@ -24,7 +24,9 @@
         }
 
         body {
-            background: #F0F7FC;
+            background:
+                linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+                url('/static/images/college-bg.png') center center / cover no-repeat fixed;
             color: #31546D;
         }
 
@@ -115,7 +117,7 @@
             width: calc(100% - 255px);
             min-width: 0;
             min-height: 100vh;
-            background: #F0F7FC;
+            background: transparent;
             overflow-x: hidden;
         }
 
@@ -124,7 +126,7 @@
         .topbar {
             width: 100%;
             min-height: 75px;
-            background: #FFFFFF;
+            background: rgba(255,255,255,0.96);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -195,6 +197,7 @@
             padding: 20px;
             min-height: calc(100vh - 130px);
             overflow-x: hidden;
+            background: transparent;
         }
 
         .page-content > * {
@@ -206,15 +209,20 @@
         .footer {
             text-align: center;
             padding: 20px 10px;
-            color: #8299A9;
+            color: #FFFFFF;
             font-size: 11px;
-            border-top: 1px solid #E8D5A9;
+            border-top: 1px solid rgba(232,213,169,0.6);
             margin: 0 20px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
         }
 
         /* TABLET AND MOBILE */
 
         @media screen and (max-width: 850px) {
+
+            body {
+                background-attachment: scroll;
+            }
 
             .layout {
                 display: flex;
