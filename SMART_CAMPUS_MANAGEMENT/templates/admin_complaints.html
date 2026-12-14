@@ -7,6 +7,16 @@
 
 {% block extra_head %}
 <style>
+body {
+    background:
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
 .complaint-page,
 .complaint-page * {
     box-sizing: border-box;
@@ -19,7 +29,6 @@
 }
 
 /* PAGE HEADER */
-
 .complaint-page .page-header {
     padding: 25px 20px;
     text-align: center;
@@ -46,11 +55,10 @@
 }
 
 /* MAIN CONTAINER */
-
 .complaint-page .container {
     width: 100%;
     padding: 25px 20px;
-    background: #FFFFFF;
+    background: rgba(255, 255, 255, 0.96);
     border: 1px solid #E4EDF4;
     border-radius: 17px;
     box-shadow: 0 8px 25px rgba(45, 95, 130, 0.08);
@@ -92,7 +100,6 @@
 }
 
 /* SUCCESS MESSAGE */
-
 .complaint-page .success {
     padding: 13px;
     margin: 18px 0;
@@ -106,7 +113,6 @@
 }
 
 /* LEGEND */
-
 .complaint-page .legend {
     display: flex;
     justify-content: center;
@@ -144,7 +150,6 @@
 }
 
 /* TABLE */
-
 .complaint-page .table-wrap {
     width: 100%;
     overflow-x: auto;
@@ -189,7 +194,6 @@
 }
 
 /* COLUMN WIDTHS */
-
 .complaint-page th:nth-child(1) { width: 4%; }
 .complaint-page th:nth-child(2) { width: 10%; }
 .complaint-page th:nth-child(3) { width: 11%; }
@@ -201,7 +205,6 @@
 .complaint-page th:nth-child(9) { width: 17%; }
 
 /* DESCRIPTION */
-
 .complaint-page td.description {
     text-align: left;
     white-space: normal;
@@ -212,7 +215,6 @@
 }
 
 /* STATUS COLOURS */
-
 .complaint-page .status-text {
     display: inline-block;
     min-width: 85px;
@@ -242,7 +244,6 @@
 }
 
 /* UPDATE COLUMN */
-
 .complaint-page th:last-child,
 .complaint-page td:last-child {
     width: 17%;
@@ -294,7 +295,6 @@
 }
 
 /* EMPTY MESSAGE */
-
 .complaint-page .empty {
     padding: 25px;
     color: #8990A3;
@@ -304,7 +304,6 @@
 }
 
 /* BACK BUTTON */
-
 .complaint-page .back {
     display: inline-block;
     margin-top: 22px;
@@ -325,7 +324,6 @@
 }
 
 /* RESPONSIVE */
-
 @media(max-width: 900px) {
     .complaint-page .container {
         padding: 18px 10px;
@@ -394,7 +392,6 @@
         {% endif %}
 
         <!-- COLOR LEGEND -->
-
         <div class="legend">
 
             <div class="legend-item">
@@ -415,7 +412,6 @@
         </div>
 
         <!-- COMPLAINT TABLE -->
-
         <div class="table-wrap">
 
             <table>
