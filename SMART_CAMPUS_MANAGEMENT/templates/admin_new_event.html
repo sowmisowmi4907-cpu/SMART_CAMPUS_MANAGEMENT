@@ -8,6 +8,17 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
 <style>
+/* COLLEGE BACKGROUND */
+body {
+    background:
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
 .new-event-page,
 .new-event-page * {
     box-sizing: border-box;
@@ -22,7 +33,7 @@
 }
 
 .new-event-page .event-container {
-    background: #FFFFFF;
+    background: rgba(255,255,255,0.96);
     padding: 30px;
     border-radius: 16px;
     border: 1px solid #DCEAF4;
@@ -208,6 +219,10 @@
 }
 
 @media(max-width: 600px) {
+    body {
+        background-attachment: scroll !important;
+    }
+
     .new-event-page {
         padding: 8px;
     }
@@ -300,86 +315,78 @@
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <script>
-    // EVENT DATE CALENDAR
+flatpickr("#event_date", {
+    dateFormat: "d-m-Y",
+    allowInput: false,
+    monthSelectorType: "dropdown"
+});
 
-    flatpickr("#event_date", {
-        dateFormat: "d-m-Y",
-        allowInput: false,
-        monthSelectorType: "dropdown"
-    });
+let competitionCount = 0;
 
+function addCompetition() {
 
-    // ADD COMPETITION
+    competitionCount++;
 
-    let competitionCount = 0;
+    const container =
+        document.getElementById("competitionContainer");
 
-    function addCompetition() {
+    const box = document.createElement("div");
 
-        competitionCount++;
+    box.className = "competition-box";
 
-        const container =
-            document.getElementById("competitionContainer");
+    box.innerHTML = `
 
-        const box = document.createElement("div");
+        <h3>COMPETITION ${competitionCount}</h3>
 
-        box.className = "competition-box";
+        <label>COMPETITION NAME</label>
 
-        box.innerHTML = `
+        <input type="text"
+               name="competition_name[]"
+               placeholder="Enter competition name">
 
-            <h3>COMPETITION ${competitionCount}</h3>
+        <label>COMPETITION TIME</label>
 
-            <label>COMPETITION NAME</label>
+        <div class="time-row">
 
-            <input type="text"
-                   name="competition_name[]"
-                   placeholder="Enter competition name">
+            <select name="competition_hour[]">
+                <option value="">Hours</option>
+                ${Array.from({length:12}, (_,i) => {
+                    let hour = String(i+1).padStart(2,'0');
+                    return `<option value="${hour}">${hour}</option>`;
+                }).join('')}
+            </select>
 
+            <select name="competition_minute[]">
+                <option value="">Minutes</option>
+                <option value="00">00</option>
+                <option value="15">15</option>
+                <option value="30">30</option>
+                <option value="45">45</option>
+            </select>
 
-            <label>COMPETITION TIME</label>
+            <select name="competition_ampm[]">
+                <option value="">AM/PM</option>
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+            </select>
 
-            <div class="time-row">
+        </div>
 
-                <select name="competition_hour[]">
-                    <option value="">Hours</option>
-                    ${Array.from({length:12}, (_,i) => {
-                        let hour = String(i+1).padStart(2,'0');
-                        return `<option value="${hour}">${hour}</option>`;
-                    }).join('')}
-                </select>
+        <label>VENUE</label>
 
-                <select name="competition_minute[]">
-                    <option value="">Minutes</option>
-                    <option value="00">00</option>
-                    <option value="15">15</option>
-                    <option value="30">30</option>
-                    <option value="45">45</option>
-                </select>
+        <input type="text"
+               name="competition_venue[]"
+               placeholder="Enter venue">
 
-                <select name="competition_ampm[]">
-                    <option value="">AM/PM</option>
-                    <option value="AM">AM</option>
-                    <option value="PM">PM</option>
-                </select>
+        <button type="button"
+                class="remove-btn"
+                onclick="this.parentElement.remove()">
+            REMOVE COMPETITION
+        </button>
 
-            </div>
+    `;
 
-
-            <label>VENUE</label>
-
-            <input type="text"
-                   name="competition_venue[]"
-                   placeholder="Enter venue">
-
-
-            <button type="button"
-                    class="remove-btn"
-                    onclick="this.parentElement.remove()">
-                REMOVE COMPETITION
-            </button>
-
-        `;
-
-        container.appendChild(box);
-    }
+    container.appendChild(box);
+}
 </script>
 {% endblock %}
