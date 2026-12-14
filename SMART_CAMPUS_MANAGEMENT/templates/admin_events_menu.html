@@ -6,6 +6,19 @@
 
 {% block extra_head %}
 <style>
+
+/* COLLEGE BACKGROUND */
+
+body {
+    background:
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
 .event-menu,
 .event-menu * {
     box-sizing: border-box;
@@ -42,7 +55,7 @@
 }
 
 .event-card {
-    background: #FFFFFF;
+    background: rgba(255,255,255,0.96);
     border-radius: 16px;
     padding: 38px 25px;
     text-align: center;
@@ -98,6 +111,11 @@
 }
 
 @media(max-width:600px) {
+
+    body {
+        background-attachment: scroll !important;
+    }
+
     .event-cards {
         grid-template-columns: 1fr;
     }
@@ -106,6 +124,7 @@
         padding: 10px;
     }
 }
+
 </style>
 {% endblock %}
 
