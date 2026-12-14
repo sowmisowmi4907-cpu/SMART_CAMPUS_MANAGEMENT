@@ -6,6 +6,17 @@
 
 {% block extra_head %}
 <style>
+
+body {
+    background:
+        linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
+        url('/static/images/college-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
 .view-timetable,
 .view-timetable * {
     box-sizing: border-box;
@@ -57,7 +68,7 @@
 }
 
 .view-timetable .card {
-    background: white;
+    background: rgba(255,255,255,0.96);
     padding: 22px;
     border-radius: 12px;
     border: 1px solid #E8D5A9;
@@ -148,6 +159,11 @@
 }
 
 @media(max-width: 600px) {
+
+    body {
+        background-attachment: scroll !important;
+    }
+
     .view-timetable {
         padding: 8px;
     }
@@ -160,6 +176,7 @@
         padding: 15px;
     }
 }
+
 </style>
 {% endblock %}
 
