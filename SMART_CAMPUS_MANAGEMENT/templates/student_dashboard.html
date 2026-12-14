@@ -6,18 +6,43 @@
 
 {% block extra_head %}
 <style>
+    /* WELCOME BANNER */
     .dashboard-welcome {
         position: relative;
-        min-height: 190px;
-        padding: 30px;
-        border-radius: 18px;
+        min-height: 210px;
+        padding: 30px 35px;
+        border-radius: 20px;
         overflow: hidden;
         display: flex;
         align-items: center;
-        background: linear-gradient(120deg, #E5F4FC, #FFFFFF);
+        background:
+            radial-gradient(circle at 85% 20%, rgba(255,255,255,.9) 0 8%, transparent 8.5%),
+            linear-gradient(115deg, #D8ECFA 0%, #F5FAFE 55%, #E8F2FA 100%);
         border: 1px solid #C8E2F1;
-        box-shadow: 0 8px 22px rgba(40,100,140,.10);
+        box-shadow: 0 8px 22px rgba(40,100,140,.12);
         margin-bottom: 28px;
+    }
+
+    .dashboard-welcome::before {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        border-radius: 50%;
+        background: rgba(71,143,185,.10);
+        right: 75px;
+        top: -105px;
+    }
+
+    .dashboard-welcome::after {
+        content: "GRADUATION";
+        position: absolute;
+        right: 35px;
+        bottom: 20px;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 4px;
+        color: rgba(35,91,130,.55);
     }
 
     .welcome-text {
@@ -30,7 +55,7 @@
     .welcome-text h1 {
         font-size: 25px;
         font-weight: 800;
-        margin-bottom: 10px;
+        margin: 0 0 10px;
         color: #174D78;
     }
 
@@ -38,6 +63,7 @@
         font-size: 13px;
         line-height: 1.8;
         color: #607D91;
+        max-width: 520px;
     }
 
     .welcome-tag {
@@ -49,6 +75,30 @@
         font-size: 11px;
         font-weight: 800;
         margin-bottom: 15px;
+    }
+
+    .welcome-decoration {
+        position: absolute;
+        right: 65px;
+        top: 25px;
+        width: 190px;
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+    }
+
+    .welcome-decoration .cap {
+        font-size: 95px;
+        filter: drop-shadow(0 8px 5px rgba(30,70,100,.15));
+    }
+
+    .welcome-decoration .book {
+        position: absolute;
+        bottom: 0;
+        right: 5px;
+        font-size: 43px;
     }
 
     .section-heading {
@@ -188,6 +238,15 @@
         .welcome-text h1 {
             font-size: 22px;
         }
+
+        .welcome-decoration {
+            opacity: .18;
+            right: 0;
+        }
+
+        .dashboard-welcome::after {
+            display: none;
+        }
     }
 </style>
 {% endblock %}
@@ -211,6 +270,11 @@
             events and other student services in one place.
         </p>
 
+    </div>
+
+    <div class="welcome-decoration">
+        <span class="cap">🎓</span>
+        <span class="book">📚</span>
     </div>
 
 </section>
@@ -258,13 +322,9 @@
         </div>
 
         <div class="card-content">
-
             <h3>STUDENT PROFILE</h3>
-
             <p>View and manage your personal and academic details.</p>
-
             <span class="card-link">VIEW PROFILE →</span>
-
         </div>
 
     </a>
@@ -281,13 +341,9 @@
         </div>
 
         <div class="card-content">
-
             <h3>ATTENDANCE</h3>
-
             <p>Check your attendance records and percentage.</p>
-
             <span class="card-link">VIEW ATTENDANCE →</span>
-
         </div>
 
     </a>
@@ -304,13 +360,9 @@
         </div>
 
         <div class="card-content">
-
             <h3>MARKS</h3>
-
             <p>View your semester marks and assessment results.</p>
-
             <span class="card-link">VIEW MARKS →</span>
-
         </div>
 
     </a>
@@ -327,7 +379,6 @@
         </div>
 
         <div class="card-content">
-
             <h3>
                 NOTICES
 
@@ -336,13 +387,10 @@
                         NEW {{ notice_count }}
                     </span>
                 {% endif %}
-
             </h3>
 
             <p>Read important college announcements and updates.</p>
-
             <span class="card-link">VIEW NOTICES →</span>
-
         </div>
 
     </a>
@@ -359,13 +407,9 @@
         </div>
 
         <div class="card-content">
-
             <h3>EVENTS</h3>
-
             <p>Explore upcoming college events and competitions.</p>
-
             <span class="card-link">VIEW EVENTS →</span>
-
         </div>
 
     </a>
@@ -382,13 +426,9 @@
         </div>
 
         <div class="card-content">
-
             <h3>TIMETABLE</h3>
-
             <p>Check your daily class schedule and subjects.</p>
-
             <span class="card-link">VIEW TIMETABLE →</span>
-
         </div>
 
     </a>
@@ -405,9 +445,7 @@
         </div>
 
         <div class="card-content">
-
             <h3>
-
                 COMPLAINTS
 
                 {% if complaint_count and complaint_count > 0 %}
@@ -415,13 +453,10 @@
                         {{ complaint_count }} NEW MSG
                     </span>
                 {% endif %}
-
             </h3>
 
             <p>Submit complaints and check their current status.</p>
-
             <span class="card-link">VIEW COMPLAINTS →</span>
-
         </div>
 
     </a>
