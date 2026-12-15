@@ -87,28 +87,41 @@ body {
 }
 
 .timetable-menu .menu-card h2 {
-    color: #173B65;
+    color: #173B65 !important;
+    -webkit-text-fill-color: #173B65 !important;
     font-size: 18px;
     font-weight: 700;
     margin: 0 0 12px;
 }
 
 .timetable-menu .menu-card p {
-    color: #718096;
+    color: #718096 !important;
+    -webkit-text-fill-color: #718096 !important;
     font-size: 12px;
     line-height: 1.8;
     margin: 0;
 }
 
-.timetable-menu .card-link {
+/* CLEAR VIEW AND EDIT BUTTONS */
+.timetable-menu .menu-card .card-link {
     display: inline-block;
     margin-top: 20px;
-    padding: 9px 20px;
+    padding: 10px 22px;
     border-radius: 7px;
-    background: #E8F4FC;
-    color: #287EAE;
-    font-size: 11px;
-    font-weight: 700;
+    background: #173B65 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid #D8B66A;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
+}
+
+.timetable-menu .menu-card:hover .card-link {
+    background: #318BBE !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
 }
 
 .timetable-menu .back {
@@ -116,7 +129,8 @@ body {
     margin-top: 28px;
     padding: 11px 18px;
     background: #318BBE;
-    color: #FFFFFF;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
     border-radius: 7px;
     text-decoration: none;
     font-size: 12px;
@@ -154,6 +168,7 @@ body {
 
     <div class="actions">
 
+        <!-- VIEW TIMETABLE -->
         <a href="/admin-view-timetable" class="menu-card">
 
             <div class="card-icon">▤</div>
@@ -169,6 +184,7 @@ body {
 
         </a>
 
+        <!-- EDIT TIMETABLE -->
         <a href="/admin-edit-timetable" class="menu-card">
 
             <div class="card-icon">✎</div>
@@ -186,6 +202,7 @@ body {
 
     </div>
 
+    <!-- BACK BUTTON -->
     <a class="back" href="/admin-dashboard">
         ← BACK TO DASHBOARD
     </a>
