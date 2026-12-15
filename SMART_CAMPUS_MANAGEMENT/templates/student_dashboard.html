@@ -11,123 +11,81 @@
         box-sizing: border-box;
     }
 
-    /* =========================
-       WELCOME BANNER
-    ========================= */
 
+    /* =========================
+       GRAND BLUE & GOLD WELCOME BANNER
+    ========================= */
     .dashboard-welcome {
         position: relative;
-        min-height: 245px;
-        padding: 30px 40px;
+        width: 100%;
+        aspect-ratio: 2.93 / 1;
+        min-height: 220px;
+        max-height: 330px;
         border-radius: 20px;
         overflow: hidden;
+        margin-bottom: 30px;
+        border: 1px solid #D8B34F;
+        box-shadow: 0 12px 30px rgba(5, 35, 95, .20);
+        background: url('/static/images/student-welcome-banner.webp') center / 100% 100% no-repeat;
+    }
+
+    /* This panel covers the fixed sample name in the reference image.
+       The logged-in student's name is rendered dynamically by Flask/Jinja. */
+    .welcome-text {
+        position: absolute;
+        left: 4.2%;
+        top: 31.5%;
+        width: 56.5%;
+        height: 35%;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        background: linear-gradient(
-            115deg,
-            #DCEFFC 0%,
-            #F8FBFE 60%,
-            #EAF4FC 100%
-        );
-        border: 1px solid #C8E2F1;
-        box-shadow: 0 8px 24px rgba(40,100,140,.12);
-        margin-bottom: 28px;
-    }
-
-    .dashboard-welcome::before {
-        content: "";
-        position: absolute;
-        width: 260px;
-        height: 260px;
-        right: 35px;
-        top: -125px;
-        border-radius: 50%;
-        background: rgba(255,255,255,.75);
-    }
-
-    .dashboard-welcome::after {
-        content: "";
-        position: absolute;
-        width: 180px;
-        height: 180px;
-        right: 180px;
-        bottom: -135px;
-        border-radius: 50%;
-        background: rgba(224,195,133,.18);
-    }
-
-    .welcome-text {
-        position: relative;
-        z-index: 2;
-        max-width: 570px;
-    }
-
-    .welcome-tag {
-        display: inline-block;
-        background: #DDBB70;
-        color: #234D78;
-        padding: 9px 19px;
-        border-radius: 25px;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        margin-bottom: 16px;
-    }
-
-    .welcome-text h1 {
-        display: inline-block;
-        background: rgba(255,255,255,.78);
-        border: 1px solid #D2E8F6;
-        box-shadow: 0 5px 16px rgba(50,110,150,.07);
-        border-radius: 16px;
-        padding: 22px 28px;
-        color: #20577F;
-        font-size: 27px;
-        font-weight: 800;
-        margin: 0 0 12px;
-    }
-
-    .welcome-text p {
-        color: #607D91;
-        font-size: 13px;
-        line-height: 1.8;
+        gap: clamp(10px, 2vw, 24px);
         margin: 0;
-        max-width: 540px;
+        padding: 10px clamp(12px, 2vw, 24px);
+        border: 3px solid #E4B12E;
+        border-radius: 24px;
+        background: linear-gradient(105deg, #FFFFFF 0%, #FFFDF7 100%);
+        box-shadow: 0 5px 12px rgba(8, 35, 89, .16);
     }
 
-    /* =========================
-       WELCOME ILLUSTRATION
-    ========================= */
-
-    .welcome-art {
-        position: relative;
-        z-index: 2;
-        width: 300px;
-        min-width: 260px;
-        height: 190px;
+    .welcome-icon {
+        flex: 0 0 clamp(42px, 6vw, 82px);
+        width: clamp(42px, 6vw, 82px);
+        height: clamp(42px, 6vw, 82px);
+        display: grid;
+        place-items: center;
+        border-right: 3px solid #09245D;
+        padding-right: clamp(8px, 1.3vw, 18px);
+        color: #09245D;
     }
 
-    .welcome-art svg {
+    .welcome-icon svg {
         width: 100%;
-        height: 100%;
-        overflow: visible;
+        height: auto;
+        display: block;
     }
 
-    .welcome-caption {
-        position: absolute;
-        bottom: 2px;
-        right: 8px;
-        color: #A47A35;
-        font-size: 10px;
-        font-weight: 900;
-        letter-spacing: 3px;
+    .welcome-heading {
+        min-width: 0;
+        color: #09245D;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: clamp(20px, 3.2vw, 47px);
+        line-height: 1.12;
+        font-weight: 700;
         white-space: nowrap;
+        margin: 0;
+    }
+
+    .welcome-heading span {
+        color: #1454D8;
+        font-family: Arial, sans-serif;
+        font-weight: 900;
     }
 
     /* =========================
        SECTION HEADING
     ========================= */
+
 
     .section-heading {
         color: #397DA6;
@@ -276,37 +234,40 @@
     }
 
     @media(max-width: 700px) {
-
         .dashboard-welcome {
-            padding: 23px;
-            min-height: 210px;
+            min-height: 155px;
+            aspect-ratio: 2.93 / 1;
+            border-radius: 13px;
         }
 
-        .welcome-text h1 {
-            font-size: 21px;
-            padding: 17px;
+        .welcome-text {
+            left: 4%;
+            top: 31%;
+            width: 57%;
+            height: 36%;
+            gap: 7px;
+            padding: 5px 8px;
+            border-width: 2px;
+            border-radius: 13px;
         }
 
-        .welcome-art {
-            position: absolute;
-            right: 0;
-            width: 190px;
-            min-width: 190px;
-            opacity: .22;
+        .welcome-icon {
+            flex-basis: 30px;
+            width: 30px;
+            height: 34px;
+            padding-right: 5px;
+            border-right-width: 2px;
         }
 
-        .welcome-caption {
-            display: none;
+        .welcome-heading {
+            font-size: clamp(11px, 2.8vw, 20px);
         }
-
     }
 
     @media(max-width: 600px) {
-
         .dashboard-grid {
             grid-template-columns: 1fr;
         }
-
     }
 
 </style>
@@ -316,180 +277,29 @@
 {% block content %}
 
 <!-- =========================
-     WELCOME BANNER
+     GRAND WELCOME BANNER
 ========================= -->
 
-<section class="dashboard-welcome">
-
+<section class="dashboard-welcome" aria-label="Smart Campus Management student welcome banner">
     <div class="welcome-text">
-
-        <span class="welcome-tag">
-            STUDENT PORTAL
-        </span>
-
-        <h1>
-            Welcome, {{ student_name }}!
-        </h1>
-
-        <p>
-            Welcome to your Smart Campus Student Dashboard.
-            Access your academic details, college updates,
-            events and other student services in one place.
-        </p>
-
-    </div>
-
-
-    <!-- SVG ACADEMIC ILLUSTRATION -->
-
-    <div class="welcome-art">
-
-        <svg viewBox="0 0 320 210"
-             xmlns="http://www.w3.org/2000/svg">
-
-            <defs>
-
-                <linearGradient id="capColor"
-                    x1="0" y1="0" x2="1" y2="1">
-
-                    <stop offset="0%"
-                          stop-color="#25213E"/>
-
-                    <stop offset="100%"
-                          stop-color="#65517F"/>
-
-                </linearGradient>
-
-            </defs>
-
-
-            <!-- DIPLOMA -->
-
-            <g transform="translate(25 95) rotate(-13)">
-
-                <rect x="0" y="0"
-                      width="48" height="63"
-                      rx="5"
-                      fill="#F8C77D"/>
-
-                <rect x="8" y="12"
-                      width="30" height="3"
-                      rx="2"
-                      fill="#C57B42"/>
-
-                <rect x="8" y="21"
-                      width="27" height="3"
-                      rx="2"
-                      fill="#C57B42"/>
-
-                <rect x="8" y="30"
-                      width="23" height="3"
-                      rx="2"
-                      fill="#C57B42"/>
-
-                <circle cx="38" cy="58"
-                        r="8"
-                        fill="#D99A50"/>
-
-                <path d="M34 63 L31 77 L38 72 L44 77 L42 63"
-                      fill="#C97B40"/>
-
-            </g>
-
-
-            <!-- BOOKS -->
-
-            <g transform="translate(180 112)">
-
-                <rect x="0" y="0"
-                      width="65" height="23"
-                      rx="4"
-                      fill="#79C96A"/>
-
-                <rect x="5" y="4"
-                      width="55" height="4"
-                      fill="#C6EBAE"/>
-
-
-                <rect x="8" y="24"
-                      width="68" height="23"
-                      rx="4"
-                      fill="#269BCA"/>
-
-                <rect x="13" y="28"
-                      width="58" height="4"
-                      fill="#9DDBEF"/>
-
-
-                <rect x="15" y="48"
-                      width="65" height="22"
-                      rx="4"
-                      fill="#E3B94F"/>
-
-                <rect x="20" y="52"
-                      width="55" height="4"
-                      fill="#F8E1A1"/>
-
-            </g>
-
-
-            <!-- GRADUATION CAP -->
-
-            <g transform="translate(90 22)">
-
-                <path d="M0 43 L75 12 L151 43 L75 74 Z"
-                      fill="url(#capColor)"/>
-
-                <path d="M24 54 L24 83 Q75 112 126 83 L126 54"
-                      fill="#393052"/>
-
-                <path d="M75 74 L75 91"
-                      stroke="#D7AD4F"
-                      stroke-width="5"/>
-
-                <path d="M151 43 L151 83"
-                      stroke="#D7AD4F"
-                      stroke-width="4"/>
-
-                <circle cx="151" cy="86"
-                        r="5"
-                        fill="#D7AD4F"/>
-
-                <path d="M75 12 L75 0"
-                      stroke="#D7AD4F"
-                      stroke-width="4"/>
-
-            </g>
-
-
-            <!-- DECORATIVE STARS -->
-
-            <path d="M265 35 L269 45 L280 49 L269 53 L265 64 L261 53 L250 49 L261 45 Z"
-                  fill="#DDBB70"/>
-
-            <circle cx="45" cy="50"
-                    r="4"
-                    fill="#DDBB70"/>
-
-            <circle cx="285" cy="95"
-                    r="5"
-                    fill="#83B8D7"/>
-
-        </svg>
-
-
-        <div class="welcome-caption">
-            LEARN • GROW • ACHIEVE
+        <div class="welcome-icon" aria-hidden="true">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 29 50 7 95 29 50 51 5 29Z" fill="#09245D"/>
+                <path d="M22 39v18c16 13 40 13 56 0V39L50 53 22 39Z" fill="#09245D"/>
+                <path d="M91 31v29" stroke="#09245D" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="91" cy="65" r="6" fill="#D9A928"/>
+                <path d="M20 88c2-18 14-27 30-27s28 9 30 27H20Z" fill="#09245D"/>
+            </svg>
         </div>
-
+        <h1 class="welcome-heading">Welcome, <span>{{ student_name }}!</span></h1>
     </div>
-
 </section>
 
 
 <!-- =========================
      NOTICE REMINDERS
 ========================= -->
+
 
 {% if upcoming_notices %}
 
