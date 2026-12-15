@@ -6,7 +6,6 @@
 
 {% block extra_head %}
 <style>
-/* COLLEGE BACKGROUND */
 body {
     background:
         linear-gradient(rgba(10,20,40,0.35), rgba(10,20,40,0.35)),
@@ -60,7 +59,7 @@ body {
     border-radius: 15px;
     border: 1px solid #DCEAF4;
     border-top: 5px solid #D8B66A;
-    box-shadow: 0 5px 18px rgba(39, 86, 125, 0.09);
+    box-shadow: 0 5px 18px rgba(39,86,125,0.09);
     color: #173B65;
     text-decoration: none;
     transition: 0.3s ease;
@@ -69,7 +68,7 @@ body {
 .timetable-menu .menu-card:hover {
     transform: translateY(-6px);
     border-top-color: #318BBE;
-    box-shadow: 0 10px 25px rgba(39, 86, 125, 0.15);
+    box-shadow: 0 10px 25px rgba(39,86,125,0.15);
 }
 
 .timetable-menu .card-icon {
@@ -88,7 +87,6 @@ body {
 
 .timetable-menu .menu-card h2 {
     color: #173B65 !important;
-    -webkit-text-fill-color: #173B65 !important;
     font-size: 18px;
     font-weight: 700;
     margin: 0 0 12px;
@@ -96,32 +94,29 @@ body {
 
 .timetable-menu .menu-card p {
     color: #718096 !important;
-    -webkit-text-fill-color: #718096 !important;
     font-size: 12px;
     line-height: 1.8;
     margin: 0;
 }
 
-/* CLEAR VIEW AND EDIT BUTTONS */
-.timetable-menu .menu-card .card-link {
+/* SAME BUTTON COLOUR AS EVENT MENU */
+.timetable-menu .card-link {
     display: inline-block;
     margin-top: 20px;
     padding: 10px 22px;
     border-radius: 7px;
-    background: #173B65 !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border: 1px solid #D8B66A;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
+    background: #E8F4FC !important;
+    color: #287EAE !important;
+    -webkit-text-fill-color: #287EAE !important;
+    font-size: 11px;
+    font-weight: 700;
     transition: 0.3s ease;
 }
 
 .timetable-menu .menu-card:hover .card-link {
-    background: #318BBE !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+    background: #D9EDF9 !important;
+    color: #287EAE !important;
+    -webkit-text-fill-color: #287EAE !important;
 }
 
 .timetable-menu .back {
@@ -130,7 +125,6 @@ body {
     padding: 11px 18px;
     background: #318BBE;
     color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
     border-radius: 7px;
     text-decoration: none;
     font-size: 12px;
@@ -168,9 +162,7 @@ body {
 
     <div class="actions">
 
-        <!-- VIEW TIMETABLE -->
         <a href="/admin-view-timetable" class="menu-card">
-
             <div class="card-icon">▤</div>
 
             <h2>VIEW TIMETABLE</h2>
@@ -181,12 +173,9 @@ body {
             </p>
 
             <span class="card-link">VIEW TIMETABLE →</span>
-
         </a>
 
-        <!-- EDIT TIMETABLE -->
         <a href="/admin-edit-timetable" class="menu-card">
-
             <div class="card-icon">✎</div>
 
             <h2>EDIT TIMETABLE</h2>
@@ -197,12 +186,10 @@ body {
             </p>
 
             <span class="card-link">EDIT TIMETABLE →</span>
-
         </a>
 
     </div>
 
-    <!-- BACK BUTTON -->
     <a class="back" href="/admin-dashboard">
         ← BACK TO DASHBOARD
     </a>
